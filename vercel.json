@@ -1,5 +1,14 @@
 {
   "cleanUrls": true,
+  "functions": {
+    "api/audit.py": {
+      "includeFiles": "audit_engine.py",
+      "maxDuration": 30
+    },
+    "api/health.py": {
+      "maxDuration": 10
+    }
+  },
   "headers": [
     {
       "source": "/report_data.js",

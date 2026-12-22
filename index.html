@@ -464,10 +464,11 @@
 
       <div id="add-pane-live">
         <label style="font-size:11.5px; font-weight:600; display:block; margin-bottom:4px;">Page URL</label>
-        <input class="input" id="add-url" placeholder="https://www.indiamart.com/..." style="width:100%; margin-bottom:10px;" />
-        <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-muted);">
+        <input class="input" id="add-url" placeholder="https://www.indiamart.com/..." style="width:100%; margin-bottom:10px;" oninput="autoSelectModalType(this.value)" />
+        <label id="add-csr-row" style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-muted);">
           <input type="checkbox" id="add-csr" checked /> Also capture JS-rendered CSR DOM via headless Google Chrome
         </label>
+        <div id="add-csr-hint" style="display:none; font-size:11.5px; color:var(--warn); background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:7px; padding:7px 10px; margin-top:8px;"></div>
         <div id="add-live-msg" style="margin-top:10px; font-size:12px; color:var(--text-muted);"></div>
       </div>
 
@@ -503,6 +504,40 @@ let treeSearch = '';
 let hideFooter = true;
 let addMode = 'live';
 let liveServerAvailable = false;
+let liveServerMode = 'none'; // none | local | vercel-ssr
+let liveServerHasCsr = false;
+const CUSTOM_PAGES_KEY = 'im_audit_custom_pages_v1';
+
+function saveCustomPages() {
+  try {
+    const custom = (REPORT?.pages || []).filter(p => p.id.startsWith('live-') || p.id.startsWith('paste-'));
+    localStorage.setItem(CUSTOM_PAGES_KEY, JSON.stringify(custom));
+  } catch (e) {}
+}
+
+function loadCustomPages() {
+  try {
+    const raw = localStorage.getItem(CUSTOM_PAGES_KEY);
+    if (!raw || !REPORT) return;
+    const saved = JSON.parse(raw);
+    if (!Array.isArray(saved) || !saved.length) return;
+    const existingIds = new Set(REPORT.pages.map(p => p.id));
+    let added = 0;
+    for (const p of saved) {
+      if (p && p.id && !existingIds.has(p.id)) {
+        REPORT.pages.push(p);
+        added++;
+      }
+    }
+    if (added) recomputeTotals();
+  } catch (e) {}
+}
+
+function autoSelectModalType(val) {
+  const detected = autoDetectType(val);
+  const sel = document.getElementById('add-type');
+  if (detected && sel) sel.value = detected;
+}
 
 const TYPE_LABELS = {
   'pdp': 'PDP',
@@ -535,8 +570,27 @@ async function checkServer() {
   try {
     const r = await fetch('/api/health', { cache: 'no-store' });
     if (r.ok) {
+      const info = await r.json().catch(() => ({}));
       liveServerAvailable = true;
-      document.getElementById('live-mode-status').innerHTML = '<strong style="color:#15803d;">Connected to live server.</strong> You can crawl new URLs directly inside "+ Audit URL".';
+      liveServerMode = info.mode === 'vercel-ssr' ? 'vercel-ssr' : 'local';
+      liveServerHasCsr = liveServerMode === 'local' ? info.chrome !== false : false;
+      const tabLive = document.getElementById('add-tab-live');
+      const csrCb = document.getElementById('add-csr');
+      const csrRow = document.getElementById('add-csr-row');
+      const csrHint = document.getElementById('add-csr-hint');
+      if (liveServerMode === 'vercel-ssr') {
+        document.getElementById('live-mode-status').innerHTML = '<strong style="color:#15803d;">Cloud live crawl active (SSR).</strong> Works with nothing installed. Use Paste HTML for JS-rendered DOM.';
+        if (tabLive) tabLive.textContent = 'Live Crawl (Cloud SSR)';
+        if (csrCb) { csrCb.checked = false; csrCb.disabled = true; }
+        if (csrRow) csrRow.style.opacity = '0.55';
+        if (csrHint) {
+          csrHint.style.display = 'block';
+          csrHint.innerHTML = 'Cloud live mode fetches raw <strong>SSR HTML</strong> (fast &amp; free, works in any browser). If a desktop page returns 0 headings (JS shell), use <strong>Paste HTML</strong> from DevTools.';
+        }
+      } else {
+        document.getElementById('live-mode-status').innerHTML = '<strong style="color:#15803d;">Connected to live server.</strong> You can crawl new URLs directly inside "+ Audit URL".';
+        if (tabLive) tabLive.textContent = 'Live Crawl (SSR + Chrome CSR)';
+      }
     }
   } catch (e) {}
 }
@@ -1117,21 +1171,28 @@ async function runCenterAudit() {
 
   btn.disabled = true;
   btn.textContent = 'Auditing…';
-  status.innerHTML = '<span style="color:var(--primary);">Fetching Desktop &amp; M-site SSR + scrolled Chrome CSR DOM (~20 seconds)…</span>';
+  status.innerHTML = liveServerMode === 'vercel-ssr'
+    ? '<span style="color:var(--primary);">Fetching Desktop &amp; M-site SSR HTML (~2 seconds)…</span>'
+    : '<span style="color:var(--primary);">Fetching Desktop &amp; M-site SSR + scrolled Chrome CSR DOM (~20 seconds)…</span>';
 
   try {
     const res = await fetch('/api/audit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url, type, label, csr: useCsr }),
+      body: JSON.stringify({ url, type, label, csr: liveServerMode === 'local' ? useCsr : false }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Audit failed');
-    REPORT = data.report;
+    if (data.page) {
+      REPORT.pages.push(data.page);
+      saveCustomPages();
+    } else if (data.report) {
+      REPORT = data.report;
+    }
     recomputeTotals();
     renderSidebar();
     selectView(data.pageId);
-    toast('Live audit complete!');
+    toast(data.warnings?.length ? 'Audit complete (see SSR warnings banner)' : 'Live audit complete!');
   } catch (err) {
     status.innerHTML = `<span style="color:var(--fail);">${esc(err.message)}</span>`;
     btn.disabled = false;
@@ -1324,6 +1385,12 @@ function renderPageDetail(page) {
         <button class="btn btn-sm" style="color:var(--fail); border-color:var(--fail-border);" onclick="deleteCustomPage('${esc(page.id)}')">Remove</button>
       </div>
     </div>
+    ${(page.warnings || []).length ? `
+      <div class="card mb-14" style="padding:10px 14px; background:var(--warn-bg); border-color:var(--warn-border); color:var(--warn); font-size:12px;">
+        <strong>SSR Notice:</strong>
+        ${(page.warnings || []).map(w => `<div style="margin-top:2px;">• ${esc(w)}</div>`).join('')}
+      </div>
+    ` : ''}
     ${Object.entries(page.variantMeta || {}).filter(([,v]) => v && v.ok === false).length ? `
       <div class="card mb-14" style="padding:10px 14px; background:var(--fail-bg); border-color:var(--fail-border); color:var(--fail); font-size:12px;">
         <strong>Some variants failed to fetch:</strong>
@@ -1790,21 +1857,28 @@ async function submitNewAudit() {
       return;
     }
     btn.disabled = true; btn.textContent = 'Auditing…';
-    msg.textContent = 'Fetching Desktop & M-site HTML (this takes ~10–25s with Chrome CSR)…';
+    msg.textContent = liveServerMode === 'vercel-ssr'
+      ? 'Fetching Desktop & M-site SSR HTML (~2 seconds)…'
+      : 'Fetching Desktop & M-site HTML (this takes ~10–25s with Chrome CSR)…';
     try {
       const res = await fetch('/api/audit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url, type, label, csr: useCsr }),
+        body: JSON.stringify({ url, type, label, csr: liveServerMode === 'local' ? useCsr : false }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Audit failed');
-      REPORT = data.report;
+      if (data.page) {
+        REPORT.pages.push(data.page);
+        saveCustomPages();
+      } else if (data.report) {
+        REPORT = data.report;
+      }
       recomputeTotals();
       renderSidebar();
       selectView(data.pageId);
       closeModal('modal-add');
-      toast('Live audit added to dashboard!');
+      toast(data.warnings?.length ? 'Audit added (check SSR notice)' : 'Live audit added to dashboard!');
     } catch (err) {
       msg.innerHTML = `<span style="color:var(--fail);">${esc(err.message)}</span>`;
     } finally {
@@ -1824,6 +1898,7 @@ async function submitNewAudit() {
       variants: { desktop_csr: d, mobile_csr: m },
       evaluation: evalBasicClient(d, m),
     });
+    saveCustomPages();
     recomputeTotals();
     renderSidebar();
     selectView(id);
@@ -1842,13 +1917,14 @@ function recomputeTotals() {
 
 async function deleteCustomPage(pageId) {
   if (!confirm('Remove this audited page from the dashboard?')) return;
-  if (liveServerAvailable && !pageId.startsWith('paste-')) {
+  if (liveServerMode === 'local' && !pageId.startsWith('paste-') && !pageId.startsWith('live-')) {
     const res = await fetch('/api/page/' + encodeURIComponent(pageId), { method: 'DELETE' });
     const data = await res.json();
     if (!res.ok) { toast(data.error || 'Failed to delete'); return; }
     REPORT = data.report;
   } else {
     REPORT.pages = REPORT.pages.filter(p => p.id !== pageId);
+    saveCustomPages();
     recomputeTotals();
   }
   selectView('overview');
@@ -1858,16 +1934,18 @@ async function deleteCustomPage(pageId) {
 async function clearAllPages() {
   if (!confirm('Clear all audited pages and return to the clean URL input screen?')) return;
   const ids = REPORT.pages.map(p => p.id);
-  if (liveServerAvailable) {
+  if (liveServerMode === 'local') {
     for (const id of ids) {
-      if (!id.startsWith('paste-')) {
+      if (!id.startsWith('paste-') && !id.startsWith('live-')) {
         await fetch('/api/page/' + encodeURIComponent(id), { method: 'DELETE' });
       }
     }
     REPORT.pages = [];
+    saveCustomPages();
     recomputeTotals();
   } else {
     REPORT.pages = [];
+    saveCustomPages();
     recomputeTotals();
   }
   selectView('overview');
@@ -1880,6 +1958,7 @@ async function clearAllPages() {
     document.getElementById('main-content').innerHTML = '<div class="empty">report_data.js not found. Run <code>python3 build_dashboard_data.py</code> first.</div>';
     return;
   }
+  loadCustomPages();
   renderEmailModal();
   renderSidebar();
   renderMain();

@@ -286,8 +286,7 @@ def check_raw_nested_p(raw_html):
     return hits
 
 
-def parse_snapshot(file_path):
-    raw = Path(file_path).read_text(encoding="utf-8", errors="replace")
+def parse_html(raw):
     parser = HeadingExtractor()
     parser.feed(raw)
     parser.close()
@@ -357,6 +356,11 @@ def parse_snapshot(file_path):
         "nestedPSamples": nested_p[:5],
         "headings": headings,
     }
+
+
+def parse_snapshot(file_path):
+    raw = Path(file_path).read_text(encoding="utf-8", errors="replace")
+    return parse_html(raw)
 
 
 def norm(text):
