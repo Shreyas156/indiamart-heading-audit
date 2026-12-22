@@ -21,7 +21,7 @@ const PAGES = [
   {
     id: 'pdp-fosroc',
     type: 'pdp',
-    label: 'PDP — Fosroc Conbextra GP2 (NP Digital Email)',
+    label: 'PDP — Fosroc Conbextra GP2 (Sample PDP)',
     url: 'https://www.indiamart.com/proddetail/fosroc-conbextra-gp2-chemical-22383075912.html',
     canonicalUrl: 'https://www.indiamart.com/proddetail/fosroc-conbextra-gp2-chemical-22383075912.html',
   },

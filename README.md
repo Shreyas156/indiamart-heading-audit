@@ -1,11 +1,12 @@
-# IndiaMART Heading Tag (H1–H6) Audit Dashboard
+# Heading Tag (H1–H6) Audit Dashboard
 
 Static SEO audit dashboard comparing **Desktop vs M-site** and **SSR vs CSR (Chrome CDP)** heading hierarchies across PDP, MCAT, City MCAT, and Company (FCP/MDC) pages.
 
-Includes a dedicated **Diff vs Ankit QA** tab highlighting:
-- Fixes already live since Ankit's sheet
-- False positives caused by CSS `text-transform`
-- Exact root causes missed in initial QA (m-site `<span>`/`<div>` FAQs, SSR→CSR FAQ wipe, `Related Categories` as `<div>`, `H1→H3` skips, duplicate `ARIA-H2`, geo-prompt `H2`, conditional pre-H1 `H4`s, FCP post-footer injected headings)
+## Views Included
+- **Simple Issues Guide** — plain-English, jargon-free cards grouped by page type so anyone can quickly understand what is wrong and what to fix.
+- **Changes vs Initial QA** — live re-audit delta showing items already fixed, CSS false positives, root causes missed earlier, and template variations.
+- **Overview & Matrix** — scores and failed checks across all 10 audited pages.
+- **Per-Page Views** — side-by-side H1–H6 tree, SSR vs CSR diff, checklist, and raw signals.
 
 ## Local Usage
 Open `index.html` directly, or run `python3 server.py` for live in-app URL auditing.

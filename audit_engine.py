@@ -3,7 +3,7 @@
 IndiaMART Heading (H1-H6) Audit Extractor & Rule Engine.
 Zero external dependencies (Python 3 stdlib only).
 Analyzes SSR & CSR HTML snapshots for Desktop vs M-site parity and
-every rule from the Nirbhay / Sumit / Prashant / Ayushi email thread.
+every agreed H1-H6 heading specification rule.
 """
 import html as html_lib
 import json
@@ -419,7 +419,7 @@ def run_page_rules(page_meta, variants_parsed):
         "H1 count = 1 on both",
         f"{d['h1Count']} H1: {', '.join(d['h1Texts'][:2]) or '(none)'}",
         f"{m['h1Count']} H1: {', '.join(m['h1Texts'][:2]) or '(none)'}",
-        email_ref="Nirbhay (Dec 14)"
+        email_ref="SEO Spec"
     ))
 
     # 2. Strict Rule: No heading before H1
@@ -431,7 +431,7 @@ def run_page_rules(page_meta, variants_parsed):
         "0 headings before H1 on both",
         f"{d_pre} before H1" + (": " + ", ".join(f"{h['tag']} '{h['text'][:35]}'" for h in d["preH1"][:4]) if d_pre else ""),
         f"{m_pre} before H1" + (": " + ", ".join(f"{h['tag']} '{h['text'][:35]}'" for h in m["preH1"][:4]) if m_pre else ""),
-        email_ref="Nirbhay / Prashant"
+        email_ref="SEO / PDP Spec"
     ))
 
     # 3. H1 text parity
@@ -450,7 +450,7 @@ def run_page_rules(page_meta, variants_parsed):
         "univ-h1-parity", "H1 text & casing match across Desktop & M-site", "Parity",
         h1_status, "Identical H1 text and case",
         d_h1 or "(missing)", m_h1 or "(missing)", note=h1_note,
-        email_ref="Nirbhay (Dec 14)"
+        email_ref="SEO Spec"
     ))
 
     # 4. Duplicate H2s
@@ -462,7 +462,7 @@ def run_page_rules(page_meta, variants_parsed):
         "0 duplicate H2s",
         "None" if not d_dup else ", ".join(f"'{k}' ×{v}" for k, v in list(d_dup.items())[:4]),
         "None" if not m_dup else ", ".join(f"'{k}' ×{v}" for k, v in list(m_dup.items())[:4]),
-        email_ref="Nirbhay (Dec 14)", severity="medium"
+        email_ref="SEO Spec", severity="medium"
     ))
 
     # 5. Heading level skips
@@ -492,7 +492,7 @@ def run_page_rules(page_meta, variants_parsed):
         "pass" if (d_sp == 0 and m_sp == 0) else "warn",
         "No glued words (e.g., 'forGrouting') or typos (e.g., 'gurgoan')",
         fmt_sp(d), fmt_sp(m),
-        email_ref="Nirbhay (Dec 14)", severity="low"
+        email_ref="SEO Spec", severity="low"
     ))
 
     # 7. Exact H2 sequence parity
@@ -515,10 +515,10 @@ def run_page_rules(page_meta, variants_parsed):
         "univ-h2-parity", "H2 list & order match between Desktop & M-site", "Parity",
         h2p_status, "Identical H2 headings and order",
         f"{len(d_h2s)} H2s", f"{len(m_h2s)} H2s", note=h2p_note,
-        email_ref="Nirbhay (Dec 14)"
+        email_ref="SEO Spec"
     ))
 
-    # 8. Footer H4 headings (Ankit QA suggestion)
+    # 8. Footer H4 headings (QA Checklist)
     d_ftr_h4 = [h for h in d["headings"] if h["level"] == 4 and h.get("inFooter")]
     m_ftr_h4 = [h for h in m["headings"] if h["level"] == 4 and h.get("inFooter")]
     checks.append(make_check(
@@ -527,10 +527,10 @@ def run_page_rules(page_meta, variants_parsed):
         "0 footer H4 headings on both Desktop & M-site",
         f"{len(d_ftr_h4)} footer H4s" + (": " + ", ".join(h["text"] for h in d_ftr_h4[:6]) if d_ftr_h4 else ""),
         f"{len(m_ftr_h4)} footer H4s" + (": " + ", ".join(h["text"] for h in m_ftr_h4[:6]) if m_ftr_h4 else ""),
-        email_ref="Ankit QA (Dec 22)", severity="medium"
+        email_ref="QA Checklist", severity="medium"
     ))
 
-    # 9. Popup / Login / CTA prompt headings (Ankit QA suggestion)
+    # 9. Popup / Login / CTA prompt headings (QA Checklist)
     popup_rx = re.compile(r"(login to view|login to connect|unlock more verified|looks like you.?re far from|^looking for\b)", re.I)
     d_pop = [h for h in d["headings"] if popup_rx.search(h["text"])]
     m_pop = [h for h in m["headings"] if popup_rx.search(h["text"])]
@@ -540,7 +540,7 @@ def run_page_rules(page_meta, variants_parsed):
         "Popup / login / 'Looking for...' prompts rendered as div/p/span",
         "None" if not d_pop else "; ".join(f"{h['tag']}: {h['text'][:45]}" for h in d_pop[:4]),
         "None" if not m_pop else "; ".join(f"{h['tag']}: {h['text'][:45]}" for h in m_pop[:4]),
-        email_ref="Prashant / Ankit QA (Dec 22)", severity="high"
+        email_ref="PDP Spec / QA Checklist", severity="high"
     ))
 
     # 10. SSR vs CSR heading diff
@@ -565,8 +565,8 @@ def run_page_rules(page_meta, variants_parsed):
             "Document any headings added/changed by client-side JS",
             "Identical" if d_same else f"SSR: {d_ssr['totalHeadings']} vs CSR: {d_csr['totalHeadings']} headings",
             "Identical" if m_same else f"SSR: {m_ssr['totalHeadings']} vs CSR: {m_csr['totalHeadings']} headings",
-            note="Critical for Googlebot indexing and Ayushi's HSN SSR/CSR fix.",
-            email_ref="Nirbhay / Ayushi", severity="medium"
+            note="Critical for Googlebot indexing and HSN SSR/CSR heading consistency.",
+            email_ref="SEO / Company Spec", severity="medium"
         ))
 
     # ---- PAGE-SPECIFIC RULES ----
@@ -598,7 +598,7 @@ def _pdp_rules(d, m, d_ssr, m_ssr):
         "Factsheet H4s → <p>, login popup moved below H1",
         f"Login pre-H1: {len(d_login_pre)}, H4 pre-H1: {len(d_fact_pre)}" + (f" ({', '.join(h['text'][:25] for h in d['preH1'][:4])})" if (d_login_pre or d_fact_pre) else ""),
         f"{len(m['preH1'])} pre-H1 headings",
-        email_ref="Prashant (Dec 17)"
+        email_ref="PDP Spec"
     ))
 
     # M-site "Login to view seller ratings & reviews" not H2
@@ -610,7 +610,7 @@ def _pdp_rules(d, m, d_ssr, m_ssr):
         "No heading tag on login callout",
         "None" if not d_login_h else ", ".join(f"{h['tag']}: {h['text'][:45]}" for h in d_login_h),
         "None" if not m_login_h else ", ".join(f"{h['tag']}: {h['text'][:45]}" for h in m_login_h),
-        email_ref="Prashant (Dec 17)"
+        email_ref="PDP Spec"
     ))
 
     # Top Local Sellers heading must be H2 (not H3)
@@ -629,7 +629,7 @@ def _pdp_rules(d, m, d_ssr, m_ssr):
         st, "H2 on both Desktop & M-site",
         ", ".join(f"{h['tag']}: {h['text'][:55]}" for h in d_top) or "(not present)",
         ", ".join(f"{h['tag']}: {h['text'][:55]}" for h in m_top) or "(not present)",
-        email_ref="Prashant (Dec 17)"
+        email_ref="PDP Spec"
     ))
 
     # Product cards demoted (no H2/H3 cards under recommendations)
@@ -656,7 +656,7 @@ def _pdp_rules(d, m, d_ssr, m_ssr):
         status_cards, "0 product card headings on Desktop & M-site",
         f"{len(d_cards)} card-like H2/H3" + (": " + ", ".join(f"{h['tag']} '{h['text'][:25]}'" for h in d_cards[:4]) if d_cards else f" (total H3: {d_h3_count})"),
         f"{len(m_cards)} card-like H2/H3, {m_h2_extra} non-section H2s" + (": " + ", ".join(f"{h['tag']} '{h['text'][:25]}'" for h in m_cards[:4]) if m_cards else ""),
-        email_ref="Prashant (Dec 17)"
+        email_ref="PDP Spec"
     ))
 
     # Related Categories must be H2 "Related Categories" and tiles as div (not H3)
@@ -680,7 +680,7 @@ def _pdp_rules(d, m, d_ssr, m_ssr):
         ", ".join(f"{h['tag']}: {h['text']}" for h in d_rel) or "(not present)",
         ", ".join(f"{h['tag']}: {h['text']}" for h in m_rel) or "(not present)",
         note="Check outline below to verify no H3 category tiles immediately follow this H2.",
-        email_ref="Prashant (Dec 17)"
+        email_ref="PDP Spec"
     ))
 
     # Ratings & Reviews standalone H2 "Ratings & Reviews of {Seller}"
@@ -699,7 +699,7 @@ def _pdp_rules(d, m, d_ssr, m_ssr):
         rev_st, "Independent H2 (not H3 under Product Specification)",
         ", ".join(f"{h['tag']}: {h['text']}" for h in d_rev) or "(not present)",
         ", ".join(f"{h['tag']}: {h['text']}" for h in m_rev) or "(not present)",
-        email_ref="Prashant (Dec 17)"
+        email_ref="PDP Spec"
     ))
 
     # "Customer Reviews (N)" demoted from H3 to div/p
@@ -711,7 +711,7 @@ def _pdp_rules(d, m, d_ssr, m_ssr):
         "No heading tag on 'Customer Reviews (N)'",
         "None" if not d_cust else ", ".join(f"{h['tag']}: {h['text']}" for h in d_cust),
         "None" if not m_cust else ", ".join(f"{h['tag']}: {h['text']}" for h in m_cust),
-        email_ref="Prashant (Dec 17) / Ankit QA (Dec 22)"
+        email_ref="PDP Spec / QA Checklist"
     ))
 
     # Additional Information H2
@@ -730,10 +730,10 @@ def _pdp_rules(d, m, d_ssr, m_ssr):
         add_st, "H2 'Additional Information' on both",
         ", ".join(f"{h['tag']}: {h['text']}" for h in d_add) or "(not present)",
         ", ".join(f"{h['tag']}: {h['text']}" for h in m_add) or "(not present)",
-        email_ref="Prashant (Dec 17)", severity="medium"
+        email_ref="PDP Spec", severity="medium"
     ))
 
-    # One-sided PDP headings from Nirbhay's report
+    # One-sided PDP heading checks
     for key, label, pat in [
         ("pdp-spec", "Product Specification heading parity", r"product specification"),
         ("pdp-desc", "Product Description heading parity", r"product description"),
@@ -751,7 +751,7 @@ def _pdp_rules(d, m, d_ssr, m_ssr):
             "Present at same heading level on both (or absent on both)",
             ", ".join(f"{h['tag']}: {h['text'][:45]}" for h in dh) or "(absent)",
             ", ".join(f"{h['tag']}: {h['text'][:45]}" for h in mh) or "(absent)",
-            email_ref="Nirbhay (Dec 14)", severity="medium"
+            email_ref="SEO Spec", severity="medium"
         ))
 
     return checks
@@ -790,7 +790,7 @@ def _company_rules(ptype, d, m, d_ssr, m_ssr, d_csr, m_csr):
             "Matching H2 on Desktop & M-site",
             ", ".join(f"{h['tag']}: {h['text'][:50]}" for h in (dh or dh_any)) or "(absent)",
             ", ".join(f"{h['tag']}: {h['text'][:50]}" for h in (mh or mh_any)) or "(absent)",
-            note=note, email_ref="Ayushi (Dec 18)"
+            note=note, email_ref="Company Spec"
         ))
 
     # Desktop About Us nested <p> inside <p>
@@ -803,7 +803,7 @@ def _company_rules(ptype, d, m, d_ssr, m_ssr, d_csr, m_csr):
         "0 nested <p> tags (outer tag changed to <div>)",
         f"SSR: {d_ssr_nested}, CSR: {d_nested}" + (f" ({d_ssr['nestedPSamples'][0]['snippet'][:60]}...)" if d_ssr and d_ssr_nested else ""),
         f"CSR: {m_nested}",
-        email_ref="Ayushi (Dec 18)"
+        email_ref="Company Spec"
     ))
 
     # Desktop category names are visible linked H3s under Products
@@ -817,7 +817,7 @@ def _company_rules(ptype, d, m, d_ssr, m_ssr, d_csr, m_csr):
         "Linked H3 per category on both Desktop & M-site",
         f"{len(d_h3_linked)} linked / {len(d_h3_all)} total H3s",
         f"{len(m_h3_linked)} linked / {len(m_h3_all)} total H3s",
-        email_ref="Ayushi (Dec 18)"
+        email_ref="Company Spec"
     ))
 
     # M-site product cards demoted (no 8 competing H2s)
@@ -830,7 +830,7 @@ def _company_rules(ptype, d, m, d_ssr, m_ssr, d_csr, m_csr):
         "0 product-card H2s on M-site (previously 8 competing H2s)",
         f"{len(d_extra_h2)} non-section H2s" + (": " + ", ".join(h["text"][:25] for h in d_extra_h2[:4]) if d_extra_h2 else ""),
         f"{len(m_extra_h2)} non-section H2s" + (": " + ", ".join(h["text"][:25] for h in m_extra_h2[:4]) if m_extra_h2 else ""),
-        email_ref="Ayushi (Dec 18)"
+        email_ref="Company Spec"
     ))
 
     # M-site HSN SSR vs CSR consistency (both must be H2!)
@@ -851,7 +851,7 @@ def _company_rules(ptype, d, m, d_ssr, m_ssr, d_csr, m_csr):
         hsn_st, "SSR = H2 AND CSR = H2 (SSR used to be H3)",
         f"SSR: {', '.join(h['tag']+':'+h['text'][:20] for h in d_hsn_ssr) or '(none)'} | CSR: {', '.join(h['tag']+':'+h['text'][:20] for h in d_hsn_csr) or '(none)'}",
         f"SSR: {', '.join(h['tag']+':'+h['text'][:20] for h in m_hsn_ssr) or '(none)'} | CSR: {', '.join(h['tag']+':'+h['text'][:20] for h in m_hsn_csr) or '(none)'}",
-        email_ref="Ayushi (Dec 18)"
+        email_ref="Company Spec"
     ))
 
     # M-site ARIA-H2 duplicate contact heading
@@ -863,7 +863,7 @@ def _company_rules(ptype, d, m, d_ssr, m_ssr, d_csr, m_csr):
             "warn", "Use native semantic H2 tags once per section (no duplicate ARIA headings)",
             "None" if not d_aria else ", ".join(f"{h['tag']}: {h['text'][:40]}" for h in d_aria),
             "None" if not m_aria else ", ".join(f"{h['tag']}: {h['text'][:40]}" for h in m_aria),
-            email_ref="Ankit QA (Dec 22)", severity="low"
+            email_ref="QA Checklist", severity="low"
         ))
 
     return checks
@@ -880,7 +880,7 @@ def _mcat_rules(d, m, d_ssr=None, m_ssr=None, is_city=False):
         "English only in H1 on both Desktop & M-site",
         d["h1Texts"][0] if d["h1Texts"] else "(none)",
         m["h1Texts"][0] if m["h1Texts"] else "(none)",
-        email_ref="Sumit (Dec 15)"
+        email_ref="MCAT Spec"
     ))
 
     if is_city:
@@ -895,7 +895,7 @@ def _mcat_rules(d, m, d_ssr=None, m_ssr=None, is_city=False):
             "'{MCAT} in {City}' on both",
             d["h1Texts"][0] if d["h1Texts"] else "(none)",
             m["h1Texts"][0] if m["h1Texts"] else "(none)",
-            email_ref="Sumit (Dec 15)"
+            email_ref="MCAT Spec"
         ))
 
         # Price heading H2 right after H1 + no lower H3 "Popular Price in..."
@@ -911,7 +911,7 @@ def _mcat_rules(d, m, d_ssr=None, m_ssr=None, is_city=False):
             "H2 'Price in {City}' right under H1; no H3 'Popular Price'",
             ", ".join(f"{h['tag']} (#{h['index']}): {h['text'][:50]}" for h in d_price) or "(none)",
             ", ".join(f"{h['tag']} (#{h['index']}): {h['text'][:50]}" for h in m_price) or "(none)",
-            email_ref="Sumit (Dec 15)"
+            email_ref="MCAT Spec"
         ))
 
         # Date format parity in price line
@@ -930,8 +930,8 @@ def _mcat_rules(d, m, d_ssr=None, m_ssr=None, is_city=False):
             dt_st, "Same format on both ('14 Dec 2026' OR 'Dec 2026')",
             ", ".join(f"{x['match']} ({x['kind']})" for x in d_dates[:3]) or "(none)",
             ", ".join(f"{x['match']} ({x['kind']})" for x in m_dates[:3]) or "(none)",
-            note="Email thread didn't pick DMY vs MY yet — verify both use the same format.",
-            email_ref="Sumit (Dec 15)", severity="medium"
+            note="Date format (DMY vs MY) is not finalized yet — verify both use the same format.",
+            email_ref="MCAT Spec", severity="medium"
         ))
 
         # Nearby cities H2
@@ -943,7 +943,7 @@ def _mcat_rules(d, m, d_ssr=None, m_ssr=None, is_city=False):
             "H2 'Nearby cities' on both Desktop & M-site",
             ", ".join(f"{h['tag']}: {h['text']}" for h in d_near) or "(missing)",
             ", ".join(f"{h['tag']}: {h['text']}" for h in m_near) or "(missing)",
-            email_ref="Sumit (Dec 15)"
+            email_ref="MCAT Spec"
         ))
     else:
         # All-India has NO price block
@@ -955,7 +955,7 @@ def _mcat_rules(d, m, d_ssr=None, m_ssr=None, is_city=False):
             "No price block/H2 on All-India MCAT",
             ", ".join(f"{h['tag']}: {h['text'][:40]}" for h in d_price) or "None (expected)",
             ", ".join(f"{h['tag']}: {h['text'][:40]}" for h in m_price) or "None (expected)",
-            email_ref="Sumit (Dec 15)", severity="low"
+            email_ref="MCAT Spec", severity="low"
         ))
 
     # Shop by type / brand OR Browse by category / brand
@@ -974,8 +974,8 @@ def _mcat_rules(d, m, d_ssr=None, m_ssr=None, is_city=False):
         tb_st, "Single matching H2 on both (no separate 'Categories' / 'Brands')",
         ", ".join(f"{h['tag']}: {h['text']}" for h in (d_tb + d_old)) or "(missing)",
         ", ".join(f"{h['tag']}: {h['text']}" for h in (m_tb + m_old)) or "(missing)",
-        note="Flagged email ambiguity: spec says 'Shop by type / brand', bullets say 'Browse by category / brand'.",
-        email_ref="Sumit (Dec 15)"
+        note="Open spec ambiguity: summary says 'Shop by type / brand', bullets say 'Browse by category / brand'.",
+        email_ref="MCAT Spec"
     ))
 
     # FAQs H2 + H3 per question + identical question set
@@ -1012,7 +1012,7 @@ def _mcat_rules(d, m, d_ssr=None, m_ssr=None, is_city=False):
         faq_st, "Same FAQ H2 and same H3 questions on Desktop & M-site",
         f"H2: {d_faq_h2[0]['text'] if d_faq_h2 else '(missing)'} | {len(d_qs)} H3 Qs",
         f"H2: {m_faq_h2[0]['text'] if m_faq_h2 else '(missing)'} | {len(m_qs)} H3 Qs",
-        note=faq_note, email_ref="Sumit (Dec 15)"
+        note=faq_note, email_ref="MCAT Spec"
     ))
 
     # Related categories H2
@@ -1024,10 +1024,10 @@ def _mcat_rules(d, m, d_ssr=None, m_ssr=None, is_city=False):
         "H2 'Related categories' on both Desktop & M-site",
         ", ".join(f"{h['tag']}: {h['text']}" for h in d_rel) or "(missing)",
         ", ".join(f"{h['tag']}: {h['text']}" for h in m_rel) or "(missing)",
-        email_ref="Sumit (Dec 15)"
+        email_ref="MCAT Spec"
     ))
 
-    # Known exclusions from Sumit's email + Ankit's heading-level consistency check
+    # Known scope exclusions + heading-level consistency check
     d_best = find_headings(d, r"^best .+ sellers")
     m_best = find_headings(m, r"^best .+ sellers")
     best_match = (bool(d_best) and bool(m_best) and d_best[0]["level"] == m_best[0]["level"])
@@ -1037,10 +1037,10 @@ def _mcat_rules(d, m, d_ssr=None, m_ssr=None, is_city=False):
         "Same heading level (H2) on both Desktop & M-site",
         ", ".join(f"{h['tag']}: {h['text'][:45]}" for h in d_best) or "(missing)",
         ", ".join(f"{h['tag']}: {h['text'][:45]}" for h in m_best) or "(missing)",
-        email_ref="Nirbhay (Dec 14) / Ankit QA (Dec 22)", severity="high"
+        email_ref="SEO Spec / QA Checklist", severity="high"
     ))
 
-    # Product card heading level consistency across Desktop vs M-site (Ankit Dec 22)
+    # Product card heading level consistency across Desktop vs M-site (QA Checklist)
     def dominant_card_level(data):
         non_sec = [
             h["level"] for h in data["headings"]
@@ -1058,20 +1058,20 @@ def _mcat_rules(d, m, d_ssr=None, m_ssr=None, is_city=False):
     checks.append(make_check(
         "mcat-card-level-parity", "Product cards use one consistent heading level on Desktop & M-site", "Parity",
         "pass" if (d_clvl and d_clvl == m_clvl) else "fail",
-        "Same heading level for product cards on both (Sumit excluded removing them; Ankit requested one level)",
+        "Same heading level for product cards on both (Removal is out of scope; QA Checklist requests one level)",
         f"{d_clvl} ({d_ccnt} cards)" if d_clvl else "(none)",
         f"{m_clvl} ({m_ccnt} cards)" if m_clvl else "(none)",
         note="Desktop uses H2 for main listing cards (H3 for Best Sellers); M-site uses H3 (skipping H2).",
-        email_ref="Ankit QA (Dec 22)", severity="medium"
+        email_ref="QA Checklist", severity="medium"
     ))
 
     checks.append(make_check(
-        "mcat-excl-cards", "Product card headings kept (Explicitly out of scope per Sumit)", "Universal",
-        "excluded", "Not being removed per Sumit (Dec 15)",
+        "mcat-excl-cards", "Product card headings kept (out of current scope)", "Universal",
+        "excluded", "Not being removed per MCAT Spec",
         f"Total headings: {d['totalHeadings']} (H2: {d['counts']['H2']}, H3: {d['counts']['H3']})",
         f"Total headings: {m['totalHeadings']} (H2: {m['counts']['H2']}, H3: {m['counts']['H3']})",
-        note="Sumit explicitly excluded removing headings from product names on cards and adding 'Suppliers and products' H2.",
-        email_ref="Sumit (Dec 15)", severity="low"
+        note="Removing headings from product names on cards is currently out of scope and adding 'Suppliers and products' H2.",
+        email_ref="MCAT Spec", severity="low"
     ))
 
     # SSR vs CSR FAQ note
@@ -1087,7 +1087,7 @@ def _mcat_rules(d, m, d_ssr=None, m_ssr=None, is_city=False):
                 f"SSR: {len(d_ssr_faq)} FAQ tags → CSR: {len(d_csr_faq)}",
                 f"SSR: {len(m_ssr_faq)} FAQ tags → CSR: {len(m_csr_faq)}",
                 note="FAQ heading tags exist in initial SSR HTML but disappear after JS renders!",
-                email_ref="Ankit QA (Dec 22)", severity="high"
+                email_ref="QA Checklist", severity="high"
             ))
 
     return checks
@@ -1132,18 +1132,18 @@ def build_report():
         "generatedAt": __import__("datetime").datetime.now().isoformat(),
         "totals": totals,
         "emailContext": {
-            "subject": "Re: Heading tags (H1–H6) differ between msite and desktop on PDP, MCAT, City MCAT and Company pages",
+            "subject": "Heading tags (H1–H6) parity audit — Desktop vs M-site (PDP, MCAT, City MCAT, Company)",
             "statusTable": [
-                {"pageType": "Company (FCP & MDC)", "owner": "Ayushi Panday / Sarika", "status": "Claimed Fixed", "date": "Dec 18, 10:37 AM"},
-                {"pageType": "IMPCAT (All-India)", "owner": "Sumit Yadav / Nalin", "status": "Claimed Live", "date": "Dec 18, 3:06 PM"},
-                {"pageType": "City MCAT", "owner": "Sumit Yadav / Nalin", "status": "Verify if live w/ MCAT", "date": "Dec 18, 3:06 PM"},
-                {"pageType": "PDP", "owner": "Prashant Bajaj / Divyansh / Sayan", "status": "Spec only (Unconfirmed)", "date": "Dec 17, 11:27 AM"},
+                {"pageType": "Company (FCP & MDC)", "owner": "Company Pages Team", "status": "Claimed Fixed", "date": "Phase 1"},
+                {"pageType": "IMPCAT (All-India)", "owner": "MCAT Team", "status": "Claimed Live", "date": "Phase 1"},
+                {"pageType": "City MCAT", "owner": "MCAT Team", "status": "Verify if live w/ MCAT", "date": "Phase 1"},
+                {"pageType": "PDP", "owner": "PDP Team", "status": "Spec only (Unconfirmed)", "date": "Phase 2"},
             ],
             "ambiguities": [
                 "MCAT heading wording conflict: 'Shop by type / brand' (common spec) vs 'Browse by category / brand' (bullets).",
                 "City MCAT price date format undecided: '14 Dec 2026' (m-site) vs 'Dec 2026' (desktop).",
                 "Company section wording conflict: 'Products and Services' (target) vs 'More/Other categories from this seller' (m-site fix).",
-                "PDP deployment was never confirmed live before QA audit request.",
+                "PDP deployment was never confirmed live before the QA re-audit.",
                 "PDP parity matrix lists 'None' under Desktop for Recommendations & Reviews while requiring H2 on both.",
             ],
         },

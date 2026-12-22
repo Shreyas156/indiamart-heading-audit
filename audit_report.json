@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T10:32:12.142604",
+  "generatedAt": "2026-12-22T10:43:22.505829",
   "totals": {
     "pass": 92,
     "fail": 67,
@@ -9,38 +9,38 @@
     "score": 57
   },
   "emailContext": {
-    "subject": "Re: Heading tags (H1–H6) differ between msite and desktop on PDP, MCAT, City MCAT and Company pages",
+    "subject": "Heading tags (H1–H6) parity audit — Desktop vs M-site (PDP, MCAT, City MCAT, Company)",
     "statusTable": [
       {
         "pageType": "Company (FCP & MDC)",
-        "owner": "Ayushi Panday / Sarika",
+        "owner": "Company Pages Team",
         "status": "Claimed Fixed",
-        "date": "Dec 18, 10:37 AM"
+        "date": "Phase 1"
       },
       {
         "pageType": "IMPCAT (All-India)",
-        "owner": "Sumit Yadav / Nalin",
+        "owner": "MCAT Team",
         "status": "Claimed Live",
-        "date": "Dec 18, 3:06 PM"
+        "date": "Phase 1"
       },
       {
         "pageType": "City MCAT",
-        "owner": "Sumit Yadav / Nalin",
+        "owner": "MCAT Team",
         "status": "Verify if live w/ MCAT",
-        "date": "Dec 18, 3:06 PM"
+        "date": "Phase 1"
       },
       {
         "pageType": "PDP",
-        "owner": "Prashant Bajaj / Divyansh / Sayan",
+        "owner": "PDP Team",
         "status": "Spec only (Unconfirmed)",
-        "date": "Dec 17, 11:27 AM"
+        "date": "Phase 2"
       }
     ],
     "ambiguities": [
       "MCAT heading wording conflict: 'Shop by type / brand' (common spec) vs 'Browse by category / brand' (bullets).",
       "City MCAT price date format undecided: '14 Dec 2026' (m-site) vs 'Dec 2026' (desktop).",
       "Company section wording conflict: 'Products and Services' (target) vs 'More/Other categories from this seller' (m-site fix).",
-      "PDP deployment was never confirmed live before QA audit request.",
+      "PDP deployment was never confirmed live before the QA re-audit.",
       "PDP parity matrix lists 'None' under Desktop for Recommendations & Reviews while requiring H2 on both."
     ]
   },
@@ -1983,7 +1983,7 @@
             "desktop": "1 H1: With Ribs Rajuri Fe 550 Steel Tmt Bar",
             "mobile": "1 H1: With Ribs Rajuri Fe 550 Steel Tmt Bar",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -1995,7 +1995,7 @@
             "desktop": "4 before H1: H4 'Proprietorship', H4 '2017', H4 '5 - 25 Cr', H4 'Jul 2017'",
             "mobile": "0 before H1",
             "note": "",
-            "emailRef": "Nirbhay / Prashant",
+            "emailRef": "SEO / PDP Spec",
             "severity": "high"
           },
           {
@@ -2007,7 +2007,7 @@
             "desktop": "With Ribs Rajuri Fe 550 Steel Tmt Bar",
             "mobile": "With Ribs Rajuri Fe 550 Steel Tmt Bar",
             "note": "Exact character & case match",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -2019,7 +2019,7 @@
             "desktop": "None",
             "mobile": "None",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -2043,7 +2043,7 @@
             "desktop": "None found",
             "mobile": "spacing: forTMT",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "low"
           },
           {
@@ -2055,7 +2055,7 @@
             "desktop": "6 H2s",
             "mobile": "8 H2s",
             "note": "2 desktop-only H2s, 4 m-site-only H2s",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -2067,7 +2067,7 @@
             "desktop": "6 footer H4s: Company, Help & Support, Suppliers Tool Kit, Buyers Tool Kit, Accounting Solutions, Also From IndiaMART",
             "mobile": "3 footer H4s: Suppliers Tool Kit, Buyers Tool Kit, Accounting Solutions",
             "note": "",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "medium"
           },
           {
@@ -2079,7 +2079,7 @@
             "desktop": "None",
             "mobile": "H2: Login to view seller ratings & reviews; H3: Looking for TMT Steel Bars?",
             "note": "",
-            "emailRef": "Prashant / Ankit QA (Dec 22)",
+            "emailRef": "PDP Spec / QA Checklist",
             "severity": "high"
           },
           {
@@ -2090,8 +2090,8 @@
             "expected": "Document any headings added/changed by client-side JS",
             "desktop": "SSR: 7 vs CSR: 32 headings",
             "mobile": "SSR: 9 vs CSR: 15 headings",
-            "note": "Critical for Googlebot indexing and Ayushi's HSN SSR/CSR fix.",
-            "emailRef": "Nirbhay / Ayushi",
+            "note": "Critical for Googlebot indexing and HSN SSR/CSR heading consistency.",
+            "emailRef": "SEO / Company Spec",
             "severity": "medium"
           },
           {
@@ -2103,7 +2103,7 @@
             "desktop": "Login pre-H1: 0, H4 pre-H1: 4 (Proprietorship, 2017, 5 - 25 Cr, Jul 2017)",
             "mobile": "0 pre-H1 headings",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -2115,7 +2115,7 @@
             "desktop": "None",
             "mobile": "H2: Login to view seller ratings & reviews",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -2127,7 +2127,7 @@
             "desktop": "H2: Top Local Sellers Near You For TMT Steel Bars",
             "mobile": "H2: Top local sellers near you forTMT Steel Bars",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -2139,7 +2139,7 @@
             "desktop": "14 card-like H2/H3: H3 '8 mm Trishul TMT Steel Ba', H3 'Mild Steel Round Tmt Bar,', H3 'Jindal Tmt Bars', H3 '8 mm Rajuri Fe 550 Steel '",
             "mobile": "0 card-like H2/H3, 0 non-section H2s",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -2151,7 +2151,7 @@
             "desktop": "H2: Explore Related Categories",
             "mobile": "H2: Related Categories",
             "note": "Check outline below to verify no H3 category tiles immediately follow this H2.",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -2163,7 +2163,7 @@
             "desktop": "H2: Ratings & Reviews of Maharashtra Sales Corporation",
             "mobile": "H2: Ratings & Reviews of Maharashtra Sales Corporation, H2: Login to view seller ratings & reviews",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -2175,7 +2175,7 @@
             "desktop": "H3: Customer Reviews (34)",
             "mobile": "H3: Customer Reviews (34)",
             "note": "",
-            "emailRef": "Prashant (Dec 17) / Ankit QA (Dec 22)",
+            "emailRef": "PDP Spec / QA Checklist",
             "severity": "high"
           },
           {
@@ -2187,7 +2187,7 @@
             "desktop": "H2: Additional Information",
             "mobile": "H2: Additional Information",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "medium"
           },
           {
@@ -2199,7 +2199,7 @@
             "desktop": "(absent)",
             "mobile": "H2: Product Specification",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -2211,7 +2211,7 @@
             "desktop": "(absent)",
             "mobile": "(absent)",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -2223,7 +2223,7 @@
             "desktop": "(absent)",
             "mobile": "(absent)",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -2235,7 +2235,7 @@
             "desktop": "H2: About Maharashtra Sales Corporation",
             "mobile": "H2: About Maharashtra Sales Corporation",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           }
         ],
@@ -2252,7 +2252,7 @@
     {
       "id": "pdp-fosroc",
       "type": "pdp",
-      "label": "PDP — Fosroc Conbextra GP2 (NP Digital Email)",
+      "label": "PDP — Fosroc Conbextra GP2 (Sample PDP)",
       "url": "https://www.indiamart.com/proddetail/fosroc-conbextra-gp2-chemical-22383075912.html",
       "fetchedAt": "2026-12-22T05:00:26.266Z",
       "variantMeta": {
@@ -4043,7 +4043,7 @@
             "desktop": "1 H1: Fosroc Conbextra GP2 Chemical, Packaging Size: 25 Kg",
             "mobile": "1 H1: Fosroc Conbextra GP2 Chemical, Packaging Size: 25 Kg",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -4055,7 +4055,7 @@
             "desktop": "4 before H1: H4 'Proprietorship', H4 '2017', H4 '1.5 - 5 Cr', H4 'Aug 2011'",
             "mobile": "0 before H1",
             "note": "",
-            "emailRef": "Nirbhay / Prashant",
+            "emailRef": "SEO / PDP Spec",
             "severity": "high"
           },
           {
@@ -4067,7 +4067,7 @@
             "desktop": "Fosroc Conbextra GP2 Chemical, Packaging Size: 25 Kg",
             "mobile": "Fosroc Conbextra GP2 Chemical, Packaging Size: 25 Kg",
             "note": "Exact character & case match",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -4079,7 +4079,7 @@
             "desktop": "None",
             "mobile": "None",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -4103,7 +4103,7 @@
             "desktop": "None found",
             "mobile": "spacing: forGrouting",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "low"
           },
           {
@@ -4115,7 +4115,7 @@
             "desktop": "5 H2s",
             "mobile": "8 H2s",
             "note": "2 desktop-only H2s, 5 m-site-only H2s",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -4127,7 +4127,7 @@
             "desktop": "6 footer H4s: Company, Help & Support, Suppliers Tool Kit, Buyers Tool Kit, Accounting Solutions, Also From IndiaMART",
             "mobile": "3 footer H4s: Suppliers Tool Kit, Buyers Tool Kit, Accounting Solutions",
             "note": "",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "medium"
           },
           {
@@ -4139,7 +4139,7 @@
             "desktop": "None",
             "mobile": "H2: Login to view seller ratings & reviews; H2: Looks like you're far from these sellers; H3: Looking for Grouting Compound?",
             "note": "",
-            "emailRef": "Prashant / Ankit QA (Dec 22)",
+            "emailRef": "PDP Spec / QA Checklist",
             "severity": "high"
           },
           {
@@ -4150,8 +4150,8 @@
             "expected": "Document any headings added/changed by client-side JS",
             "desktop": "SSR: 7 vs CSR: 27 headings",
             "mobile": "SSR: 8 vs CSR: 15 headings",
-            "note": "Critical for Googlebot indexing and Ayushi's HSN SSR/CSR fix.",
-            "emailRef": "Nirbhay / Ayushi",
+            "note": "Critical for Googlebot indexing and HSN SSR/CSR heading consistency.",
+            "emailRef": "SEO / Company Spec",
             "severity": "medium"
           },
           {
@@ -4163,7 +4163,7 @@
             "desktop": "Login pre-H1: 0, H4 pre-H1: 4 (Proprietorship, 2017, 1.5 - 5 Cr, Aug 2011)",
             "mobile": "0 pre-H1 headings",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -4175,7 +4175,7 @@
             "desktop": "None",
             "mobile": "H2: Login to view seller ratings & reviews",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -4187,7 +4187,7 @@
             "desktop": "H2: Top Local Sellers Near You For Grouting Compound",
             "mobile": "H2: Top local sellers near you forGrouting Compound",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -4199,7 +4199,7 @@
             "desktop": "10 card-like H2/H3: H3 'Fosroc Conbextra Ep 10 M,', H3 'Fosroc Cebex 100 Construc', H3 'Fosroc Conbextra Gp2 Grou', H3 'Fosroc Lokfix E 77'",
             "mobile": "0 card-like H2/H3, 0 non-section H2s",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -4211,7 +4211,7 @@
             "desktop": "H2: Explore Related Categories",
             "mobile": "H2: Related Categories",
             "note": "Check outline below to verify no H3 category tiles immediately follow this H2.",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -4223,7 +4223,7 @@
             "desktop": "H2: Ratings & Reviews of Atul Traders",
             "mobile": "H2: Ratings & Reviews of Atul Traders, H2: Login to view seller ratings & reviews",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -4235,7 +4235,7 @@
             "desktop": "H3: Customer Reviews (30)",
             "mobile": "H3: Customer Reviews (30)",
             "note": "",
-            "emailRef": "Prashant (Dec 17) / Ankit QA (Dec 22)",
+            "emailRef": "PDP Spec / QA Checklist",
             "severity": "high"
           },
           {
@@ -4247,7 +4247,7 @@
             "desktop": "H2: Additional Information",
             "mobile": "H2: Additional Information",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "medium"
           },
           {
@@ -4259,7 +4259,7 @@
             "desktop": "(absent)",
             "mobile": "H2: Product Specification",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -4271,7 +4271,7 @@
             "desktop": "(absent)",
             "mobile": "(absent)",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -4283,7 +4283,7 @@
             "desktop": "(absent)",
             "mobile": "(absent)",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -4295,7 +4295,7 @@
             "desktop": "H2: About Atul Traders",
             "mobile": "H2: About Atul Traders",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           }
         ],
@@ -5923,7 +5923,7 @@
             "desktop": "1 H1: M.R. Silk Interantional",
             "mobile": "1 H1: M.R. Silk Interantional",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -5935,7 +5935,7 @@
             "desktop": "0 before H1",
             "mobile": "0 before H1",
             "note": "",
-            "emailRef": "Nirbhay / Prashant",
+            "emailRef": "SEO / PDP Spec",
             "severity": "high"
           },
           {
@@ -5947,7 +5947,7 @@
             "desktop": "M.R. Silk Interantional",
             "mobile": "M.R. Silk Interantional",
             "note": "Exact character & case match",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -5959,7 +5959,7 @@
             "desktop": "None",
             "mobile": "None",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -5983,7 +5983,7 @@
             "desktop": "None found",
             "mobile": "None found",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "low"
           },
           {
@@ -5995,7 +5995,7 @@
             "desktop": "6 H2s",
             "mobile": "5 H2s",
             "note": "5 desktop-only H2s, 4 m-site-only H2s",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -6007,7 +6007,7 @@
             "desktop": "6 footer H4s: Company, Help & Support, Suppliers Tool Kit, Buyers Tool Kit, Accounting Solutions, Also From IndiaMART",
             "mobile": "3 footer H4s: Suppliers Tool Kit, Buyers Tool Kit, Accounting Solutions",
             "note": "",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "medium"
           },
           {
@@ -6019,7 +6019,7 @@
             "desktop": "None",
             "mobile": "None",
             "note": "",
-            "emailRef": "Prashant / Ankit QA (Dec 22)",
+            "emailRef": "PDP Spec / QA Checklist",
             "severity": "high"
           },
           {
@@ -6030,8 +6030,8 @@
             "expected": "Document any headings added/changed by client-side JS",
             "desktop": "SSR: 14 vs CSR: 26 headings",
             "mobile": "SSR: 8 vs CSR: 12 headings",
-            "note": "Critical for Googlebot indexing and Ayushi's HSN SSR/CSR fix.",
-            "emailRef": "Nirbhay / Ayushi",
+            "note": "Critical for Googlebot indexing and HSN SSR/CSR heading consistency.",
+            "emailRef": "SEO / Company Spec",
             "severity": "medium"
           },
           {
@@ -6043,7 +6043,7 @@
             "desktop": "H2: About Us",
             "mobile": "(absent)",
             "note": "Missing H2 or wrong heading level on one platform",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -6055,7 +6055,7 @@
             "desktop": "(absent)",
             "mobile": "H2: More categories from this seller",
             "note": "Missing H2 or wrong heading level on one platform",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -6067,7 +6067,7 @@
             "desktop": "(absent)",
             "mobile": "H2: Photos",
             "note": "Missing H2 or wrong heading level on one platform",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -6079,7 +6079,7 @@
             "desktop": "(absent)",
             "mobile": "(absent)",
             "note": "Section not present on this seller page",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -6091,7 +6091,7 @@
             "desktop": "H2: Get in touch with us",
             "mobile": "ARIA-H2: Contact M.R. Silk Interantional, H2: Contact Details",
             "note": "Both H2, wording differs!",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -6103,7 +6103,7 @@
             "desktop": "H2: Deals in HSN Code",
             "mobile": "H2: Deals in HSN Code",
             "note": "Exact H2 match",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -6115,7 +6115,7 @@
             "desktop": "SSR: 0, CSR: 0",
             "mobile": "CSR: 0",
             "note": "",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -6127,7 +6127,7 @@
             "desktop": "11 linked / 13 total H3s",
             "mobile": "3 linked / 3 total H3s",
             "note": "",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -6139,7 +6139,7 @@
             "desktop": "1 non-section H2s: Our Collection",
             "mobile": "0 non-section H2s",
             "note": "",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -6151,7 +6151,7 @@
             "desktop": "SSR: H2:Deals in HSN Code | CSR: H2:Deals in HSN Code",
             "mobile": "SSR: H2:Deals in HSN Code | CSR: H2:Deals in HSN Code",
             "note": "",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -6163,7 +6163,7 @@
             "desktop": "None",
             "mobile": "ARIA-H2: Contact M.R. Silk Interantional",
             "note": "",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "low"
           }
         ],
@@ -7623,7 +7623,7 @@
             "desktop": "1 H1: Kubereshwar Machine Products",
             "mobile": "1 H1: Kubereshwar Machine Products",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -7635,7 +7635,7 @@
             "desktop": "0 before H1",
             "mobile": "0 before H1",
             "note": "",
-            "emailRef": "Nirbhay / Prashant",
+            "emailRef": "SEO / PDP Spec",
             "severity": "high"
           },
           {
@@ -7647,7 +7647,7 @@
             "desktop": "Kubereshwar Machine Products",
             "mobile": "Kubereshwar Machine Products",
             "note": "Exact character & case match",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -7659,7 +7659,7 @@
             "desktop": "None",
             "mobile": "None",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -7683,7 +7683,7 @@
             "desktop": "None found",
             "mobile": "None found",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "low"
           },
           {
@@ -7695,7 +7695,7 @@
             "desktop": "5 H2s",
             "mobile": "6 H2s",
             "note": "4 desktop-only H2s, 5 m-site-only H2s",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -7707,7 +7707,7 @@
             "desktop": "0 footer H4s",
             "mobile": "3 footer H4s: Suppliers Tool Kit, Buyers Tool Kit, Accounting Solutions",
             "note": "",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "medium"
           },
           {
@@ -7719,7 +7719,7 @@
             "desktop": "None",
             "mobile": "None",
             "note": "",
-            "emailRef": "Prashant / Ankit QA (Dec 22)",
+            "emailRef": "PDP Spec / QA Checklist",
             "severity": "high"
           },
           {
@@ -7730,8 +7730,8 @@
             "expected": "Document any headings added/changed by client-side JS",
             "desktop": "Identical",
             "mobile": "SSR: 8 vs CSR: 13 headings",
-            "note": "Critical for Googlebot indexing and Ayushi's HSN SSR/CSR fix.",
-            "emailRef": "Nirbhay / Ayushi",
+            "note": "Critical for Googlebot indexing and HSN SSR/CSR heading consistency.",
+            "emailRef": "SEO / Company Spec",
             "severity": "medium"
           },
           {
@@ -7743,7 +7743,7 @@
             "desktop": "H2: About Us",
             "mobile": "(absent)",
             "note": "Missing H2 or wrong heading level on one platform",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -7755,7 +7755,7 @@
             "desktop": "H2: Our Products",
             "mobile": "H2: More categories from this seller",
             "note": "Both H2, wording differs!",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -7767,7 +7767,7 @@
             "desktop": "(absent)",
             "mobile": "H2: Photos",
             "note": "Missing H2 or wrong heading level on one platform",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -7779,7 +7779,7 @@
             "desktop": "(absent)",
             "mobile": "H2: Seller Ratings & Reviews",
             "note": "Missing H2 or wrong heading level on one platform",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -7791,7 +7791,7 @@
             "desktop": "H2: Get in touch with us",
             "mobile": "ARIA-H2: Contact Kubereshwar Machine Products, H2: Contact Details",
             "note": "Both H2, wording differs!",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -7803,7 +7803,7 @@
             "desktop": "H2: Deals in HSN Code",
             "mobile": "H2: Deals in HSN Code",
             "note": "Exact H2 match",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -7815,7 +7815,7 @@
             "desktop": "SSR: 0, CSR: 0",
             "mobile": "CSR: 0",
             "note": "",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -7827,7 +7827,7 @@
             "desktop": "8 linked / 10 total H3s",
             "mobile": "3 linked / 3 total H3s",
             "note": "",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -7839,7 +7839,7 @@
             "desktop": "0 non-section H2s",
             "mobile": "0 non-section H2s",
             "note": "",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -7851,7 +7851,7 @@
             "desktop": "SSR: H2:Deals in HSN Code | CSR: H2:Deals in HSN Code",
             "mobile": "SSR: H2:Deals in HSN Code | CSR: H2:Deals in HSN Code",
             "note": "",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -7863,7 +7863,7 @@
             "desktop": "None",
             "mobile": "ARIA-H2: Contact Kubereshwar Machine Products",
             "note": "",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "low"
           }
         ],
@@ -11379,7 +11379,7 @@
             "desktop": "1 H1: Herbal And Ayurvedic Medicine",
             "mobile": "1 H1: Herbal And Ayurvedic Medicine",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -11391,7 +11391,7 @@
             "desktop": "0 before H1",
             "mobile": "0 before H1",
             "note": "",
-            "emailRef": "Nirbhay / Prashant",
+            "emailRef": "SEO / PDP Spec",
             "severity": "high"
           },
           {
@@ -11403,7 +11403,7 @@
             "desktop": "Herbal And Ayurvedic Medicine",
             "mobile": "Herbal And Ayurvedic Medicine",
             "note": "Exact character & case match",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -11415,7 +11415,7 @@
             "desktop": "None",
             "mobile": "None",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -11439,7 +11439,7 @@
             "desktop": "None found",
             "mobile": "None found",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "low"
           },
           {
@@ -11451,7 +11451,7 @@
             "desktop": "29 H2s",
             "mobile": "1 H2s",
             "note": "29 desktop-only H2s, 1 m-site-only H2s",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -11463,7 +11463,7 @@
             "desktop": "0 footer H4s",
             "mobile": "0 footer H4s",
             "note": "",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "medium"
           },
           {
@@ -11475,7 +11475,7 @@
             "desktop": "None",
             "mobile": "H3: Looking for Ayurvedic Tablets And Capsules?; H3: Looking for Ayurvedic Tablets And Capsules?",
             "note": "",
-            "emailRef": "Prashant / Ankit QA (Dec 22)",
+            "emailRef": "PDP Spec / QA Checklist",
             "severity": "high"
           },
           {
@@ -11486,8 +11486,8 @@
             "expected": "Document any headings added/changed by client-side JS",
             "desktop": "SSR: 37 vs CSR: 35 headings",
             "mobile": "SSR: 33 vs CSR: 33 headings",
-            "note": "Critical for Googlebot indexing and Ayushi's HSN SSR/CSR fix.",
-            "emailRef": "Nirbhay / Ayushi",
+            "note": "Critical for Googlebot indexing and HSN SSR/CSR heading consistency.",
+            "emailRef": "SEO / Company Spec",
             "severity": "medium"
           },
           {
@@ -11499,7 +11499,7 @@
             "desktop": "Herbal And Ayurvedic Medicine",
             "mobile": "Herbal And Ayurvedic Medicine",
             "note": "",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -11511,7 +11511,7 @@
             "desktop": "None (expected)",
             "mobile": "None (expected)",
             "note": "",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "low"
           },
           {
@@ -11522,8 +11522,8 @@
             "expected": "Single matching H2 on both (no separate 'Categories' / 'Brands')",
             "desktop": "(missing)",
             "mobile": "H2: Browse by category / brand",
-            "note": "Flagged email ambiguity: spec says 'Shop by type / brand', bullets say 'Browse by category / brand'.",
-            "emailRef": "Sumit (Dec 15)",
+            "note": "Open spec ambiguity: summary says 'Shop by type / brand', bullets say 'Browse by category / brand'.",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -11535,7 +11535,7 @@
             "desktop": "H2: (missing) | 0 H3 Qs",
             "mobile": "H2: (missing) | 0 H3 Qs",
             "note": "Missing FAQ H2 or H3 questions on one or both platforms",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -11547,7 +11547,7 @@
             "desktop": "(missing)",
             "mobile": "(missing)",
             "note": "",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -11559,7 +11559,7 @@
             "desktop": "H2: Best Ayurvedic Tablets And Capsules Sellers o",
             "mobile": "H3: Best Ayurvedic Tablets And Capsules Sellers o",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14) / Ankit QA (Dec 22)",
+            "emailRef": "SEO Spec / QA Checklist",
             "severity": "high"
           },
           {
@@ -11567,23 +11567,23 @@
             "title": "Product cards use one consistent heading level on Desktop & M-site",
             "scope": "Parity",
             "status": "fail",
-            "expected": "Same heading level for product cards on both (Sumit excluded removing them; Ankit requested one level)",
+            "expected": "Same heading level for product cards on both (Removal is out of scope; QA Checklist requests one level)",
             "desktop": "H2 (28 cards)",
             "mobile": "H3 (28 cards)",
             "note": "Desktop uses H2 for main listing cards (H3 for Best Sellers); M-site uses H3 (skipping H2).",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "medium"
           },
           {
             "id": "mcat-excl-cards",
-            "title": "Product card headings kept (Explicitly out of scope per Sumit)",
+            "title": "Product card headings kept (out of current scope)",
             "scope": "Universal",
             "status": "excluded",
-            "expected": "Not being removed per Sumit (Dec 15)",
+            "expected": "Not being removed per MCAT Spec",
             "desktop": "Total headings: 35 (H2: 29, H3: 5)",
             "mobile": "Total headings: 33 (H2: 1, H3: 31)",
-            "note": "Sumit explicitly excluded removing headings from product names on cards and adding 'Suppliers and products' H2.",
-            "emailRef": "Sumit (Dec 15)",
+            "note": "Removing headings from product names on cards is currently out of scope and adding 'Suppliers and products' H2.",
+            "emailRef": "MCAT Spec",
             "severity": "low"
           },
           {
@@ -11595,7 +11595,7 @@
             "desktop": "SSR: 1 FAQ tags → CSR: 0",
             "mobile": "SSR: 2 FAQ tags → CSR: 0",
             "note": "FAQ heading tags exist in initial SSR HTML but disappear after JS renders!",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "high"
           }
         ],
@@ -15255,7 +15255,7 @@
             "desktop": "1 H1: College Backpack in Pune",
             "mobile": "1 H1: College Backpack in Pune",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -15267,7 +15267,7 @@
             "desktop": "0 before H1",
             "mobile": "0 before H1",
             "note": "",
-            "emailRef": "Nirbhay / Prashant",
+            "emailRef": "SEO / PDP Spec",
             "severity": "high"
           },
           {
@@ -15279,7 +15279,7 @@
             "desktop": "College Backpack in Pune",
             "mobile": "College Backpack in Pune",
             "note": "Exact character & case match",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -15291,7 +15291,7 @@
             "desktop": "None",
             "mobile": "None",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -15315,7 +15315,7 @@
             "desktop": "None found",
             "mobile": "None found",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "low"
           },
           {
@@ -15327,7 +15327,7 @@
             "desktop": "29 H2s",
             "mobile": "2 H2s",
             "note": "29 desktop-only H2s, 2 m-site-only H2s",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -15339,7 +15339,7 @@
             "desktop": "0 footer H4s",
             "mobile": "0 footer H4s",
             "note": "",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "medium"
           },
           {
@@ -15351,7 +15351,7 @@
             "desktop": "None",
             "mobile": "H3: Looking for College Backpack in Pune?; H3: Looking for College Backpack in Pune?; H2: Unlock More Verified Sellers",
             "note": "",
-            "emailRef": "Prashant / Ankit QA (Dec 22)",
+            "emailRef": "PDP Spec / QA Checklist",
             "severity": "high"
           },
           {
@@ -15362,8 +15362,8 @@
             "expected": "Document any headings added/changed by client-side JS",
             "desktop": "SSR: 41 vs CSR: 40 headings",
             "mobile": "SSR: 30 vs CSR: 33 headings",
-            "note": "Critical for Googlebot indexing and Ayushi's HSN SSR/CSR fix.",
-            "emailRef": "Nirbhay / Ayushi",
+            "note": "Critical for Googlebot indexing and HSN SSR/CSR heading consistency.",
+            "emailRef": "SEO / Company Spec",
             "severity": "medium"
           },
           {
@@ -15375,7 +15375,7 @@
             "desktop": "College Backpack in Pune",
             "mobile": "College Backpack in Pune",
             "note": "",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -15387,7 +15387,7 @@
             "desktop": "College Backpack in Pune",
             "mobile": "College Backpack in Pune",
             "note": "",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -15399,7 +15399,7 @@
             "desktop": "(none)",
             "mobile": "(none)",
             "note": "",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -15410,8 +15410,8 @@
             "expected": "Same format on both ('14 Dec 2026' OR 'Dec 2026')",
             "desktop": "(none)",
             "mobile": "(none)",
-            "note": "Email thread didn't pick DMY vs MY yet — verify both use the same format.",
-            "emailRef": "Sumit (Dec 15)",
+            "note": "Date format (DMY vs MY) is not finalized yet — verify both use the same format.",
+            "emailRef": "MCAT Spec",
             "severity": "medium"
           },
           {
@@ -15423,7 +15423,7 @@
             "desktop": "(missing)",
             "mobile": "(missing)",
             "note": "",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -15434,8 +15434,8 @@
             "expected": "Single matching H2 on both (no separate 'Categories' / 'Brands')",
             "desktop": "(missing)",
             "mobile": "H2: Browse by category / brand",
-            "note": "Flagged email ambiguity: spec says 'Shop by type / brand', bullets say 'Browse by category / brand'.",
-            "emailRef": "Sumit (Dec 15)",
+            "note": "Open spec ambiguity: summary says 'Shop by type / brand', bullets say 'Browse by category / brand'.",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -15447,7 +15447,7 @@
             "desktop": "H2: (missing) | 0 H3 Qs",
             "mobile": "H2: (missing) | 0 H3 Qs",
             "note": "Missing FAQ H2 or H3 questions on one or both platforms",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -15459,7 +15459,7 @@
             "desktop": "(missing)",
             "mobile": "(missing)",
             "note": "",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -15471,7 +15471,7 @@
             "desktop": "H2: Best College Backpack Sellers in Pune",
             "mobile": "(missing)",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14) / Ankit QA (Dec 22)",
+            "emailRef": "SEO Spec / QA Checklist",
             "severity": "high"
           },
           {
@@ -15479,23 +15479,23 @@
             "title": "Product cards use one consistent heading level on Desktop & M-site",
             "scope": "Parity",
             "status": "fail",
-            "expected": "Same heading level for product cards on both (Sumit excluded removing them; Ankit requested one level)",
+            "expected": "Same heading level for product cards on both (Removal is out of scope; QA Checklist requests one level)",
             "desktop": "H2 (28 cards)",
             "mobile": "H3 (28 cards)",
             "note": "Desktop uses H2 for main listing cards (H3 for Best Sellers); M-site uses H3 (skipping H2).",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "medium"
           },
           {
             "id": "mcat-excl-cards",
-            "title": "Product card headings kept (Explicitly out of scope per Sumit)",
+            "title": "Product card headings kept (out of current scope)",
             "scope": "Universal",
             "status": "excluded",
-            "expected": "Not being removed per Sumit (Dec 15)",
+            "expected": "Not being removed per MCAT Spec",
             "desktop": "Total headings: 40 (H2: 29, H3: 10)",
             "mobile": "Total headings: 33 (H2: 2, H3: 30)",
-            "note": "Sumit explicitly excluded removing headings from product names on cards and adding 'Suppliers and products' H2.",
-            "emailRef": "Sumit (Dec 15)",
+            "note": "Removing headings from product names on cards is currently out of scope and adding 'Suppliers and products' H2.",
+            "emailRef": "MCAT Spec",
             "severity": "low"
           },
           {
@@ -15507,7 +15507,7 @@
             "desktop": "SSR: 1 FAQ tags → CSR: 0",
             "mobile": "SSR: 0 FAQ tags → CSR: 0",
             "note": "FAQ heading tags exist in initial SSR HTML but disappear after JS renders!",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "high"
           }
         ],
@@ -15522,9 +15522,9 @@
       }
     },
     {
-      "id": "ankit-pdp",
+      "id": "qa-pdp",
       "type": "pdp",
-      "label": "PDP — Paper Plate Machine [Ankit QA]",
+      "label": "PDP — Paper Plate Machine [QA Sample]",
       "url": "https://www.indiamart.com/proddetail/automatic-paper-plate-making-machine-23201843862.html",
       "fetchedAt": "2026-12-22T05:00:48.974Z",
       "variantMeta": {
@@ -15534,7 +15534,7 @@
           "finalUrl": "https://www.indiamart.com/proddetail/automatic-paper-plate-making-machine-23201843862.html",
           "bytes": 38010,
           "block": null,
-          "file": "ankit-pdp__desktop_ssr.html"
+          "file": "qa-pdp__desktop_ssr.html"
         },
         "mobile_ssr": {
           "ok": true,
@@ -15542,7 +15542,7 @@
           "finalUrl": "https://m.indiamart.com/proddetail/automatic-paper-plate-making-machine-23201843862.html",
           "bytes": 105809,
           "block": null,
-          "file": "ankit-pdp__mobile_ssr.html"
+          "file": "qa-pdp__mobile_ssr.html"
         },
         "desktop_csr": {
           "ok": true,
@@ -15550,7 +15550,7 @@
           "finalUrl": "https://www.indiamart.com/proddetail/automatic-paper-plate-making-machine-23201843862.html",
           "bytes": 111143,
           "block": null,
-          "file": "ankit-pdp__desktop_csr.html"
+          "file": "qa-pdp__desktop_csr.html"
         },
         "mobile_csr": {
           "ok": true,
@@ -15558,7 +15558,7 @@
           "finalUrl": "https://m.indiamart.com/proddetail/automatic-paper-plate-making-machine-23201843862.html",
           "bytes": 141320,
           "block": null,
-          "file": "ankit-pdp__mobile_csr.html"
+          "file": "qa-pdp__mobile_csr.html"
         }
       },
       "variants": {
@@ -17013,7 +17013,7 @@
             "desktop": "1 H1: Automatic Paper Plate Making Machine 2400 Per Hour and 220V",
             "mobile": "1 H1: Automatic Paper Plate Making Machine 2400 Per Hour and 220V",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -17025,7 +17025,7 @@
             "desktop": "0 before H1",
             "mobile": "0 before H1",
             "note": "",
-            "emailRef": "Nirbhay / Prashant",
+            "emailRef": "SEO / PDP Spec",
             "severity": "high"
           },
           {
@@ -17037,7 +17037,7 @@
             "desktop": "Automatic Paper Plate Making Machine 2400 Per Hour and 220V",
             "mobile": "Automatic Paper Plate Making Machine 2400 Per Hour and 220V",
             "note": "Exact character & case match",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -17049,7 +17049,7 @@
             "desktop": "None",
             "mobile": "None",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -17073,7 +17073,7 @@
             "desktop": "None found",
             "mobile": "spacing: forPaper",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "low"
           },
           {
@@ -17085,7 +17085,7 @@
             "desktop": "6 H2s",
             "mobile": "9 H2s",
             "note": "2 desktop-only H2s, 5 m-site-only H2s",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -17097,7 +17097,7 @@
             "desktop": "6 footer H4s: Company, Help & Support, Suppliers Tool Kit, Buyers Tool Kit, Accounting Solutions, Also From IndiaMART",
             "mobile": "3 footer H4s: Suppliers Tool Kit, Buyers Tool Kit, Accounting Solutions",
             "note": "",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "medium"
           },
           {
@@ -17109,7 +17109,7 @@
             "desktop": "None",
             "mobile": "H2: Login to view seller ratings & reviews; H2: Looks like you're far from these sellers; H3: Looking for Paper Plate Making Machine?",
             "note": "",
-            "emailRef": "Prashant / Ankit QA (Dec 22)",
+            "emailRef": "PDP Spec / QA Checklist",
             "severity": "high"
           },
           {
@@ -17120,8 +17120,8 @@
             "expected": "Document any headings added/changed by client-side JS",
             "desktop": "SSR: 3 vs CSR: 26 headings",
             "mobile": "SSR: 9 vs CSR: 16 headings",
-            "note": "Critical for Googlebot indexing and Ayushi's HSN SSR/CSR fix.",
-            "emailRef": "Nirbhay / Ayushi",
+            "note": "Critical for Googlebot indexing and HSN SSR/CSR heading consistency.",
+            "emailRef": "SEO / Company Spec",
             "severity": "medium"
           },
           {
@@ -17133,7 +17133,7 @@
             "desktop": "Login pre-H1: 0, H4 pre-H1: 0",
             "mobile": "0 pre-H1 headings",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -17145,7 +17145,7 @@
             "desktop": "None",
             "mobile": "H2: Login to view seller ratings & reviews",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -17157,7 +17157,7 @@
             "desktop": "H2: Top Local Sellers Near You For Paper Plate Making Machi",
             "mobile": "H2: Top local sellers near you forPaper Plate Making Machin",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -17169,7 +17169,7 @@
             "desktop": "12 card-like H2/H3: H3 'Automatic Paper Plate Mak', H3 'High Speed Paper Cup Maki', H3 'Fully Automatic Patravali', H3 'Fully Automatic Buffet Pa'",
             "mobile": "0 card-like H2/H3, 0 non-section H2s",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -17181,7 +17181,7 @@
             "desktop": "H2: Explore Related Categories",
             "mobile": "H2: Related Categories",
             "note": "Check outline below to verify no H3 category tiles immediately follow this H2.",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -17193,7 +17193,7 @@
             "desktop": "H2: Ratings & Reviews of Cosmo Paper Works",
             "mobile": "H2: Ratings & Reviews of Cosmo Paper Works, H2: Login to view seller ratings & reviews",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "high"
           },
           {
@@ -17205,7 +17205,7 @@
             "desktop": "H3: Customer Reviews (70)",
             "mobile": "H3: Customer Reviews (70)",
             "note": "",
-            "emailRef": "Prashant (Dec 17) / Ankit QA (Dec 22)",
+            "emailRef": "PDP Spec / QA Checklist",
             "severity": "high"
           },
           {
@@ -17217,7 +17217,7 @@
             "desktop": "H2: Additional Information",
             "mobile": "H2: Additional Information",
             "note": "",
-            "emailRef": "Prashant (Dec 17)",
+            "emailRef": "PDP Spec",
             "severity": "medium"
           },
           {
@@ -17229,7 +17229,7 @@
             "desktop": "(absent)",
             "mobile": "H2: Product Specification",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -17241,7 +17241,7 @@
             "desktop": "(absent)",
             "mobile": "(absent)",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -17253,7 +17253,7 @@
             "desktop": "(absent)",
             "mobile": "(absent)",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -17265,7 +17265,7 @@
             "desktop": "H2: About Cosmo Paper Works",
             "mobile": "H2: About Cosmo Paper Works",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           }
         ],
@@ -17280,9 +17280,9 @@
       }
     },
     {
-      "id": "ankit-mcat",
+      "id": "qa-mcat",
       "type": "mcat",
-      "label": "IMPCAT — Paper Plate Making Machine [Ankit QA]",
+      "label": "IMPCAT — Paper Plate Making Machine [QA Sample]",
       "url": "https://dir.indiamart.com/impcat/paper-plate-making-machine.html",
       "fetchedAt": "2026-12-22T05:01:11.470Z",
       "variantMeta": {
@@ -17292,7 +17292,7 @@
           "finalUrl": "https://dir.indiamart.com/impcat/paper-plate-making-machine.html",
           "bytes": 63252,
           "block": null,
-          "file": "ankit-mcat__desktop_ssr.html"
+          "file": "qa-mcat__desktop_ssr.html"
         },
         "mobile_ssr": {
           "ok": true,
@@ -17300,7 +17300,7 @@
           "finalUrl": "https://m.indiamart.com/impcat/paper-plate-making-machine.html",
           "bytes": 263557,
           "block": null,
-          "file": "ankit-mcat__mobile_ssr.html"
+          "file": "qa-mcat__mobile_ssr.html"
         },
         "desktop_csr": {
           "ok": true,
@@ -17308,7 +17308,7 @@
           "finalUrl": "https://dir.indiamart.com/impcat/paper-plate-making-machine.html",
           "bytes": 330837,
           "block": null,
-          "file": "ankit-mcat__desktop_csr.html"
+          "file": "qa-mcat__desktop_csr.html"
         },
         "mobile_csr": {
           "ok": true,
@@ -17316,7 +17316,7 @@
           "finalUrl": "https://m.indiamart.com/impcat/paper-plate-making-machine.html",
           "bytes": 266314,
           "block": null,
-          "file": "ankit-mcat__mobile_csr.html"
+          "file": "qa-mcat__mobile_csr.html"
         }
       },
       "variants": {
@@ -20012,7 +20012,7 @@
             "desktop": "1 H1: Semi & Fully Automatic Paper Plate Making Machine",
             "mobile": "1 H1: Semi & Fully Automatic Paper Plate Making Machine",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -20024,7 +20024,7 @@
             "desktop": "0 before H1",
             "mobile": "0 before H1",
             "note": "",
-            "emailRef": "Nirbhay / Prashant",
+            "emailRef": "SEO / PDP Spec",
             "severity": "high"
           },
           {
@@ -20036,7 +20036,7 @@
             "desktop": "Semi & Fully Automatic Paper Plate Making Machine",
             "mobile": "Semi & Fully Automatic Paper Plate Making Machine",
             "note": "Exact character & case match",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -20048,7 +20048,7 @@
             "desktop": "'fully automatic double die paper plate making machine' ×2",
             "mobile": "None",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -20072,7 +20072,7 @@
             "desktop": "None found",
             "mobile": "None found",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "low"
           },
           {
@@ -20084,7 +20084,7 @@
             "desktop": "30 H2s",
             "mobile": "1 H2s",
             "note": "30 desktop-only H2s, 1 m-site-only H2s",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -20096,7 +20096,7 @@
             "desktop": "0 footer H4s",
             "mobile": "0 footer H4s",
             "note": "",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "medium"
           },
           {
@@ -20108,7 +20108,7 @@
             "desktop": "None",
             "mobile": "H3: Looking for Paper Plate Making Machine?; H3: Looking for Paper Plate Making Machine?",
             "note": "",
-            "emailRef": "Prashant / Ankit QA (Dec 22)",
+            "emailRef": "PDP Spec / QA Checklist",
             "severity": "high"
           },
           {
@@ -20119,8 +20119,8 @@
             "expected": "Document any headings added/changed by client-side JS",
             "desktop": "SSR: 0 vs CSR: 40 headings",
             "mobile": "SSR: 33 vs CSR: 33 headings",
-            "note": "Critical for Googlebot indexing and Ayushi's HSN SSR/CSR fix.",
-            "emailRef": "Nirbhay / Ayushi",
+            "note": "Critical for Googlebot indexing and HSN SSR/CSR heading consistency.",
+            "emailRef": "SEO / Company Spec",
             "severity": "medium"
           },
           {
@@ -20132,7 +20132,7 @@
             "desktop": "Semi & Fully Automatic Paper Plate Making Machine",
             "mobile": "Semi & Fully Automatic Paper Plate Making Machine",
             "note": "",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -20144,7 +20144,7 @@
             "desktop": "None (expected)",
             "mobile": "None (expected)",
             "note": "",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "low"
           },
           {
@@ -20155,8 +20155,8 @@
             "expected": "Single matching H2 on both (no separate 'Categories' / 'Brands')",
             "desktop": "(missing)",
             "mobile": "H2: Browse by category / brand",
-            "note": "Flagged email ambiguity: spec says 'Shop by type / brand', bullets say 'Browse by category / brand'.",
-            "emailRef": "Sumit (Dec 15)",
+            "note": "Open spec ambiguity: summary says 'Shop by type / brand', bullets say 'Browse by category / brand'.",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -20168,7 +20168,7 @@
             "desktop": "H2: Frequently asked questions | 2 H3 Qs",
             "mobile": "H2: (missing) | 0 H3 Qs",
             "note": "Missing FAQ H2 or H3 questions on one or both platforms",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -20180,7 +20180,7 @@
             "desktop": "(missing)",
             "mobile": "(missing)",
             "note": "",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -20192,7 +20192,7 @@
             "desktop": "H2: Best Paper Plate Making Machine Sellers on In",
             "mobile": "H3: Best Paper Plate Making Machine Sellers on In",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14) / Ankit QA (Dec 22)",
+            "emailRef": "SEO Spec / QA Checklist",
             "severity": "high"
           },
           {
@@ -20200,23 +20200,23 @@
             "title": "Product cards use one consistent heading level on Desktop & M-site",
             "scope": "Parity",
             "status": "fail",
-            "expected": "Same heading level for product cards on both (Sumit excluded removing them; Ankit requested one level)",
+            "expected": "Same heading level for product cards on both (Removal is out of scope; QA Checklist requests one level)",
             "desktop": "H2 (28 cards)",
             "mobile": "H3 (28 cards)",
             "note": "Desktop uses H2 for main listing cards (H3 for Best Sellers); M-site uses H3 (skipping H2).",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "medium"
           },
           {
             "id": "mcat-excl-cards",
-            "title": "Product card headings kept (Explicitly out of scope per Sumit)",
+            "title": "Product card headings kept (out of current scope)",
             "scope": "Universal",
             "status": "excluded",
-            "expected": "Not being removed per Sumit (Dec 15)",
+            "expected": "Not being removed per MCAT Spec",
             "desktop": "Total headings: 40 (H2: 30, H3: 9)",
             "mobile": "Total headings: 33 (H2: 1, H3: 31)",
-            "note": "Sumit explicitly excluded removing headings from product names on cards and adding 'Suppliers and products' H2.",
-            "emailRef": "Sumit (Dec 15)",
+            "note": "Removing headings from product names on cards is currently out of scope and adding 'Suppliers and products' H2.",
+            "emailRef": "MCAT Spec",
             "severity": "low"
           },
           {
@@ -20228,7 +20228,7 @@
             "desktop": "SSR: 0 FAQ tags → CSR: 1",
             "mobile": "SSR: 2 FAQ tags → CSR: 0",
             "note": "FAQ heading tags exist in initial SSR HTML but disappear after JS renders!",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "high"
           }
         ],
@@ -20243,9 +20243,9 @@
       }
     },
     {
-      "id": "ankit-city",
+      "id": "qa-city",
       "type": "city-mcat",
-      "label": "City MCAT — Paper Plate Machine in Delhi [Ankit QA]",
+      "label": "City MCAT — Paper Plate Machine in Delhi [QA Sample]",
       "url": "https://dir.indiamart.com/delhi/paper-plate-making-machine.html",
       "fetchedAt": "2026-12-22T05:01:33.950Z",
       "variantMeta": {
@@ -20255,7 +20255,7 @@
           "finalUrl": "https://dir.indiamart.com/delhi/paper-plate-making-machine.html",
           "bytes": 54408,
           "block": null,
-          "file": "ankit-city__desktop_ssr.html"
+          "file": "qa-city__desktop_ssr.html"
         },
         "mobile_ssr": {
           "ok": true,
@@ -20263,7 +20263,7 @@
           "finalUrl": "https://m.indiamart.com/city/delhi/paper-plate-making-machine.html",
           "bytes": 246284,
           "block": null,
-          "file": "ankit-city__mobile_ssr.html"
+          "file": "qa-city__mobile_ssr.html"
         },
         "desktop_csr": {
           "ok": true,
@@ -20271,7 +20271,7 @@
           "finalUrl": "https://dir.indiamart.com/delhi/paper-plate-making-machine.html",
           "bytes": 316011,
           "block": null,
-          "file": "ankit-city__desktop_csr.html"
+          "file": "qa-city__desktop_csr.html"
         },
         "mobile_csr": {
           "ok": true,
@@ -20279,7 +20279,7 @@
           "finalUrl": "https://m.indiamart.com/city/delhi/paper-plate-making-machine.html",
           "bytes": 255446,
           "block": null,
-          "file": "ankit-city__mobile_csr.html"
+          "file": "qa-city__mobile_csr.html"
         }
       },
       "variants": {
@@ -22905,7 +22905,7 @@
             "desktop": "1 H1: Semi & Fully Automatic Paper Plate Making Machine in Delhi",
             "mobile": "1 H1: Semi & Fully Automatic Paper Plate Making Machine in Delhi",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -22917,7 +22917,7 @@
             "desktop": "0 before H1",
             "mobile": "0 before H1",
             "note": "",
-            "emailRef": "Nirbhay / Prashant",
+            "emailRef": "SEO / PDP Spec",
             "severity": "high"
           },
           {
@@ -22929,7 +22929,7 @@
             "desktop": "Semi & Fully Automatic Paper Plate Making Machine in Delhi",
             "mobile": "Semi & Fully Automatic Paper Plate Making Machine in Delhi",
             "note": "Exact character & case match",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -22941,7 +22941,7 @@
             "desktop": "'fully automatic single die paper plate making machine' ×2, 'fully automatic double die paper plate making machine' ×2, 'fully automatic crank paper plate making machine' ×2",
             "mobile": "None",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -22965,7 +22965,7 @@
             "desktop": "None found",
             "mobile": "None found",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "low"
           },
           {
@@ -22977,7 +22977,7 @@
             "desktop": "29 H2s",
             "mobile": "2 H2s",
             "note": "29 desktop-only H2s, 2 m-site-only H2s",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -22989,7 +22989,7 @@
             "desktop": "0 footer H4s",
             "mobile": "0 footer H4s",
             "note": "",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "medium"
           },
           {
@@ -23001,7 +23001,7 @@
             "desktop": "None",
             "mobile": "H3: Looking for Paper Plate Making Machine in Del; H3: Looking for Paper Plate Making Machine in Del; H2: Unlock More Verified Sellers",
             "note": "",
-            "emailRef": "Prashant / Ankit QA (Dec 22)",
+            "emailRef": "PDP Spec / QA Checklist",
             "severity": "high"
           },
           {
@@ -23012,8 +23012,8 @@
             "expected": "Document any headings added/changed by client-side JS",
             "desktop": "SSR: 0 vs CSR: 40 headings",
             "mobile": "SSR: 30 vs CSR: 33 headings",
-            "note": "Critical for Googlebot indexing and Ayushi's HSN SSR/CSR fix.",
-            "emailRef": "Nirbhay / Ayushi",
+            "note": "Critical for Googlebot indexing and HSN SSR/CSR heading consistency.",
+            "emailRef": "SEO / Company Spec",
             "severity": "medium"
           },
           {
@@ -23025,7 +23025,7 @@
             "desktop": "Semi & Fully Automatic Paper Plate Making Machine in Delhi",
             "mobile": "Semi & Fully Automatic Paper Plate Making Machine in Delhi",
             "note": "",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -23037,7 +23037,7 @@
             "desktop": "Semi & Fully Automatic Paper Plate Making Machine in Delhi",
             "mobile": "Semi & Fully Automatic Paper Plate Making Machine in Delhi",
             "note": "",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -23049,7 +23049,7 @@
             "desktop": "(none)",
             "mobile": "(none)",
             "note": "",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -23060,8 +23060,8 @@
             "expected": "Same format on both ('14 Dec 2026' OR 'Dec 2026')",
             "desktop": "(none)",
             "mobile": "(none)",
-            "note": "Email thread didn't pick DMY vs MY yet — verify both use the same format.",
-            "emailRef": "Sumit (Dec 15)",
+            "note": "Date format (DMY vs MY) is not finalized yet — verify both use the same format.",
+            "emailRef": "MCAT Spec",
             "severity": "medium"
           },
           {
@@ -23073,7 +23073,7 @@
             "desktop": "(missing)",
             "mobile": "(missing)",
             "note": "",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -23084,8 +23084,8 @@
             "expected": "Single matching H2 on both (no separate 'Categories' / 'Brands')",
             "desktop": "(missing)",
             "mobile": "H2: Browse by category / brand",
-            "note": "Flagged email ambiguity: spec says 'Shop by type / brand', bullets say 'Browse by category / brand'.",
-            "emailRef": "Sumit (Dec 15)",
+            "note": "Open spec ambiguity: summary says 'Shop by type / brand', bullets say 'Browse by category / brand'.",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -23097,7 +23097,7 @@
             "desktop": "H2: (missing) | 0 H3 Qs",
             "mobile": "H2: (missing) | 0 H3 Qs",
             "note": "Missing FAQ H2 or H3 questions on one or both platforms",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -23109,7 +23109,7 @@
             "desktop": "(missing)",
             "mobile": "(missing)",
             "note": "",
-            "emailRef": "Sumit (Dec 15)",
+            "emailRef": "MCAT Spec",
             "severity": "high"
           },
           {
@@ -23121,7 +23121,7 @@
             "desktop": "H2: Best Paper Plate Making Machine Sellers in De",
             "mobile": "(missing)",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14) / Ankit QA (Dec 22)",
+            "emailRef": "SEO Spec / QA Checklist",
             "severity": "high"
           },
           {
@@ -23129,23 +23129,23 @@
             "title": "Product cards use one consistent heading level on Desktop & M-site",
             "scope": "Parity",
             "status": "fail",
-            "expected": "Same heading level for product cards on both (Sumit excluded removing them; Ankit requested one level)",
+            "expected": "Same heading level for product cards on both (Removal is out of scope; QA Checklist requests one level)",
             "desktop": "H2 (28 cards)",
             "mobile": "H3 (28 cards)",
             "note": "Desktop uses H2 for main listing cards (H3 for Best Sellers); M-site uses H3 (skipping H2).",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "medium"
           },
           {
             "id": "mcat-excl-cards",
-            "title": "Product card headings kept (Explicitly out of scope per Sumit)",
+            "title": "Product card headings kept (out of current scope)",
             "scope": "Universal",
             "status": "excluded",
-            "expected": "Not being removed per Sumit (Dec 15)",
+            "expected": "Not being removed per MCAT Spec",
             "desktop": "Total headings: 40 (H2: 29, H3: 10)",
             "mobile": "Total headings: 33 (H2: 2, H3: 30)",
-            "note": "Sumit explicitly excluded removing headings from product names on cards and adding 'Suppliers and products' H2.",
-            "emailRef": "Sumit (Dec 15)",
+            "note": "Removing headings from product names on cards is currently out of scope and adding 'Suppliers and products' H2.",
+            "emailRef": "MCAT Spec",
             "severity": "low"
           }
         ],
@@ -23160,9 +23160,9 @@
       }
     },
     {
-      "id": "ankit-company",
+      "id": "qa-company",
       "type": "company-mdc",
-      "label": "Company — Jai Matadi Engineering [Ankit QA]",
+      "label": "Company — Jai Matadi Engineering [QA Sample]",
       "url": "https://www.indiamart.com/jaimatadiengineering/",
       "fetchedAt": "2026-12-22T05:01:56.211Z",
       "variantMeta": {
@@ -23172,7 +23172,7 @@
           "finalUrl": "https://www.indiamart.com/jaimatadiengineering/",
           "bytes": 30286,
           "block": null,
-          "file": "ankit-company__desktop_ssr.html"
+          "file": "qa-company__desktop_ssr.html"
         },
         "mobile_ssr": {
           "ok": true,
@@ -23180,7 +23180,7 @@
           "finalUrl": "https://m.indiamart.com/jaimatadiengineering/",
           "bytes": 264772,
           "block": null,
-          "file": "ankit-company__mobile_ssr.html"
+          "file": "qa-company__mobile_ssr.html"
         },
         "desktop_csr": {
           "ok": true,
@@ -23188,7 +23188,7 @@
           "finalUrl": "https://www.indiamart.com/jaimatadiengineering/",
           "bytes": 124149,
           "block": null,
-          "file": "ankit-company__desktop_csr.html"
+          "file": "qa-company__desktop_csr.html"
         },
         "mobile_csr": {
           "ok": true,
@@ -23196,7 +23196,7 @@
           "finalUrl": "https://m.indiamart.com/jaimatadiengineering/",
           "bytes": 307460,
           "block": null,
-          "file": "ankit-company__mobile_csr.html"
+          "file": "qa-company__mobile_csr.html"
         }
       },
       "variants": {
@@ -24314,7 +24314,7 @@
             "desktop": "1 H1: Jai Matadi Engineering",
             "mobile": "1 H1: Jai Matadi Engineering",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -24326,7 +24326,7 @@
             "desktop": "0 before H1",
             "mobile": "0 before H1",
             "note": "",
-            "emailRef": "Nirbhay / Prashant",
+            "emailRef": "SEO / PDP Spec",
             "severity": "high"
           },
           {
@@ -24338,7 +24338,7 @@
             "desktop": "Jai Matadi Engineering",
             "mobile": "Jai Matadi Engineering",
             "note": "Exact character & case match",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -24350,7 +24350,7 @@
             "desktop": "None",
             "mobile": "None",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "medium"
           },
           {
@@ -24374,7 +24374,7 @@
             "desktop": "None found",
             "mobile": "None found",
             "note": "",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "low"
           },
           {
@@ -24386,7 +24386,7 @@
             "desktop": "7 H2s",
             "mobile": "6 H2s",
             "note": "6 desktop-only H2s, 5 m-site-only H2s",
-            "emailRef": "Nirbhay (Dec 14)",
+            "emailRef": "SEO Spec",
             "severity": "high"
           },
           {
@@ -24398,7 +24398,7 @@
             "desktop": "0 footer H4s",
             "mobile": "3 footer H4s: Suppliers Tool Kit, Buyers Tool Kit, Accounting Solutions",
             "note": "",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "medium"
           },
           {
@@ -24410,7 +24410,7 @@
             "desktop": "None",
             "mobile": "None",
             "note": "",
-            "emailRef": "Prashant / Ankit QA (Dec 22)",
+            "emailRef": "PDP Spec / QA Checklist",
             "severity": "high"
           },
           {
@@ -24421,8 +24421,8 @@
             "expected": "Document any headings added/changed by client-side JS",
             "desktop": "SSR: 0 vs CSR: 19 headings",
             "mobile": "SSR: 8 vs CSR: 14 headings",
-            "note": "Critical for Googlebot indexing and Ayushi's HSN SSR/CSR fix.",
-            "emailRef": "Nirbhay / Ayushi",
+            "note": "Critical for Googlebot indexing and HSN SSR/CSR heading consistency.",
+            "emailRef": "SEO / Company Spec",
             "severity": "medium"
           },
           {
@@ -24434,7 +24434,7 @@
             "desktop": "H2: About Us",
             "mobile": "(absent)",
             "note": "Missing H2 or wrong heading level on one platform",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -24446,7 +24446,7 @@
             "desktop": "H2: Our Product Range",
             "mobile": "H2: More categories from this seller",
             "note": "Both H2, wording differs!",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -24458,7 +24458,7 @@
             "desktop": "(absent)",
             "mobile": "H2: Photos",
             "note": "Missing H2 or wrong heading level on one platform",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -24470,7 +24470,7 @@
             "desktop": "H2: Ratings & Reviews",
             "mobile": "H2: Seller Ratings & Reviews",
             "note": "Both H2, wording differs!",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -24482,7 +24482,7 @@
             "desktop": "H2: Get in touch with us",
             "mobile": "ARIA-H2: Contact Jai Matadi Engineering, H2: Contact Details",
             "note": "Both H2, wording differs!",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -24494,7 +24494,7 @@
             "desktop": "H2: Deals in HSN Code",
             "mobile": "H2: Deals in HSN Code",
             "note": "Exact H2 match",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -24506,7 +24506,7 @@
             "desktop": "SSR: 0, CSR: 0",
             "mobile": "CSR: 0",
             "note": "",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -24518,7 +24518,7 @@
             "desktop": "8 linked / 11 total H3s",
             "mobile": "3 linked / 4 total H3s",
             "note": "",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -24530,7 +24530,7 @@
             "desktop": "1 non-section H2s: Our Product Range",
             "mobile": "0 non-section H2s",
             "note": "",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -24542,7 +24542,7 @@
             "desktop": "SSR: (none) | CSR: H2:Deals in HSN Code",
             "mobile": "SSR: H2:Deals in HSN Code | CSR: H2:Deals in HSN Code",
             "note": "",
-            "emailRef": "Ayushi (Dec 18)",
+            "emailRef": "Company Spec",
             "severity": "high"
           },
           {
@@ -24554,7 +24554,7 @@
             "desktop": "None",
             "mobile": "ARIA-H2: Contact Jai Matadi Engineering",
             "note": "",
-            "emailRef": "Ankit QA (Dec 22)",
+            "emailRef": "QA Checklist",
             "severity": "low"
           }
         ],
