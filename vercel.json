@@ -1,5 +1,6 @@
 {
   "cleanUrls": true,
+  "regions": ["bom1"],
   "functions": {
     "api/audit.py": {
       "includeFiles": "audit_engine.py",

@@ -4,6 +4,7 @@ import json
 import re
 import socket
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -105,11 +106,12 @@ def fetch_ssr(url, ua):
         "User-Agent": ua,
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
         "Accept-Language": "en-IN,en-US;q=0.9,en;q=0.8",
+        "Referer": "https://www.indiamart.com/",
         "Cache-Control": "no-cache",
         "Pragma": "no-cache",
         "Sec-Fetch-Dest": "document",
         "Sec-Fetch-Mode": "navigate",
-        "Sec-Fetch-Site": "none",
+        "Sec-Fetch-Site": "same-site",
         "Sec-Fetch-User": "?1",
         "Upgrade-Insecure-Requests": "1",
         "Connection": "close",
@@ -131,10 +133,17 @@ def fetch_ssr(url, ua):
                     "bytes": len(html.encode("utf-8")),
                     "html": html,
                 }
-        except urllib.error.HTTPError:
+        except urllib.error.HTTPError as e:
+            last_err = e
+            if e.code == 429 and attempt == 0:
+                time.sleep(1.2)
+                continue
             raise
         except Exception as e:
             last_err = e
+            if attempt == 0:
+                time.sleep(0.5)
+                continue
     raise last_err
 
 
@@ -174,7 +183,16 @@ def run_live_ssr_audit(raw_url, ptype=None, label=None):
                 )
             return key, meta, parsed, warn
         except urllib.error.HTTPError as e:
-            return key, {"ok": False, "error": f"HTTP {e.code}: {e.reason}"}, None, f"{key}: HTTP {e.code} {e.reason}"
+            side = "Desktop" if key.startswith("desktop") else "M-site"
+            if e.code == 429:
+                msg = (
+                    f"{side} was rate-limited by IndiaMART (HTTP 429) on Vercel's shared cloud IP. "
+                    "M-site/Desktop tree for whichever side loaded is still shown below — or use the "
+                    "'Paste HTML' tab (or local python3 server.py) for the blocked side."
+                )
+            else:
+                msg = f"{side}: HTTP {e.code} {e.reason}"
+            return key, {"ok": False, "error": f"HTTP {e.code}: {e.reason}"}, None, msg
         except Exception as e:
             return key, {"ok": False, "error": str(e)[:220]}, None, f"{key}: {str(e)[:120]}"
 

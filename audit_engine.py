@@ -410,8 +410,76 @@ def run_page_rules(page_meta, variants_parsed):
 
     checks = []
 
-    if not d or not m:
+    if not d and not m:
         return {"dataSource": data_source, "checks": checks, "summary": {"pass": 0, "fail": 0, "warn": 0, "info": 0, "excluded": 0, "score": 0}}
+
+    # Partial single-side fallback (e.g. when one side hits HTTP 429 on cloud IPs)
+    if not d or not m:
+        loaded_side = "M-site" if m else "Desktop"
+        missing_side = "Desktop" if m else "M-site"
+        x = m if m else d
+        checks.append(make_check(
+            "partial-fetch", f"Single-side audit ({missing_side} failed to fetch)", "Universal",
+            "info", "Both Desktop and M-site HTML needed for parity checks",
+            "Fetch failed" if missing_side == "Desktop" else f"{x['totalHeadings']} headings",
+            "Fetch failed" if missing_side == "M-site" else f"{x['totalHeadings']} headings",
+            note=f"Showing available heading checks for {loaded_side} only.",
+            email_ref="Live SSR", severity="medium"
+        ))
+        checks.append(make_check(
+            "univ-h1-count", f"Exactly one H1 on {loaded_side}", "Universal",
+            "pass" if x["h1Count"] == 1 else "fail", "H1 count = 1",
+            "—" if not d else f"{d['h1Count']} H1: {', '.join(d['h1Texts'][:2]) or '(none)'}",
+            "—" if not m else f"{m['h1Count']} H1: {', '.join(m['h1Texts'][:2]) or '(none)'}",
+            email_ref="SEO Spec"
+        ))
+        pre_n = len(x["preH1"])
+        checks.append(make_check(
+            "univ-pre-h1", f"H1 is strictly the first heading on {loaded_side}", "Universal",
+            "pass" if pre_n == 0 else "fail", "0 headings before H1",
+            "—" if not d else f"{len(d['preH1'])} before H1",
+            "—" if not m else f"{len(m['preH1'])} before H1",
+            email_ref="SEO / PDP Spec"
+        ))
+        dup_n = x["duplicateH2"]
+        checks.append(make_check(
+            "univ-dup-h2", f"No duplicate H2 headings on {loaded_side}", "Universal",
+            "pass" if not dup_n else "fail", "0 duplicate H2s",
+            "—" if not d else ("None" if not dup_n else ", ".join(f"'{k}' ×{v}" for k, v in list(dup_n.items())[:4])),
+            "—" if not m else ("None" if not dup_n else ", ".join(f"'{k}' ×{v}" for k, v in list(dup_n.items())[:4])),
+            email_ref="SEO Spec", severity="medium"
+        ))
+        sk_n = len(x["levelSkips"])
+        sk_txt = f"{sk_n} skips" + (": " + ", ".join(f"{s['from']}→{s['to']}" for s in x["levelSkips"][:4]) if sk_n else "")
+        checks.append(make_check(
+            "univ-level-skips", f"No skipped heading levels on {loaded_side}", "Universal",
+            "pass" if sk_n == 0 else "warn", "Sequential heading levels",
+            "—" if not d else sk_txt, "—" if not m else sk_txt,
+            email_ref="SEO Hierarchy", severity="medium"
+        ))
+        ftr_h4 = [h for h in x["headings"] if h["level"] == 4 and h.get("inFooter")]
+        ftr_txt = f"{len(ftr_h4)} footer H4s" + (": " + ", ".join(h["text"] for h in ftr_h4[:6]) if ftr_h4 else "")
+        checks.append(make_check(
+            "univ-footer-h4", f"Footer H4 headings converted to plain text ({loaded_side})", "Universal",
+            "pass" if not ftr_h4 else "warn", "0 footer H4 headings",
+            "—" if not d else ftr_txt, "—" if not m else ftr_txt,
+            email_ref="QA Checklist", severity="medium"
+        ))
+        popup_rx = re.compile(r"(login to view|login to connect|unlock more verified|looks like you.?re far from|^looking for\b)", re.I)
+        pops = [h for h in x["headings"] if popup_rx.search(h["text"])]
+        pop_txt = "None" if not pops else "; ".join(f"{h['tag']}: {h['text'][:45]}" for h in pops[:4])
+        checks.append(make_check(
+            "univ-popup-cta", f"No popup/login/CTA prompts as H tags ({loaded_side})", "Universal",
+            "pass" if not pops else "fail", "Prompts rendered as div/p/span",
+            "—" if not d else pop_txt, "—" if not m else pop_txt,
+            email_ref="PDP Spec / QA Checklist", severity="high"
+        ))
+        summary = {"pass": 0, "fail": 0, "warn": 0, "info": 0, "excluded": 0}
+        for c in checks:
+            summary[c["status"]] = summary.get(c["status"], 0) + 1
+        scored = summary["pass"] + summary["fail"] + summary["warn"]
+        summary["score"] = round((summary["pass"] + 0.5 * summary["warn"]) / scored * 100) if scored else 0
+        return {"dataSource": f"{loaded_side} SSR only ({missing_side} failed)", "checks": checks, "summary": summary}
 
     # ---- UNIVERSAL CHECKS ----
     # 1. Single H1 on both
