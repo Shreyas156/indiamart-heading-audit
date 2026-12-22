@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232563eb'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold' font-size='15'>H1</text></svg>" />
+<title>IndiaMART Heading Tag (H1–H6) Audit Dashboard — Desktop vs M-site</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-subtle: #64748b;
+    --primary: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --primary-border: #bfdbfe;
+    --pass: #15803d;
+    --pass-bg: #f0fdf4;
+    --pass-border: #bbf7d0;
+    --fail: #b91c1c;
+    --fail-bg: #fef2f2;
+    --fail-border: #fecaca;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-border: #fde68a;
+    --info: #0369a1;
+    --info-bg: #f0f9ff;
+    --info-border: #bae6fd;
+    --excl: #475569;
+    --excl-bg: #f1f5f9;
+    --excl-border: #cbd5e1;
+    --h1: #7c3aed;
+    --h2: #1d4ed8;
+    --h3: #0f766e;
+    --h4: #b45309;
+    --h5: #be123c;
+    --h6: #475569;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+    --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 13.5px; line-height: 1.45; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* Header */
+  .topbar {
+    background: #0f172a;
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    display: grid; place-items: center; font-weight: 800; font-size: 14px; font-family: var(--mono);
+  }
+  .brand h1 { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand p { margin: 1px 0 0; font-size: 11.5px; color: #94a3b8; }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 7px 12px; border-radius: 7px; font-size: 12px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 6px; transition: all 0.12s ease;
+  }
+  .btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+  .btn-dark { background: #1e293b; border-color: #334155; color: #f8fafc; }
+  .btn-dark:hover { background: #334155; border-color: #475569; }
+  .btn-primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+  .btn-primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+  .btn-sm { padding: 4px 9px; font-size: 11.5px; }
+  .btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+
+  /* Layout */
+  .app { display: grid; grid-template-columns: 276px 1fr; min-height: calc(100vh - 64px); }
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+  .main { padding: 20px 24px 48px; max-width: 1440px; width: 100%; }
+
+  /* Sidebar items */
+  .nav-group-label {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--text-subtle); padding: 0 10px; margin: 4px 0 6px;
+  }
+  .nav-item {
+    width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
+    padding: 9px 10px; border-radius: 8px; display: flex; flex-direction: column; gap: 3px;
+    color: var(--text); transition: all 0.12s ease; margin-bottom: 3px;
+  }
+  .nav-item:hover { background: var(--surface-2); }
+  .nav-item.active { background: var(--primary-soft); border-color: var(--primary-border); }
+  .nav-item-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .nav-title { font-weight: 600; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav-sub { font-size: 11px; color: var(--text-subtle); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .score-pill {
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 1px 6px;
+    border-radius: 999px; border: 1px solid transparent; flex-shrink: 0;
+  }
+  .score-good { background: var(--pass-bg); color: var(--pass); border-color: var(--pass-border); }
+  .score-mid { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+  .score-bad { background: var(--fail-bg); color: var(--fail); border-color: var(--fail-border); }
+
+  .type-tag {
+    font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 4px;
+    text-transform: uppercase; letter-spacing: 0.03em; background: #eef2ff; color: #3730a3;
+  }
+  .type-tag.pdp { background: #f3e8ff; color: #6b21a8; }
+  .type-tag.company-fcp { background: #e0f2fe; color: #075985; }
+  .type-tag.company-mdc { background: #ccfbf1; color: #115e59; }
+  .type-tag.mcat { background: #fef3c7; color: #92400e; }
+  .type-tag.city-mcat { background: #ffe4e6; color: #9f1239; }
+
+  /* Cards & Panels */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .card-pad { padding: 16px 18px; }
+  .card-head {
+    padding: 13px 18px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .card-head h2, .card-head h3 { margin: 0; font-size: 14px; font-weight: 700; }
+
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px; margin-bottom: 18px;
+  }
+  .kpi { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .kpi-label { font-size: 11px; font-weight: 600; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; font-family: var(--mono); }
+  .kpi-foot { font-size: 11px; color: var(--text-muted); }
+
+  /* Status badges */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+    text-transform: uppercase; letter-spacing: 0.03em; border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .badge.pass { background: var(--pass-bg); color: var(--pass); border-color: var(--pass-border); }
+  .badge.fail { background: var(--fail-bg); color: var(--fail); border-color: var(--fail-border); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+  .badge.info { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
+  .badge.excluded { background: var(--excl-bg); color: var(--excl); border-color: var(--excl-border); }
+
+  /* Heading level pills */
+  .htag {
+    font-family: var(--mono); font-size: 10.5px; font-weight: 800;
+    padding: 2px 6px; border-radius: 4px; color: #fff; flex-shrink: 0;
+    display: inline-block; min-width: 28px; text-align: center;
+  }
+  .htag.h1 { background: var(--h1); }
+  .htag.h2 { background: var(--h2); }
+  .htag.h3 { background: var(--h3); }
+  .htag.h4 { background: var(--h4); }
+  .htag.h5 { background: var(--h5); }
+  .htag.h6 { background: var(--h6); }
+
+  /* Flag pills inside heading rows */
+  .flag {
+    font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 4px;
+    border: 1px solid transparent; font-family: var(--mono); white-space: nowrap;
+  }
+  .flag-red { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+  .flag-amber { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+  .flag-blue { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+  .flag-gray { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+  .flag-purple { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th {
+    text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--text-subtle); background: var(--surface-2);
+    padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #fafcff; }
+  .mono { font-family: var(--mono); font-size: 11.5px; }
+  .cell-val { max-width: 280px; word-break: break-word; font-size: 12px; color: var(--text-muted); }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 16px; flex-wrap: wrap; }
+  .tab {
+    background: transparent; border: none; border-bottom: 2px solid transparent;
+    padding: 9px 14px; font-size: 12.5px; font-weight: 600; color: var(--text-muted);
+    margin-bottom: -1px; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  /* Page header */
+  .page-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 16px; margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .page-header h2 { margin: 4px 0 4px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .page-urls { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); }
+
+  /* Side-by-side tree */
+  .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 1120px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    .split-2 { grid-template-columns: 1fr; }
+  }
+  .tree-list { max-height: 680px; overflow-y: auto; padding: 8px 10px; }
+  .tree-row {
+    display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px;
+    border-radius: 6px; border: 1px solid transparent; margin-bottom: 3px;
+    font-size: 12.5px; transition: background 0.1s;
+  }
+  .tree-row:hover { background: var(--surface-2); }
+  .tree-row.is-pre { background: #fef2f2; border-color: #fecaca; }
+  .tree-row.is-dup { background: #fffbeb; border-color: #fde68a; }
+  .tree-row.is-skip { border-left: 3px solid #f59e0b; }
+  .tree-row.is-hidden { opacity: 0.6; }
+  .tree-idx { font-family: var(--mono); font-size: 10.5px; color: var(--text-subtle); min-width: 22px; text-align: right; padding-top: 2px; }
+  .tree-body { flex: 1; min-width: 0; }
+  .tree-text { font-weight: 500; color: var(--text); word-break: break-word; }
+  .tree-meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; align-items: center; }
+
+  /* Bar chart for H1-H6 distribution */
+  .dist-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 14px 18px 18px; }
+  .dist-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .dist-bars { display: flex; align-items: flex-end; gap: 5px; height: 96px; width: 100%; justify-content: center; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  .dist-bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; height: 100%; justify-content: flex-end; }
+  .dist-bar { width: 18px; border-radius: 4px 4px 0 0; min-height: 2px; transition: height 0.2s ease; }
+  .dist-bar.d { background: #2563eb; }
+  .dist-bar.m { background: #7c3aed; }
+  .dist-num { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--text-muted); }
+
+  /* SSR vs CSR diff pill */
+  .diff-add { background: #dcfce7; border-color: #86efac; }
+  .diff-rem { background: #fee2e2; border-color: #fca5a5; text-decoration: line-through; opacity: 0.85; }
+  .diff-chg { background: #fef3c7; border-color: #fcd34d; }
+
+  /* Filter toolbar */
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .toolbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .input {
+    border: 1px solid var(--border-strong); border-radius: 7px; padding: 6px 10px;
+    font-size: 12px; font-family: inherit; background: var(--surface); color: var(--text);
+  }
+  .input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(37,99,235,0.14); }
+  textarea.input { font-family: var(--mono); font-size: 11px; width: 100%; min-height: 110px; resize: vertical; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+    display: none; place-items: center; z-index: 100; padding: 20px;
+  }
+  .modal-backdrop.open { display: grid; }
+  .modal {
+    background: var(--surface); border-radius: 12px; width: 100%; max-width: 760px;
+    max-height: 88vh; display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+  }
+  .modal-body { padding: 18px 20px; overflow-y: auto; }
+  .modal-foot { padding: 12px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; background: var(--surface-2); }
+
+  /* Status callout strip */
+  .callout-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .callout { padding: 11px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); }
+  .callout-title { font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .callout-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff;
+    padding: 10px 15px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+    box-shadow: 0 10px 30px rgba(15,23,42,0.28); z-index: 200; opacity: 0;
+    transform: translateY(8px); transition: all 0.2s ease; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-muted); align-items: center; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 4px; vertical-align: middle; }
+  .empty { padding: 32px 20px; text-align: center; color: var(--text-subtle); }
+  .center-auditor-wrap {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .center-auditor {
+    width: 100%;
+    max-width: 680px;
+    padding: 32px 34px;
+    border-radius: 14px;
+  }
+  .center-auditor h2 { margin: 8px 0 6px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .center-auditor p.lead { margin: 0 0 22px; color: var(--text-muted); font-size: 13.5px; }
+  .center-form-row { display: grid; grid-template-columns: 190px 1fr; gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 640px) { .center-form-row { grid-template-columns: 1fr; } }
+  .url-input-lg {
+    width: 100%; padding: 11px 13px; font-size: 13.5px; border-radius: 9px;
+    border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text);
+  }
+  .url-input-lg:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.14); }
+  .btn-lg { padding: 11px 20px; font-size: 13.5px; border-radius: 9px; }
+  .helper-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--text-subtle); align-items: center; }
+  .progress-bar { height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; display: flex; min-width: 110px; }
+  .progress-pass { background: #16a34a; }
+  .progress-warn { background: #f59e0b; }
+  .progress-fail { background: #dc2626; }
+  .code-box {
+    background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 8px;
+    font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; max-height: 360px; overflow-y: auto;
+  }
+  .mb-14 { margin-bottom: 14px; }
+  .mb-18 { margin-bottom: 18px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">H1</div>
+    <div>
+      <h1>IndiaMART Heading Tag (H1–H6) Audit Dashboard</h1>
+      <p id="header-meta">Desktop vs M-site · SSR vs CSR · PDP, FCP, MDC, IMPCAT &amp; City MCAT</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-dark" onclick="openModal('modal-email')">Email Thread &amp; Gaps</button>
+    <button class="btn btn-dark" onclick="openModal('modal-add')">+ Audit URL / Paste HTML</button>
+    <button class="btn btn-dark" onclick="exportCSV()">Export CSV</button>
+    <button class="btn btn-primary" onclick="openReplyModal()">Copy QA Reply</button>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="sidebar">
+    <div>
+      <div class="nav-group-label">Dashboard</div>
+      <button class="nav-item active" id="nav-overview" onclick="selectView('overview')">
+        <div class="nav-item-top">
+          <span class="nav-title">Overview &amp; Matrix</span>
+          <span class="score-pill" id="nav-overall-score">--%</span>
+        </div>
+        <div class="nav-sub"><span id="nav-page-count">0 pages</span><span>All checks</span></div>
+      </button>
+      <button class="nav-item" id="nav-ankit-diff" onclick="selectView('ankit-diff')">
+        <div class="nav-item-top">
+          <span class="nav-title">Diff vs Ankit QA</span>
+          <span class="score-pill warn">NEW</span>
+        </div>
+        <div class="nav-sub"><span>What changed &amp; missed</span><span>Dec 22</span></div>
+      </button>
+    </div>
+    <div>
+      <div class="nav-group-label" style="display:flex; align-items:center; justify-content:space-between;">
+        <span>Audited Pages</span>
+        <button id="clear-all-btn" onclick="clearAllPages()" style="display:none; background:none; border:none; color:var(--fail); font-size:10.5px; font-weight:700; padding:0; text-transform:none; letter-spacing:0;">Clear all</button>
+      </div>
+      <div id="sidebar-pages"></div>
+    </div>
+    <div style="margin-top:auto; padding:10px; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; font-size:11px; color:var(--text-muted);">
+      <div style="font-weight:700; color:var(--text); margin-bottom:3px;">Live Mode</div>
+      <div id="live-mode-status">Static snapshot loaded. Run <code>python3 server.py</code> to enable live URL crawling in-app.</div>
+    </div>
+  </aside>
+
+  <main class="main" id="main-content">
+    <div class="empty">Loading audit report…</div>
+  </main>
+</div>
+
+<!-- Modal: Email Thread & Ambiguities -->
+<div class="modal-backdrop" id="modal-email" onclick="if(event.target===this) closeModal('modal-email')">
+  <div class="modal">
+    <div class="card-head">
+      <h2>Email Thread Status &amp; Open Ambiguities</h2>
+      <button class="btn btn-sm" onclick="closeModal('modal-email')">Close</button>
+    </div>
+    <div class="modal-body" id="modal-email-body"></div>
+  </div>
+</div>
+
+<!-- Modal: Copy QA Reply -->
+<div class="modal-backdrop" id="modal-reply" onclick="if(event.target===this) closeModal('modal-reply')">
+  <div class="modal">
+    <div class="card-head">
+      <h2>Ready-to-Send QA Audit Summary (Email / Slack)</h2>
+      <button class="btn btn-sm" onclick="closeModal('modal-reply')">Close</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top:0; color:var(--text-muted); font-size:12.5px;">Auto-generated from the latest Desktop vs M-site audit results across all pages. Copy directly into your reply to Nirbhay &amp; Shobhna.</p>
+      <div class="code-box" id="reply-text"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="downloadMarkdown()">Download .md</button>
+      <button class="btn btn-primary" onclick="copyText(document.getElementById('reply-text').textContent)">Copy to Clipboard</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add URL / Paste HTML -->
+<div class="modal-backdrop" id="modal-add" onclick="if(event.target===this) closeModal('modal-add')">
+  <div class="modal">
+    <div class="card-head">
+      <h2>Audit Another Page (Live URL or Paste HTML)</h2>
+      <button class="btn btn-sm" onclick="closeModal('modal-add')">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="tabs" style="margin-bottom:14px;">
+        <button class="tab active" id="add-tab-live" onclick="switchAddTab('live')">Live Crawl (requires server.py)</button>
+        <button class="tab" id="add-tab-paste" onclick="switchAddTab('paste')">Paste HTML (works offline)</button>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+        <div>
+          <label style="font-size:11.5px; font-weight:600; display:block; margin-bottom:4px;">Page Type</label>
+          <select class="input" id="add-type" style="width:100%;">
+            <option value="pdp">PDP (Product Detail Page)</option>
+            <option value="company-fcp">Company — FCP</option>
+            <option value="company-mdc">Company — MDC</option>
+            <option value="mcat">IMPCAT (All-India MCAT)</option>
+            <option value="city-mcat">City MCAT</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:11.5px; font-weight:600; display:block; margin-bottom:4px;">Label</label>
+          <input class="input" id="add-label" placeholder="e.g. PDP — Out of Stock Test" style="width:100%;" />
+        </div>
+      </div>
+
+      <div id="add-pane-live">
+        <label style="font-size:11.5px; font-weight:600; display:block; margin-bottom:4px;">Page URL</label>
+        <input class="input" id="add-url" placeholder="https://www.indiamart.com/..." style="width:100%; margin-bottom:10px;" />
+        <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-muted);">
+          <input type="checkbox" id="add-csr" checked /> Also capture JS-rendered CSR DOM via headless Google Chrome
+        </label>
+        <div id="add-live-msg" style="margin-top:10px; font-size:12px; color:var(--text-muted);"></div>
+      </div>
+
+      <div id="add-pane-paste" style="display:none;">
+        <div style="margin-bottom:10px;">
+          <label style="font-size:11.5px; font-weight:600; display:block; margin-bottom:4px;">Desktop HTML (rendered DOM or page source)</label>
+          <textarea class="input" id="paste-desktop" placeholder="Paste full Desktop HTML here..."></textarea>
+        </div>
+        <div>
+          <label style="font-size:11.5px; font-weight:600; display:block; margin-bottom:4px;">M-site HTML (rendered DOM or page source)</label>
+          <textarea class="input" id="paste-mobile" placeholder="Paste full M-site HTML here..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('modal-add')">Cancel</button>
+      <button class="btn btn-primary" id="add-submit-btn" onclick="submitNewAudit()">Run Audit</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="report_data.js"></script>
+<script>
+// State
+let REPORT = window.AUDIT_REPORT || null;
+let selectedView = 'overview';
+let pageTab = 'checks'; // checks | tree | ssr-csr | signals
+let treeLayer = 'csr'; // csr | ssr
+let checkFilter = 'all'; // all | fail | warn | pass | info | excluded
+let treeSearch = '';
+let hideFooter = true;
+let addMode = 'live';
+let liveServerAvailable = false;
+
+const TYPE_LABELS = {
+  'pdp': 'PDP',
+  'company-fcp': 'FCP Company',
+  'company-mdc': 'MDC Company',
+  'mcat': 'IMPCAT',
+  'city-mcat': 'City MCAT',
+};
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function norm(s) {
+  return String(s ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+function scoreClass(score) {
+  return score >= 80 ? 'score-good' : score >= 55 ? 'score-mid' : 'score-bad';
+}
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+async function checkServer() {
+  try {
+    const r = await fetch('/api/health', { cache: 'no-store' });
+    if (r.ok) {
+      liveServerAvailable = true;
+      document.getElementById('live-mode-status').innerHTML = '<strong style="color:#15803d;">Connected to live server.</strong> You can crawl new URLs directly inside "+ Audit URL".';
+    }
+  } catch (e) {}
+}
+
+function getBestPair(page, layer) {
+  const v = page.variants || {};
+  if (layer === 'ssr') return { d: v.desktop_ssr, m: v.mobile_ssr, label: 'SSR (raw HTML)' };
+  return {
+    d: v.desktop_csr || v.desktop_ssr,
+    m: v.mobile_csr || v.mobile_ssr,
+    label: (v.desktop_csr && v.mobile_csr) ? 'CSR (JS-rendered)' : 'SSR (fallback)',
+    isFallback: !(v.desktop_csr && v.mobile_csr),
+  };
+}
+
+function renderSidebar() {
+  if (!REPORT) return;
+  const t = REPORT.totals;
+  const ov = document.getElementById('nav-overall-score');
+  ov.textContent = REPORT.pages.length ? (t.score + '%') : '—';
+  ov.className = 'score-pill ' + (REPORT.pages.length ? scoreClass(t.score) : '');
+  document.getElementById('nav-page-count').textContent = REPORT.pages.length + (REPORT.pages.length === 1 ? ' page' : ' pages');
+  document.getElementById('nav-overview').classList.toggle('active', selectedView === 'overview');
+  const adBtn = document.getElementById('nav-ankit-diff');
+  if (adBtn) adBtn.classList.toggle('active', selectedView === 'ankit-diff');
+  const clearBtn = document.getElementById('clear-all-btn');
+  if (clearBtn) clearBtn.style.display = REPORT.pages.length ? 'inline' : 'none';
+
+  const dt = REPORT.generatedAt ? new Date(REPORT.generatedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+  document.getElementById('header-meta').textContent = `Desktop vs M-site · SSR & CSR · ${REPORT.pages.length ? 'Updated ' + dt : 'Ready to audit'}`;
+
+  const container = document.getElementById('sidebar-pages');
+  if (!REPORT.pages.length) {
+    container.innerHTML = `<div style="padding:10px; font-size:11.5px; color:var(--text-subtle); border:1px dashed var(--border-strong); border-radius:8px; text-align:center;">No URLs audited yet.<br/>Enter a URL in the center panel to start.</div>`;
+    return;
+  }
+  container.innerHTML = REPORT.pages.map(p => {
+    const s = p.evaluation.summary;
+    const isAct = selectedView === p.id;
+    return `
+      <button class="nav-item ${isAct ? 'active' : ''}" onclick="selectView('${esc(p.id)}')">
+        <div class="nav-item-top">
+          <span class="type-tag ${esc(p.type)}">${esc(TYPE_LABELS[p.type] || p.type)}</span>
+          <span class="score-pill ${scoreClass(s.score)}">${s.score}%</span>
+        </div>
+        <span class="nav-title" title="${esc(p.label)}">${esc(p.label.replace(/^[^—]+—\s*/, ''))}</span>
+        <div class="nav-sub">
+          <span style="color:var(--fail); font-weight:600;">${s.fail} fail</span>
+          <span style="color:var(--warn);">${s.warn} warn</span>
+          <span style="color:var(--pass);">${s.pass} pass</span>
+        </div>
+      </button>
+    `;
+  }).join('');
+}
+
+function selectView(view) {
+  selectedView = view;
+  checkFilter = 'all';
+  treeSearch = '';
+  renderSidebar();
+  renderMain();
+}
+
+function renderMain() {
+  if (!REPORT) return;
+  if (selectedView === 'overview') {
+    renderOverview();
+  } else if (selectedView === 'ankit-diff') {
+    renderAnkitDiff();
+  } else {
+    const page = REPORT.pages.find(p => p.id === selectedView);
+    if (page) renderPageDetail(page);
+  }
+}
+
+function renderAnkitDiff() {
+  const main = document.getElementById('main-content');
+  const rows = [
+    {
+      cat: 'FIXED SINCE ANKIT',
+      cls: 'pass',
+      page: 'PDP — M-site (Paper Plate, Rajuri, Fosroc)',
+      ankit: 'H3: Top local sellers near you forPaper..., 6 product card H2s, H2: Seller Ratings & Reviews, H2: Explore Related Categories (21 total headings).',
+      ours: 'Live now (16 headings): H2: Top local sellers near you..., 0 product card H2s (demoted to div), standalone H2: Ratings & Reviews of {Seller}, exact H2: Related Categories.',
+      impact: 'Do NOT re-file these 4 m-site PDP bugs — they are already live on all 3 tested PDPs.'
+    },
+    {
+      cat: 'FALSE POSITIVE IN ANKIT',
+      cls: 'info',
+      page: 'City MCAT — M-site (delhi/paper-plate-making-machine.html)',
+      ankit: 'Reported H1 as "Semi & Fully Automatic Paper Plate Making Machine In Delhi" (capital "In").',
+      ours: 'Actual DOM HTML (and even Ankit\'s own HTML snippet) is lowercase "in Delhi". The CSS class .t_tc (text-transform: capitalize) made innerText look capitalized.',
+      impact: 'No HTML change needed for H1 "in Delhi" casing on m-site City MCAT.'
+    },
+    {
+      cat: 'ROOT CAUSE MISSED',
+      cls: 'fail',
+      page: 'MCAT — M-site (impcat/paper-plate-making-machine.html)',
+      ankit: 'Said "FAQ headings are missing on msite" (0 FAQ headings found).',
+      ours: 'The EXACT SAME 2 FAQ questions are ALREADY in m-site CSR DOM — just wrapped in <span> and <div> instead of <h2> and <h3>! Plus, SSR sends <h2>Frequently Asked Questions</h2> + <h3>Q: ...</h3> which JS hydration wipes out.',
+      impact: 'Fix is tiny: swap <span>/<div> → <h2>/<h3> in m-site FAQ component and stop JS hydration from dropping SSR FAQs.'
+    },
+    {
+      cat: 'ROOT CAUSE MISSED',
+      cls: 'fail',
+      page: 'MCAT & City MCAT — Desktop',
+      ankit: 'Said "Related Categories are missing on both".',
+      ours: 'On Desktop, "Related Categories" IS rendered visibly on the page — inside a <div> instead of an <h2> (verified on Paper Plate, Ayurvedic Medicine, College Bag in Pune, and PVC Wall Panel). Only m-site is completely missing it.',
+      impact: 'Desktop only needs the tag changed from <div> → <h2>; m-site needs the section added.'
+    },
+    {
+      cat: 'MISSED BY ANKIT',
+      cls: 'fail',
+      page: 'MCAT & City MCAT — Desktop vs M-site',
+      ankit: 'Suggested "using one heading level for product cards" without calling out the H1→H3 skip or Best Sellers inversion.',
+      ours: 'Desktop uses H2 for 28 listing cards + H2 "Best Sellers" (H3 cards). M-site uses H3 for 28 cards (creating an H1→H3 skip!) + H3 "Best Sellers" (missing on City MCAT).',
+      impact: 'Also causes H2 count mismatch (29–30 H2s desktop vs 1–2 H2s m-site).'
+    },
+    {
+      cat: 'MISSED BY ANKIT',
+      cls: 'warn',
+      page: 'Company — M-site (Jai Matadi, MR Silk, Kubereshwar)',
+      ankit: 'Listed only H2: Contact Details (13 headings on Jai Matadi).',
+      ours: 'Extra non-standard ARIA heading present on all 3 tested m-site company pages: <div role="heading" aria-level="2">Contact {Company}</div> right above <h2>Contact Details</h2>.',
+      impact: 'Remove duplicate role="heading" aria-level="2" to keep one clean semantic Contact H2.'
+    },
+    {
+      cat: 'MISSED BY ANKIT',
+      cls: 'fail',
+      page: 'PDP — M-site (Paper Plate & Fosroc)',
+      ankit: 'Only flagged "Login to view seller ratings & reviews" H2 and "Looking for..." H3.',
+      ours: 'Extra unflagged H2 heading on geo-distant PDPs: H2: "Looks like you\'re far from these sellers" (present on Paper Plate & Fosroc m-site CSR).',
+      impact: 'Demote geo-warning prompt from H2 to div/p alongside the login callout.'
+    },
+    {
+      cat: 'MISSED BY ANKIT',
+      cls: 'warn',
+      page: 'PDP — Desktop (Page-to-page difference)',
+      ankit: 'Tested only Paper Plate PDP (0 pre-H1 H4s).',
+      ours: 'Rajuri TMT Bar & Fosroc Conbextra GP2 Desktop PDPs STILL have 4 pre-H1 H4s (Proprietorship, 2017, turnover, member since) above H1 — meaning factsheet pre-H1 H4s are conditional/template-dependent!',
+      impact: 'Re-test across multiple PDP templates once Desktop PDP release goes live.'
+    },
+    {
+      cat: 'MISSED BY ANKIT',
+      cls: 'warn',
+      page: 'Company FCP — Desktop (MR Silk)',
+      ankit: 'Did not test an FCP template with post-footer recommendations.',
+      ours: 'JS hydration injects post-footer H2: "Related Products from Top Suppliers" + 4 H3 product cards + H2: "Related Categories" below the footer on MR Silk desktop.',
+      impact: 'Audit FCP and MDC templates separately before signing off Company pages.'
+    },
+    {
+      cat: 'MISSED BY ANKIT',
+      cls: 'info',
+      page: 'MCAT — All-India (Ayurvedic Medicine & PVC Wall Panel)',
+      ankit: 'Tested only Paper Plate MCAT.',
+      ours: 'On Ayurvedic Medicine & PVC Wall Panel, SSR FAQ tags (H2/H3) disappear completely after JS hydration on BOTH desktop and mobile — leaving only <span>Frequently asked questions</span> on mobile and nothing on desktop.',
+      impact: 'Confirms FAQ SSR→CSR wipe is a broader MCAT template issue, not a single-URL fluke.'
+    },
+    {
+      cat: 'MISSED BY ANKIT',
+      cls: 'info',
+      page: 'City MCAT — Pune (College Bag)',
+      ankit: 'Tested only Delhi Paper Plate.',
+      ours: 'In SSR, Desktop H1 was "College Bag in Pune" while M-site H1 was "College Backpack in Pune" (CSR later normalized both to "College Backpack in Pune").',
+      impact: 'Check SSR vs CSR H1 consistency on City MCATs.'
+    },
+    {
+      cat: 'VERIFIED SAME',
+      cls: 'excl',
+      page: 'All 4 page types',
+      ankit: 'Desktop PDP not fixed yet; Company missing About H2 on m-site; City MCAT missing Price/FAQ/Related/Nearby; Footer H4s (6 desktop / 3 mobile); forPaper spacing; Customer Reviews (N) H3.',
+      ours: 'All confirmed live across our 10-page SSR+CSR suite (plus PVC Wall Panel cross-check). Note: forTMT and forGrouting have the exact same missing-space bug as forPaper.',
+      impact: 'Confirmed real & reproducible — prioritize these in dev fixes.'
+    }
+  ];
+
+  const countBy = cls => rows.filter(r => r.cls === cls).length;
+  main.innerHTML = `
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:16px; flex-wrap:wrap;">
+      <div>
+        <h2 style="margin:0; font-size:20px; letter-spacing:-0.02em;">Findings Different From Ankit's QA Audit</h2>
+        <p style="margin:4px 0 0; color:var(--text-muted); font-size:12.5px;">Live SSR + Chrome CDP CSR re-audit (Dec 22, 2026) comparing Ankit's 4 URLs + 6 additional URLs (plus PVC Wall Panel cross-check).</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" onclick="copyAnkitDiffText()">Copy Diff Summary for Email</button>
+        <button class="btn btn-primary" onclick="selectView('overview')">Back to 10-Page Overview</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid" style="margin-bottom:16px;">
+      <div class="kpi pass"><div class="label">Fixed Since Ankit</div><div class="val">${countBy('pass')}</div><div class="sub">Live on m-site PDP</div></div>
+      <div class="kpi info"><div class="label">False Positive</div><div class="val">${countBy('info')}</div><div class="sub">CSS .t_tc / SSR notes</div></div>
+      <div class="kpi fail"><div class="label">Missed / Root Cause</div><div class="val">${countBy('fail')}</div><div class="sub">Actionable new finds</div></div>
+      <div class="kpi warn"><div class="label">Template Variations</div><div class="val">${countBy('warn')}</div><div class="sub">FCP, ARIA, pre-H1 H4</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Line-by-Line Delta: Ankit's QA Sheet vs Live Re-Audit</h2>
+        <span style="font-size:11.5px; color:var(--text-subtle);">Dec 22, 2026 · Logged-out Desktop &amp; M-site</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:155px;">Category</th>
+              <th style="width:190px;">Page / Scope</th>
+              <th>What Ankit Reported</th>
+              <th>What Our Live Audit Found</th>
+              <th style="width:210px;">Why It Matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr>
+                <td><span class="badge ${r.cls}">${esc(r.cat)}</span></td>
+                <td style="font-weight:600; font-size:12px;">${esc(r.page)}</td>
+                <td style="font-size:12px; color:var(--text-muted);">${esc(r.ankit)}</td>
+                <td style="font-size:12px;">${esc(r.ours)}</td>
+                <td style="font-size:12px; color:var(--text-muted);">${esc(r.impact)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="card-head">
+        <h2>Quick Jump to Ankit's Exact 4 URLs in This Dashboard</h2>
+      </div>
+      <div style="padding:14px 16px; display:flex; gap:10px; flex-wrap:wrap;">
+        ${REPORT.pages.filter(p => p.id.startsWith('ankit-')).map(p => `
+          <button class="btn" onclick="selectView('${esc(p.id)}')">
+            <span class="type-tag ${esc(p.type)}">${esc(TYPE_LABELS[p.type]||p.type)}</span>
+            <span>${esc(p.label.replace(' [Ankit QA]', ''))}</span>
+            <span class="score-pill ${scoreClass(p.evaluation.summary.score)}">${p.evaluation.summary.score}%</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function copyAnkitDiffText() {
+  const txt = [
+    'Hi All,',
+    'Quick update after re-auditing all 4 of Ankit\'s URLs plus 6 additional URLs (Rajuri, Fosroc, MR Silk FCP, Kubereshwar MDC, Ayurvedic Medicine, College Bag Pune, plus PVC Wall Panel cross-check) on live SSR + JS-rendered CSR:',
+    '',
+    '1. ALREADY FIXED ON LIVE M-SITE PDP (different from Ankit\'s sheet):',
+    '   - Top local sellers near you... is now H2 (was H3)',
+    '   - All 6 product cards under Top Local Sellers are demoted (0 card H2s)',
+    '   - Ratings & Reviews of {Seller} is now a standalone H2',
+    '   - Related Categories is now exact H2 "Related Categories"',
+    '   (Verified on Paper Plate, Rajuri, and Fosroc PDPs.)',
+    '',
+    '2. FALSE POSITIVE IN ANKIT\'S SHEET:',
+    '   - City MCAT m-site H1 "in Delhi" IS lowercase in the HTML DOM (even in the sheet snippet). CSS class .t_tc (text-transform: capitalize) made innerText display "In Delhi".',
+    '',
+    '3. NEW FINDINGS / EXACT ROOT CAUSES MISSED IN INITIAL QA:',
+    '   - MCAT m-site FAQs (paper-plate-making-machine): the exact same 2 FAQ questions are ALREADY in the DOM, just wrapped in <span> and <div> instead of <h2> and <h3>. SSR FAQ tags (<h2>/<h3>) get wiped during JS hydration.',
+    '   - MCAT/City MCAT "Related Categories": already rendered on Desktop as <div> (just change tag to <h2>); missing on m-site.',
+    '   - MCAT/City MCAT hierarchy: Desktop uses H2 for 28 cards + H2 Best Sellers; M-site uses H3 for 28 cards (H1→H3 skip) + H3 Best Sellers (missing on City MCAT).',
+    '   - Company m-site (all 3 tested): duplicate <div role="heading" aria-level="2">Contact {Company}</div> right above <h2>Contact Details</h2>.',
+    '   - PDP m-site: extra H2 "Looks like you\'re far from these sellers" (Paper Plate & Fosroc) + glued spacing on "forPaper", "forTMT", "forGrouting".',
+    '   - PDP Desktop (conditional): Paper Plate has 0 pre-H1 H4s, while Rajuri & Fosroc STILL have 4 pre-H1 H4s above H1.',
+    '   - Company FCP Desktop (MR Silk): post-footer JS injects H2 "Related Products from Top Suppliers" + 4 H3 cards + H2 "Related Categories".',
+    '   - City MCAT (Pune College Bag): SSR H1 differed ("College Bag in Pune" vs "College Backpack in Pune"), though CSR normalized both.'
+  ].join('\n');
+  copyText(txt);
+}
+
+function autoDetectType(url) {
+  const u = (url || '').toLowerCase();
+  if (u.includes('/proddetail/')) return 'pdp';
+  if (u.includes('/impcat/')) return 'mcat';
+  if (u.includes('/city/') || /dir\.indiamart\.com\/[^/]+\/[^/]+\.html/.test(u)) return 'city-mcat';
+  if (/indiamart\.com\/[^/]+\/?$/.test(u)) return 'company-mdc';
+  return null;
+}
+
+function renderEmptyCenterAuditor() {
+  const main = document.getElementById('main-content');
+  main.innerHTML = `
+    <div class="center-auditor-wrap">
+      <div class="card center-auditor">
+        <span class="type-tag">Desktop vs M-site · SSR &amp; CSR</span>
+        <h2>Audit an IndiaMART URL</h2>
+        <p class="lead">Paste any <code>www.</code>, <code>dir.</code>, or <code>m.</code> IndiaMART URL. We automatically fetch both Desktop and M-site versions, check every H1–H6 rule from the SEO thread, and compare SSR vs JS-rendered DOM.</p>
+
+        <div style="margin-bottom:12px;">
+          <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:5px; color:var(--text-muted);">URL to Audit</label>
+          <input class="url-input-lg" id="center-url" type="url" placeholder="https://www.indiamart.com/proddetail/...  or  https://dir.indiamart.com/..." oninput="const t = autoDetectType(this.value); if (t) document.getElementById('center-type').value = t;" onkeydown="if(event.key==='Enter') runCenterAudit()" />
+        </div>
+
+        <div class="center-form-row">
+          <div>
+            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:5px; color:var(--text-muted);">Page Type</label>
+            <select class="url-input-lg" id="center-type" style="padding:10px 11px;">
+              <option value="pdp">PDP (Product Detail)</option>
+              <option value="company-fcp">Company — FCP</option>
+              <option value="company-mdc">Company — MDC</option>
+              <option value="mcat">IMPCAT (All-India)</option>
+              <option value="city-mcat">City MCAT</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:5px; color:var(--text-muted);">Label (Optional)</label>
+            <input class="url-input-lg" id="center-label" placeholder="e.g. TMT Bars PDP or MR Silk FCP" onkeydown="if(event.key==='Enter') runCenterAudit()" />
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:16px;">
+          <label style="display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--text-muted); cursor:pointer;">
+            <input type="checkbox" id="center-csr" checked /> Include JS-rendered CSR DOM (Chrome)
+          </label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn btn-lg" onclick="switchAddTab('paste'); openModal('modal-add');">Paste HTML</button>
+            <button class="btn btn-primary btn-lg" id="center-submit-btn" onclick="runCenterAudit()">Run Live Audit</button>
+          </div>
+        </div>
+
+        <div id="center-status" style="margin-top:12px; font-size:12.5px; color:var(--text-muted); min-height:18px;"></div>
+
+        <div class="helper-pills">
+          <span style="font-weight:700; color:var(--text-muted);">Supported:</span>
+          <span class="type-tag pdp">PDP</span>
+          <span class="type-tag company-fcp">FCP Company</span>
+          <span class="type-tag company-mdc">MDC Company</span>
+          <span class="type-tag mcat">IMPCAT</span>
+          <span class="type-tag city-mcat">City MCAT</span>
+          <span style="margin-left:auto;">Auto-pairs <code>m.</code> ↔ <code>www.</code> / <code>dir.</code></span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function runCenterAudit() {
+  const url = document.getElementById('center-url').value.trim();
+  const type = document.getElementById('center-type').value;
+  const rawLabel = document.getElementById('center-label').value.trim();
+  const label = rawLabel || `${TYPE_LABELS[type]} — ${url.replace(/^https?:\/\/(www|m|dir)\.indiamart\.com/i, '').slice(0, 48) || url}`;
+  const useCsr = document.getElementById('center-csr').checked;
+  const btn = document.getElementById('center-submit-btn');
+  const status = document.getElementById('center-status');
+
+  if (!url) {
+    status.innerHTML = '<span style="color:var(--fail);">Please paste a URL first.</span>';
+    return;
+  }
+  if (!liveServerAvailable) {
+    status.innerHTML = '<span style="color:var(--fail);">Live server is not running. Start <code>python3 server.py</code> or click <strong>Paste HTML</strong>.</span>';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Auditing…';
+  status.innerHTML = '<span style="color:var(--primary);">Fetching Desktop &amp; M-site SSR + scrolled Chrome CSR DOM (~20 seconds)…</span>';
+
+  try {
+    const res = await fetch('/api/audit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url, type, label, csr: useCsr }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Audit failed');
+    REPORT = data.report;
+    recomputeTotals();
+    renderSidebar();
+    selectView(data.pageId);
+    toast('Live audit complete!');
+  } catch (err) {
+    status.innerHTML = `<span style="color:var(--fail);">${esc(err.message)}</span>`;
+    btn.disabled = false;
+    btn.textContent = 'Run Live Audit';
+  }
+}
+
+function renderOverview() {
+  if (!REPORT.pages.length) {
+    renderEmptyCenterAuditor();
+    return;
+  }
+  const t = REPORT.totals;
+  const ctx = REPORT.emailContext || {};
+  const main = document.getElementById('main-content');
+
+  // Top KPI strip
+  let html = `
+    <div class="page-header">
+      <div>
+        <span class="type-tag">SEO Heading Audit · Email Request (Dec 21, 2026)</span>
+        <h2>Executive Parity Overview — Desktop vs M-site</h2>
+        <div class="page-urls">
+          <span>Testing all 4 email page types (splitting Company into <strong>FCP</strong> &amp; <strong>MDC</strong>)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="card kpi">
+        <span class="kpi-label">Overall Parity Score</span>
+        <span class="kpi-val" style="color:${t.score>=80?'var(--pass)':t.score>=55?'var(--warn)':'var(--fail)'};">${t.score}%</span>
+        <span class="kpi-foot">${REPORT.pages.length} live URLs audited</span>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label">Checks Failed</span>
+        <span class="kpi-val" style="color:var(--fail);">${t.fail}</span>
+        <span class="kpi-foot">Actionable discrepancies</span>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label">Warnings</span>
+        <span class="kpi-val" style="color:var(--warn);">${t.warn}</span>
+        <span class="kpi-foot">Wording / casing / skips</span>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label">Passed</span>
+        <span class="kpi-val" style="color:var(--pass);">${t.pass}</span>
+        <span class="kpi-foot">Matching spec &amp; parity</span>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label">Excluded / Info</span>
+        <span class="kpi-val" style="color:var(--text-subtle);">${t.excluded + t.info}</span>
+        <span class="kpi-foot">${t.excluded} out of scope · ${t.info} info</span>
+      </div>
+    </div>
+
+    <div class="callout-list">
+      ${(ctx.statusTable || []).map(row => {
+        const isFixed = /fixed|live$/i.test(row.status);
+        const cls = isFixed ? 'pass' : /verify/i.test(row.status) ? 'warn' : 'fail';
+        return `
+          <div class="callout">
+            <div class="callout-title">
+              <span>${esc(row.pageType)}</span>
+              <span class="badge ${cls}">${esc(row.status)}</span>
+            </div>
+            <div class="callout-sub">${esc(row.owner)} · ${esc(row.date)}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="card mb-18">
+      <div class="card-head">
+        <h2>Page-by-Page Audit Summary</h2>
+        <span style="font-size:12px; color:var(--text-subtle);">Click any row to inspect side-by-side H1–H6 DOM trees &amp; SSR vs CSR diffs</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Page</th>
+              <th>Type</th>
+              <th>Data Layer</th>
+              <th>Desktop Headings</th>
+              <th>M-site Headings</th>
+              <th>Pre-H1 (D / M)</th>
+              <th>Dup H2 (D / M)</th>
+              <th>Pass / Warn / Fail</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${REPORT.pages.map(p => {
+              const pair = getBestPair(p, 'csr');
+              const d = pair.d || {};
+              const m = pair.m || {};
+              const s = p.evaluation.summary;
+              const tot = Math.max(1, s.pass + s.warn + s.fail);
+              return `
+                <tr style="cursor:pointer;" onclick="selectView('${esc(p.id)}')">
+                  <td><strong>${esc(p.label)}</strong><div class="mono" style="color:var(--text-subtle); font-size:10.5px; max-width:300px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(p.url)}</div></td>
+                  <td><span class="type-tag ${esc(p.type)}">${esc(TYPE_LABELS[p.type] || p.type)}</span></td>
+                  <td><span class="flag flag-blue">${esc(p.evaluation.dataSource)}</span></td>
+                  <td class="mono"><strong>${d.totalHeadings ?? '-'}</strong> <span style="color:var(--text-subtle);">(${d.counts ? `H1:${d.counts.H1} H2:${d.counts.H2} H3:${d.counts.H3}` : ''})</span></td>
+                  <td class="mono"><strong>${m.totalHeadings ?? '-'}</strong> <span style="color:var(--text-subtle);">(${m.counts ? `H1:${m.counts.H1} H2:${m.counts.H2} H3:${m.counts.H3}` : ''})</span></td>
+                  <td class="mono">${(d.preH1?.length ? `<span class="flag flag-red">${d.preH1.length}</span>` : '0')} / ${(m.preH1?.length ? `<span class="flag flag-red">${m.preH1.length}</span>` : '0')}</td>
+                  <td class="mono">${(Object.keys(d.duplicateH2||{}).length ? `<span class="flag flag-amber">${Object.keys(d.duplicateH2).length}</span>` : '0')} / ${(Object.keys(m.duplicateH2||{}).length ? `<span class="flag flag-amber">${Object.keys(m.duplicateH2).length}</span>` : '0')}</td>
+                  <td>
+                    <div class="progress-bar" title="Pass ${s.pass} / Warn ${s.warn} / Fail ${s.fail}">
+                      <div class="progress-pass" style="width:${(s.pass/tot*100).toFixed(1)}%"></div>
+                      <div class="progress-warn" style="width:${(s.warn/tot*100).toFixed(1)}%"></div>
+                      <div class="progress-fail" style="width:${(s.fail/tot*100).toFixed(1)}%"></div>
+                    </div>
+                    <div class="mono" style="font-size:10.5px; margin-top:3px; color:var(--text-muted);">${s.pass}P · ${s.warn}W · ${s.fail}F</div>
+                  </td>
+                  <td><span class="score-pill ${scoreClass(s.score)}">${s.score}%</span></td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>All Failed Checks Across All Pages</h2>
+        <span class="badge fail">${REPORT.totals.fail} failures</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Page</th>
+              <th>Scope</th>
+              <th>Failed Check</th>
+              <th>Desktop Actual</th>
+              <th>M-site Actual</th>
+              <th>Email Ref</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${REPORT.pages.flatMap(p =>
+              p.evaluation.checks.filter(c => c.status === 'fail').map(c => `
+                <tr style="cursor:pointer;" onclick="selectView('${esc(p.id)}'); pageTab='checks'; renderMain();">
+                  <td><span class="type-tag ${esc(p.type)}">${esc(TYPE_LABELS[p.type] || p.type)}</span><div style="font-weight:600; margin-top:2px;">${esc(p.label.replace(/^[^—]+—\s*/, ''))}</div></td>
+                  <td><span class="flag flag-gray">${esc(c.scope)}</span></td>
+                  <td><strong>${esc(c.title)}</strong>${c.note ? `<div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${esc(c.note)}</div>` : ''}</td>
+                  <td class="cell-val">${esc(c.desktop)}</td>
+                  <td class="cell-val">${esc(c.mobile)}</td>
+                  <td style="font-size:11px; color:var(--text-subtle); white-space:nowrap;">${esc(c.emailRef)}</td>
+                </tr>
+              `)
+            ).join('') || '<tr><td colspan="6" class="empty">Zero failures across all audited pages!</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+  main.innerHTML = html;
+}
+
+function renderPageDetail(page) {
+  const s = page.evaluation.summary;
+  const pair = getBestPair(page, treeLayer);
+  const dMeta = page.variantMeta?.desktop_ssr || {};
+  const mMeta = page.variantMeta?.mobile_ssr || {};
+
+  const main = document.getElementById('main-content');
+  let headerHtml = `
+    <div class="page-header">
+      <div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="type-tag ${esc(page.type)}">${esc(TYPE_LABELS[page.type] || page.type)}</span>
+          <span class="flag flag-blue">${esc(page.evaluation.dataSource)}</span>
+          <span class="score-pill ${scoreClass(s.score)}">${s.score}% Parity</span>
+        </div>
+        <h2>${esc(page.label)}</h2>
+        <div class="page-urls">
+          <span>Desktop: <a href="${esc(dMeta.finalUrl || page.url)}" target="_blank" rel="noopener">${esc((dMeta.finalUrl || page.url).slice(0, 88))}${(dMeta.finalUrl || page.url).length > 88 ? '…' : ''} ↗</a></span>
+          ${mMeta.finalUrl ? `<span>M-site: <a href="${esc(mMeta.finalUrl)}" target="_blank" rel="noopener">${esc(mMeta.finalUrl.slice(0, 88))}${mMeta.finalUrl.length > 88 ? '…' : ''} ↗</a></span>` : ''}
+        </div>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+        <span class="badge pass">${s.pass} Pass</span>
+        <span class="badge warn">${s.warn} Warn</span>
+        <span class="badge fail">${s.fail} Fail</span>
+        ${s.excluded ? `<span class="badge excluded">${s.excluded} Excluded</span>` : ''}
+        <button class="btn btn-sm" style="color:var(--fail); border-color:var(--fail-border);" onclick="deleteCustomPage('${esc(page.id)}')">Remove</button>
+      </div>
+    </div>
+    ${Object.entries(page.variantMeta || {}).filter(([,v]) => v && v.ok === false).length ? `
+      <div class="card mb-14" style="padding:10px 14px; background:var(--fail-bg); border-color:var(--fail-border); color:var(--fail); font-size:12px;">
+        <strong>Some variants failed to fetch:</strong>
+        ${Object.entries(page.variantMeta).filter(([,v]) => v && v.ok === false).map(([k,v]) => `<div><code>${esc(k)}</code>: ${esc(v.error || 'Unknown error')}</div>`).join('')}
+      </div>
+    ` : ''}
+
+    <div class="tabs">
+      <button class="tab ${pageTab==='checks'?'active':''}" onclick="pageTab='checks'; renderPageDetail(getCurPage())">Checklist &amp; Rules (${page.evaluation.checks.length})</button>
+      <button class="tab ${pageTab==='tree'?'active':''}" onclick="pageTab='tree'; renderPageDetail(getCurPage())">Side-by-Side H1–H6 Tree</button>
+      <button class="tab ${pageTab==='ssr-csr'?'active':''}" onclick="pageTab='ssr-csr'; renderPageDetail(getCurPage())">SSR vs CSR Diff</button>
+      <button class="tab ${pageTab==='signals'?'active':''}" onclick="pageTab='signals'; renderPageDetail(getCurPage())">Signals &amp; Raw Stats</button>
+    </div>
+  `;
+
+  let bodyHtml = '';
+  if (pageTab === 'checks') bodyHtml = renderChecksTab(page);
+  else if (pageTab === 'tree') bodyHtml = renderTreeTab(page, pair);
+  else if (pageTab === 'ssr-csr') bodyHtml = renderSsrCsrTab(page);
+  else bodyHtml = renderSignalsTab(page);
+
+  main.innerHTML = headerHtml + bodyHtml;
+}
+
+function getCurPage() { return REPORT.pages.find(p => p.id === selectedView); }
+
+function renderChecksTab(page) {
+  const filters = ['all', 'fail', 'warn', 'pass', 'info', 'excluded'];
+  const checks = page.evaluation.checks.filter(c => checkFilter === 'all' || c.status === checkFilter);
+  return `
+    <div class="toolbar">
+      <div class="toolbar-group">
+        ${filters.map(f => {
+          const cnt = f === 'all' ? page.evaluation.checks.length : page.evaluation.checks.filter(c => c.status === f).length;
+          return `<button class="btn btn-sm ${checkFilter===f?'active':''}" onclick="checkFilter='${f}'; renderPageDetail(getCurPage())">${f.toUpperCase()} (${cnt})</button>`;
+        }).join('')}
+      </div>
+      <div style="font-size:11.5px; color:var(--text-muted);">Evaluated against <strong>${esc(page.evaluation.dataSource)}</strong></div>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Scope</th>
+              <th>Audit Check &amp; Expected Spec</th>
+              <th>Desktop Actual</th>
+              <th>M-site Actual</th>
+              <th>Email Ref</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${checks.map(c => `
+              <tr>
+                <td><span class="badge ${esc(c.status)}">${esc(c.status)}</span></td>
+                <td><span class="flag flag-gray">${esc(c.scope)}</span></td>
+                <td>
+                  <strong>${esc(c.title)}</strong>
+                  <div style="font-size:11.5px; color:var(--text-subtle); margin-top:2px;">Expected: ${esc(c.expected)}</div>
+                  ${c.note ? `<div style="font-size:11.5px; color:var(--primary); margin-top:3px;">${esc(c.note)}</div>` : ''}
+                </td>
+                <td class="cell-val">${esc(c.desktop)}</td>
+                <td class="cell-val">${esc(c.mobile)}</td>
+                <td style="font-size:11px; color:var(--text-subtle); white-space:nowrap;">${esc(c.emailRef)}</td>
+              </tr>
+            `).join('') || '<tr><td colspan="6" class="empty">No checks match this filter.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderHeadingColumn(data, title, otherData, searchQ) {
+  if (!data) {
+    return `<div class="card"><div class="card-head"><h3>${esc(title)}</h3></div><div class="empty">Snapshot not available for this layer.</div></div>`;
+  }
+  const otherTexts = new Set((otherData?.headings || []).map(h => h.level + '|' + norm(h.text)));
+  const preSet = new Set((data.preH1 || []).map(h => h.index));
+  const skipSet = new Set((data.levelSkips || []).map(s => s.index));
+  const dupKeys = data.duplicateH2 || {};
+  const q = norm(searchQ);
+
+  const items = data.headings.filter(h => (!hideFooter || !h.inFooter) && (!q || norm(h.text).includes(q) || ('h' + h.level).includes(q)));
+
+  return `
+    <div class="card">
+      <div class="card-head">
+        <h3>${esc(title)}</h3>
+        <div class="mono" style="font-size:11px; color:var(--text-muted);">
+          ${data.totalHeadings} total · H1:${data.counts.H1} H2:${data.counts.H2} H3:${data.counts.H3} H4:${data.counts.H4}
+        </div>
+      </div>
+      <div class="tree-list">
+        ${items.map(h => {
+          const isPre = preSet.has(h.index);
+          const isSkip = skipSet.has(h.index);
+          const isDup = h.level === 2 && dupKeys[norm(h.text)];
+          const isMatch = otherTexts.has(h.level + '|' + norm(h.text));
+          const indent = Math.max(0, (h.level - 1) * 18);
+          const rowCls = [
+            'tree-row',
+            isPre ? 'is-pre' : '',
+            isDup && !isPre ? 'is-dup' : '',
+            isSkip ? 'is-skip' : '',
+            h.hidden ? 'is-hidden' : '',
+          ].join(' ');
+          return `
+            <div class="${rowCls}" style="margin-left:${indent}px;">
+              <span class="tree-idx">${h.index}</span>
+              <span class="htag h${h.level}">${esc(h.tag)}</span>
+              <div class="tree-body">
+                <div class="tree-text">${h.isEmpty ? '<em style="color:var(--text-subtle);">(empty heading)</em>' : esc(h.text)}</div>
+                <div class="tree-meta">
+                  ${isPre ? '<span class="flag flag-red">PRE-H1</span>' : ''}
+                  ${isDup ? `<span class="flag flag-amber">DUP ×${dupKeys[norm(h.text)]}</span>` : ''}
+                  ${isSkip ? '<span class="flag flag-amber">LEVEL SKIP</span>' : ''}
+                  ${h.hasDevanagari ? '<span class="flag flag-red">HINDI</span>' : ''}
+                  ${h.spacingIssues?.length ? `<span class="flag flag-amber">SPACE: ${esc(h.spacingIssues.join(', '))}</span>` : ''}
+                  ${h.spellingIssues?.length ? `<span class="flag flag-amber">TYPO: ${esc(h.spellingIssues.map(i=>i.found).join(', '))}</span>` : ''}
+                  ${h.dateFormats?.length ? `<span class="flag flag-purple">DATE: ${esc(h.dateFormats.map(i=>i.match).join(', '))}</span>` : ''}
+                  ${h.hasLink ? '<span class="flag flag-blue">LINK ↗</span>' : ''}
+                  ${h.inFooter ? '<span class="flag flag-gray">FOOTER</span>' : ''}
+                  ${h.isAria ? '<span class="flag flag-purple">ARIA</span>' : ''}
+                  ${h.hidden ? '<span class="flag flag-gray">HIDDEN</span>' : ''}
+                  ${otherData && !isMatch ? '<span class="flag flag-red">MISMATCH</span>' : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('') || '<div class="empty">No headings match your search.</div>'}
+      </div>
+    </div>
+  `;
+}
+
+function renderTreeTab(page, pair) {
+  const hasCsr = !!(page.variants?.desktop_csr || page.variants?.mobile_csr);
+  return `
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button class="btn btn-sm ${treeLayer==='csr'?'active':''}" ${hasCsr?'':'disabled'} onclick="treeLayer='csr'; renderPageDetail(getCurPage())">CSR (JS-Rendered DOM)</button>
+        <button class="btn btn-sm ${treeLayer==='ssr'?'active':''}" onclick="treeLayer='ssr'; renderPageDetail(getCurPage())">SSR (Raw HTML)</button>
+        <span style="font-size:11.5px; color:var(--text-subtle); margin-left:6px;">Showing: <strong>${esc(pair.label)}</strong></span>
+      </div>
+      <div class="toolbar-group">
+        <label style="display:flex; align-items:center; gap:5px; font-size:12px; color:var(--text-muted); cursor:pointer;">
+          <input type="checkbox" ${hideFooter?'checked':''} onchange="hideFooter=this.checked; renderPageDetail(getCurPage())" /> Hide footer H4s
+        </label>
+        <input class="input" placeholder="Filter headings (e.g. faq, h2, price)..." value="${esc(treeSearch)}" oninput="treeSearch=this.value; renderPageDetail(getCurPage())" style="width:240px;" />
+      </div>
+    </div>
+    <div class="legend mb-14">
+      <span><span class="dot" style="background:#fca5a5;"></span>PRE-H1 / Mismatch</span>
+      <span><span class="dot" style="background:#fcd34d;"></span>Duplicate H2 / Level Skip / Spacing</span>
+      <span><span class="dot" style="background:#7dd3fc;"></span>Linked heading</span>
+      <span><span class="dot" style="background:#d8b4fe;"></span>Date detected</span>
+    </div>
+    <div class="split-2">
+      ${renderHeadingColumn(pair.d, 'Desktop (' + (treeLayer.toUpperCase()) + ')', pair.m, treeSearch)}
+      ${renderHeadingColumn(pair.m, 'M-site (' + (treeLayer.toUpperCase()) + ')', pair.d, treeSearch)}
+    </div>
+  `;
+}
+
+function computeSsrCsrDiff(ssr, csr) {
+  if (!ssr || !csr) return null;
+  const ssrKeys = ssr.headings.map(h => h.level + '|' + norm(h.text));
+  const csrKeys = csr.headings.map(h => h.level + '|' + norm(h.text));
+  const ssrCount = {};
+  ssrKeys.forEach(k => ssrCount[k] = (ssrCount[k] || 0) + 1);
+  const csrCount = {};
+  csrKeys.forEach(k => csrCount[k] = (csrCount[k] || 0) + 1);
+
+  const added = [];
+  const tempSsr = { ...ssrCount };
+  csr.headings.forEach(h => {
+    const k = h.level + '|' + norm(h.text);
+    if (tempSsr[k] > 0) tempSsr[k]--;
+    else added.push(h);
+  });
+
+  const removed = [];
+  const tempCsr = { ...csrCount };
+  ssr.headings.forEach(h => {
+    const k = h.level + '|' + norm(h.text);
+    if (tempCsr[k] > 0) tempCsr[k]--;
+    else removed.push(h);
+  });
+
+  return { added, removed, same: added.length === 0 && removed.length === 0 };
+}
+
+function renderDiffCard(title, ssr, csr) {
+  if (!ssr || !csr) {
+    return `<div class="card"><div class="card-head"><h3>${esc(title)}</h3></div><div class="empty">Requires both SSR and CSR snapshots to compare.</div></div>`;
+  }
+  const diff = computeSsrCsrDiff(ssr, csr);
+  return `
+    <div class="card">
+      <div class="card-head">
+        <h3>${esc(title)}</h3>
+        ${diff.same ? '<span class="badge pass">Identical</span>' : `<span class="badge warn">+${diff.added.length} CSR added · −${diff.removed.length} SSR removed</span>`}
+      </div>
+      <div class="card-pad">
+        <div class="mono" style="margin-bottom:12px; color:var(--text-muted);">
+          SSR: <strong>${ssr.totalHeadings}</strong> headings (${(ssr.bytes/1024).toFixed(0)} KB) → CSR: <strong>${csr.totalHeadings}</strong> headings (${(csr.bytes/1024).toFixed(0)} KB)
+        </div>
+        ${diff.same ? '<div style="color:var(--pass); font-weight:600;">No heading changes between server-rendered HTML and JS-rendered DOM.</div>' : `
+          ${diff.added.length ? `<div style="font-size:11px; font-weight:700; color:var(--pass); text-transform:uppercase; margin-bottom:6px;">Added / Changed in CSR (JS-rendered)</div>` : ''}
+          ${diff.added.map(h => `
+            <div class="tree-row diff-add"><span class="htag h${h.level}">${esc(h.tag)}</span><span class="tree-text">+ ${esc(h.text || '(empty)')}</span></div>
+          `).join('')}
+          ${diff.removed.length ? `<div style="font-size:11px; font-weight:700; color:var(--fail); text-transform:uppercase; margin:12px 0 6px;">Present only in SSR (removed or replaced by JS)</div>` : ''}
+          ${diff.removed.map(h => `
+            <div class="tree-row diff-rem"><span class="htag h${h.level}">${esc(h.tag)}</span><span class="tree-text">− ${esc(h.text || '(empty)')}</span></div>
+          `).join('')}
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function renderSsrCsrTab(page) {
+  const v = page.variants || {};
+  return `
+    <p style="margin-top:0; color:var(--text-muted); font-size:12.5px;">Compares raw HTTP server-rendered HTML (<strong>SSR</strong>) vs Chrome JS-rendered DOM (<strong>CSR</strong>) — critical for catching discrepancies like Company page HSN changing from <code>H3</code> (SSR) to <code>H2</code> (CSR), or client-side lazy-loaded FAQs/reviews.</p>
+    <div class="split-2">
+      ${renderDiffCard('Desktop — SSR vs CSR', v.desktop_ssr, v.desktop_csr)}
+      ${renderDiffCard('M-site — SSR vs CSR', v.mobile_ssr, v.mobile_csr)}
+    </div>
+  `;
+}
+
+function renderSignalsTab(page) {
+  const pair = getBestPair(page, 'csr');
+  const d = pair.d || { counts: {} };
+  const m = pair.m || { counts: {} };
+  const maxC = Math.max(1, ...[1,2,3,4,5,6].flatMap(i => [d.counts['H'+i]||0, m.counts['H'+i]||0]));
+  const dSsr = page.variants?.desktop_ssr;
+  const mSsr = page.variants?.mobile_ssr;
+
+  return `
+    <div class="card mb-18">
+      <div class="card-head">
+        <h3>Heading Level Distribution (H1–H6)</h3>
+        <div class="legend">
+          <span><span class="dot" style="background:#2563eb;"></span>Desktop</span>
+          <span><span class="dot" style="background:#7c3aed;"></span>M-site</span>
+        </div>
+      </div>
+      <div class="dist-grid">
+        ${[1,2,3,4,5,6].map(i => {
+          const dv = d.counts['H'+i] || 0;
+          const mv = m.counts['H'+i] || 0;
+          return `
+            <div class="dist-col">
+              <div class="dist-bars">
+                <div class="dist-bar-wrap">
+                  <span class="dist-num">${dv}</span>
+                  <div class="dist-bar d" style="height:${Math.max(2, dv/maxC*72)}px;"></div>
+                </div>
+                <div class="dist-bar-wrap">
+                  <span class="dist-num">${mv}</span>
+                  <div class="dist-bar m" style="height:${Math.max(2, mv/maxC*72)}px;"></div>
+                </div>
+              </div>
+              <span class="htag h${i}">H${i}</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="split-2">
+      <div class="card">
+        <div class="card-head"><h3>Desktop Technical Signals</h3></div>
+        <div class="card-pad" style="font-size:12.5px;">
+          <div style="margin-bottom:8px;"><strong>&lt;title&gt;:</strong> ${esc(d.title || '(none)')}</div>
+          <div style="margin-bottom:8px;"><strong>Nested &lt;p&gt; inside &lt;p&gt;:</strong> SSR=${dSsr?.nestedPCount ?? '-'} / CSR=${d.nestedPCount ?? '-'}</div>
+          <div style="margin-bottom:8px;"><strong>Hidden headings:</strong> ${d.hiddenCount ?? 0}</div>
+          <div style="margin-bottom:8px;"><strong>Empty headings:</strong> ${d.emptyCount ?? 0}</div>
+          <div style="margin-bottom:8px;"><strong>Devanagari/Hindi headings:</strong> ${(d.devanagariHeadings||[]).length}</div>
+          <div><strong>Detected dates:</strong> ${(d.dateFormats||[]).map(x => `${x.match} (${x.kind})`).join(', ') || 'None'}</div>
+          ${(dSsr?.nestedPSamples||[]).length ? `<div class="code-box" style="margin-top:10px;">${esc(dSsr.nestedPSamples.map(s=>`<p ${s.attrs}> ${s.snippet}`).join('\n\n'))}</div>` : ''}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>M-site Technical Signals</h3></div>
+        <div class="card-pad" style="font-size:12.5px;">
+          <div style="margin-bottom:8px;"><strong>&lt;title&gt;:</strong> ${esc(m.title || '(none)')}</div>
+          <div style="margin-bottom:8px;"><strong>Nested &lt;p&gt; inside &lt;p&gt;:</strong> SSR=${mSsr?.nestedPCount ?? '-'} / CSR=${m.nestedPCount ?? '-'}</div>
+          <div style="margin-bottom:8px;"><strong>Hidden headings:</strong> ${m.hiddenCount ?? 0}</div>
+          <div style="margin-bottom:8px;"><strong>Empty headings:</strong> ${m.emptyCount ?? 0}</div>
+          <div style="margin-bottom:8px;"><strong>Devanagari/Hindi headings:</strong> ${(m.devanagariHeadings||[]).length}</div>
+          <div><strong>Detected dates:</strong> ${(m.dateFormats||[]).map(x => `${x.match} (${x.kind})`).join(', ') || 'None'}</div>
+          ${(mSsr?.nestedPSamples||[]).length ? `<div class="code-box" style="margin-top:10px;">${esc(mSsr.nestedPSamples.map(s=>`<p ${s.attrs}> ${s.snippet}`).join('\n\n'))}</div>` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderEmailModal() {
+  const ctx = REPORT.emailContext || {};
+  document.getElementById('modal-email-body').innerHTML = `
+    <h3 style="margin:0 0 8px;">Thread: ${esc(ctx.subject || '')}</h3>
+    <div class="table-wrap mb-14">
+      <table>
+        <thead><tr><th>Page Type</th><th>Owner</th><th>Status</th><th>Last Update</th></tr></thead>
+        <tbody>
+          ${(ctx.statusTable||[]).map(r => `<tr><td><strong>${esc(r.pageType)}</strong></td><td>${esc(r.owner)}</td><td><span class="badge ${/fixed|live$/i.test(r.status)?'pass':/verify/i.test(r.status)?'warn':'fail'}">${esc(r.status)}</span></td><td>${esc(r.date)}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin:12px 0 8px;">Ambiguities / Open Decisions Flagged</h3>
+    <ul style="margin:0; padding-left:18px; color:var(--text-muted); font-size:12.5px;">
+      ${(ctx.ambiguities||[]).map(a => `<li style="margin-bottom:6px;">${esc(a)}</li>`).join('')}
+    </ul>
+  `;
+}
+
+function buildMarkdownSummary() {
+  const lines = [];
+  lines.push(`Hi Nirbhay, Shobhna, Team —`);
+  lines.push('');
+  lines.push(`Completed the Desktop vs M-site H1–H6 heading audit across all 4 page types (splitting Company into FCP & MDC). Overall parity score: **${REPORT.totals.score}%** (${REPORT.totals.pass} Pass, ${REPORT.totals.warn} Warn, ${REPORT.totals.fail} Fail).`);
+  lines.push('');
+  for (const p of REPORT.pages) {
+    const s = p.evaluation.summary;
+    lines.push(`### ${p.label} — ${s.score}% (${s.pass}P / ${s.warn}W / ${s.fail}F) [${p.evaluation.dataSource}]`);
+    lines.push(`URL: ${p.url}`);
+    const fails = p.evaluation.checks.filter(c => c.status === 'fail');
+    const warns = p.evaluation.checks.filter(c => c.status === 'warn');
+    if (fails.length) {
+      lines.push(`**Failures:**`);
+      fails.forEach(f => lines.push(`- [FAIL] ${f.title} | Desktop: ${f.desktop} | M-site: ${f.mobile}`));
+    }
+    if (warns.length) {
+      lines.push(`**Warnings:**`);
+      warns.forEach(w => lines.push(`- [WARN] ${w.title} | Desktop: ${w.desktop} | M-site: ${w.mobile}`));
+    }
+    if (!fails.length && !warns.length) lines.push(`- All checked rules passed.`);
+    lines.push('');
+  }
+  lines.push(`**Open items needing PM confirmation:**`);
+  (REPORT.emailContext?.ambiguities || []).forEach(a => lines.push(`- ${a}`));
+  return lines.join('\n');
+}
+
+function openReplyModal() {
+  document.getElementById('reply-text').textContent = buildMarkdownSummary();
+  openModal('modal-reply');
+}
+function copyText(txt) {
+  navigator.clipboard.writeText(txt).then(() => toast('Copied QA summary to clipboard!'));
+}
+function downloadMarkdown() {
+  const blob = new Blob([buildMarkdownSummary()], { type: 'text/markdown;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'indiamart-heading-audit-summary.md';
+  a.click();
+}
+function exportCSV() {
+  const rows = [['Page', 'Type', 'URL', 'Data Source', 'Check ID', 'Scope', 'Status', 'Title', 'Expected', 'Desktop Actual', 'M-site Actual', 'Note', 'Email Ref']];
+  for (const p of REPORT.pages) {
+    for (const c of p.evaluation.checks) {
+      rows.push([p.label, TYPE_LABELS[p.type]||p.type, p.url, p.evaluation.dataSource, c.id, c.scope, c.status, c.title, c.expected, c.desktop, c.mobile, c.note, c.emailRef]);
+    }
+  }
+  const csv = rows.map(r => r.map(x => `"${String(x ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'indiamart-heading-audit.csv';
+  a.click();
+  toast('Exported CSV report!');
+}
+
+function switchAddTab(mode) {
+  addMode = mode;
+  document.getElementById('add-tab-live').classList.toggle('active', mode === 'live');
+  document.getElementById('add-tab-paste').classList.toggle('active', mode === 'paste');
+  document.getElementById('add-pane-live').style.display = mode === 'live' ? 'block' : 'none';
+  document.getElementById('add-pane-paste').style.display = mode === 'paste' ? 'block' : 'none';
+}
+
+// Offline client-side HTML heading extractor for Paste HTML mode
+function parseHtmlClientSide(rawHtml) {
+  const doc = new DOMParser().parseFromString(rawHtml || '', 'text/html');
+  doc.querySelectorAll('script,style,noscript,svg,template').forEach(n => n.remove());
+  const hs = Array.from(doc.querySelectorAll('h1,h2,h3,h4,h5,h6'));
+  const headings = hs.map((el, i) => {
+    const level = parseInt(el.tagName[1], 10);
+    const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    const spacingIssues = [];
+    for (const m of text.matchAll(/\b(for|in|of|by|to|on|at|with|from|and|the|near|per)([A-Z][a-z]{2,})/g)) spacingIssues.push(m[0]);
+    const hasDevanagari = /[\u0900-\u097F]/.test(text);
+    const hasLink = !!el.querySelector('a') || !!el.closest('a');
+    return {
+      index: i + 1, tag: el.tagName, level, text, isEmpty: !text,
+      hasDevanagari, spacingIssues, spellingIssues: [], dateFormats: [],
+      hasLink, hidden: false, ancestors: '',
+    };
+  });
+  const counts = { H1:0, H2:0, H3:0, H4:0, H5:0, H6:0 };
+  headings.forEach(h => counts['H'+h.level]++);
+  const firstH1 = headings.findIndex(h => h.level === 1);
+  const preH1 = firstH1 >= 0 ? headings.slice(0, firstH1) : [];
+  const dupMap = {};
+  headings.filter(h => h.level === 2 && h.text).forEach(h => {
+    const k = norm(h.text); dupMap[k] = (dupMap[k]||0) + 1;
+  });
+  const duplicateH2 = Object.fromEntries(Object.entries(dupMap).filter(([,v]) => v > 1));
+  const levelSkips = [];
+  for (let i = 1; i < headings.length; i++) {
+    if (headings[i].level > headings[i-1].level + 1) {
+      levelSkips.push({ from: 'H'+headings[i-1].level, to: 'H'+headings[i].level, index: headings[i].index });
+    }
+  }
+  const nestedPCount = doc.querySelectorAll('p p').length;
+  return {
+    title: doc.title || '', bytes: rawHtml.length, totalHeadings: headings.length,
+    counts, hiddenCount: 0, emptyCount: headings.filter(h=>h.isEmpty).length,
+    h1Count: counts.H1, h1Texts: headings.filter(h=>h.level===1).map(h=>h.text),
+    preH1, duplicateH2, levelSkips, devanagariHeadings: headings.filter(h=>h.hasDevanagari),
+    spacingIssues: headings.filter(h=>h.spacingIssues.length), spellingIssues: [], dateFormats: [],
+    nestedPCount, nestedPSamples: [], headings,
+  };
+}
+
+function evalBasicClient(d, m) {
+  const checks = [];
+  const add = (id, title, scope, status, expected, dt, mt, note='', ref='Universal') =>
+    checks.push({ id, title, scope, status, expected, desktop: dt, mobile: mt, note, emailRef: ref });
+  add('univ-h1-count', 'Exactly one H1 on both', 'Universal', (d.h1Count===1 && m.h1Count===1)?'pass':'fail', '1 H1 each', String(d.h1Count), String(m.h1Count));
+  add('univ-pre-h1', 'H1 is the first heading tag', 'Universal', (!d.preH1.length && !m.preH1.length)?'pass':'fail', '0 pre-H1', d.preH1.length+' pre-H1', m.preH1.length+' pre-H1');
+  add('univ-h1-parity', 'H1 text parity', 'Parity', (d.h1Texts[0]||'')===(m.h1Texts[0]||'')?'pass':(norm(d.h1Texts[0])===norm(m.h1Texts[0])?'warn':'fail'), 'Identical H1', d.h1Texts[0]||'(none)', m.h1Texts[0]||'(none)');
+  add('univ-dup-h2', 'No duplicate H2s', 'Universal', (!Object.keys(d.duplicateH2).length && !Object.keys(m.duplicateH2).length)?'pass':'fail', '0 duplicates', Object.keys(d.duplicateH2).join(', ')||'None', Object.keys(m.duplicateH2).join(', ')||'None');
+  const dH2 = d.headings.filter(h=>h.level===2).map(h=>norm(h.text));
+  const mH2 = m.headings.filter(h=>h.level===2).map(h=>norm(h.text));
+  add('univ-h2-parity', 'H2 list & order parity', 'Parity', JSON.stringify(dH2)===JSON.stringify(mH2)?'pass':'fail', 'Identical H2 list', dH2.length+' H2s', mH2.length+' H2s');
+  const sum = { pass:0, fail:0, warn:0, info:0, excluded:0 };
+  checks.forEach(c => sum[c.status]++);
+  const sc = sum.pass + sum.fail + sum.warn;
+  sum.score = sc ? Math.round((sum.pass + 0.5*sum.warn)/sc*100) : 0;
+  return { dataSource: 'Pasted HTML', checks, summary: sum };
+}
+
+async function submitNewAudit() {
+  const type = document.getElementById('add-type').value;
+  const label = document.getElementById('add-label').value.trim() || `${TYPE_LABELS[type]} — Custom Audit`;
+  const btn = document.getElementById('add-submit-btn');
+
+  if (addMode === 'live') {
+    const url = document.getElementById('add-url').value.trim();
+    const useCsr = document.getElementById('add-csr').checked;
+    const msg = document.getElementById('add-live-msg');
+    if (!url) { msg.textContent = 'Please enter a valid URL.'; return; }
+    if (!liveServerAvailable) {
+      msg.innerHTML = '<span style="color:var(--fail);">Live server is not running. Start <code>python3 server.py</code> in the workspace folder, or switch to the "Paste HTML" tab.</span>';
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Auditing…';
+    msg.textContent = 'Fetching Desktop & M-site HTML (this takes ~10–25s with Chrome CSR)…';
+    try {
+      const res = await fetch('/api/audit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url, type, label, csr: useCsr }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Audit failed');
+      REPORT = data.report;
+      recomputeTotals();
+      renderSidebar();
+      selectView(data.pageId);
+      closeModal('modal-add');
+      toast('Live audit added to dashboard!');
+    } catch (err) {
+      msg.innerHTML = `<span style="color:var(--fail);">${esc(err.message)}</span>`;
+    } finally {
+      btn.disabled = false; btn.textContent = 'Run Audit';
+    }
+  } else {
+    const dHtml = document.getElementById('paste-desktop').value;
+    const mHtml = document.getElementById('paste-mobile').value;
+    if (!dHtml || !mHtml) { toast('Paste both Desktop and M-site HTML'); return; }
+    const d = parseHtmlClientSide(dHtml);
+    const m = parseHtmlClientSide(mHtml);
+    const id = 'paste-' + Date.now();
+    REPORT.pages.push({
+      id, type, label, url: '(pasted HTML)',
+      fetchedAt: new Date().toISOString(),
+      variantMeta: {},
+      variants: { desktop_csr: d, mobile_csr: m },
+      evaluation: evalBasicClient(d, m),
+    });
+    recomputeTotals();
+    renderSidebar();
+    selectView(id);
+    closeModal('modal-add');
+    toast('Offline HTML audit complete!');
+  }
+}
+
+function recomputeTotals() {
+  const t = { pass:0, fail:0, warn:0, info:0, excluded:0 };
+  REPORT.pages.forEach(p => Object.keys(t).forEach(k => t[k] += p.evaluation.summary[k] || 0));
+  const sc = t.pass + t.fail + t.warn;
+  t.score = sc ? Math.round((t.pass + 0.5*t.warn)/sc*100) : 0;
+  REPORT.totals = t;
+}
+
+async function deleteCustomPage(pageId) {
+  if (!confirm('Remove this audited page from the dashboard?')) return;
+  if (liveServerAvailable && !pageId.startsWith('paste-')) {
+    const res = await fetch('/api/page/' + encodeURIComponent(pageId), { method: 'DELETE' });
+    const data = await res.json();
+    if (!res.ok) { toast(data.error || 'Failed to delete'); return; }
+    REPORT = data.report;
+  } else {
+    REPORT.pages = REPORT.pages.filter(p => p.id !== pageId);
+    recomputeTotals();
+  }
+  selectView('overview');
+  toast('Removed page');
+}
+
+async function clearAllPages() {
+  if (!confirm('Clear all audited pages and return to the clean URL input screen?')) return;
+  const ids = REPORT.pages.map(p => p.id);
+  if (liveServerAvailable) {
+    for (const id of ids) {
+      if (!id.startsWith('paste-')) {
+        await fetch('/api/page/' + encodeURIComponent(id), { method: 'DELETE' });
+      }
+    }
+    REPORT.pages = [];
+    recomputeTotals();
+  } else {
+    REPORT.pages = [];
+    recomputeTotals();
+  }
+  selectView('overview');
+  toast('Cleared all audited pages');
+}
+
+// Boot
+(function init() {
+  if (!REPORT) {
+    document.getElementById('main-content').innerHTML = '<div class="empty">report_data.js not found. Run <code>python3 build_dashboard_data.py</code> first.</div>';
+    return;
+  }
+  renderEmailModal();
+  renderSidebar();
+  renderMain();
+  checkServer();
+})();
+</script>
+</body>
+</html>
