@@ -385,6 +385,13 @@
         </div>
         <div class="nav-sub"><span>Plain-English summary</span><span>For everyone</span></div>
       </button>
+      <button class="nav-item" id="nav-tested-urls" onclick="selectView('tested-urls')">
+        <div class="nav-item-top">
+          <span class="nav-title">Tested URLs</span>
+          <span class="score-pill" id="nav-tested-count">0</span>
+        </div>
+        <div class="nav-sub"><span>Default &amp; newly audited</span><span>Full list</span></div>
+      </button>
     </div>
     <div>
       <div class="nav-group-label" style="display:flex; align-items:center; justify-content:space-between;">
@@ -634,6 +641,10 @@ function renderSidebar() {
   document.getElementById('nav-overview').classList.toggle('active', selectedView === 'overview');
   const spBtn = document.getElementById('nav-simple');
   if (spBtn) spBtn.classList.toggle('active', selectedView === 'simple');
+  const tuBtn = document.getElementById('nav-tested-urls');
+  if (tuBtn) tuBtn.classList.toggle('active', selectedView === 'tested-urls');
+  const tuCnt = document.getElementById('nav-tested-count');
+  if (tuCnt) tuCnt.textContent = REPORT.pages.length;
   const clearBtn = document.getElementById('clear-all-btn');
   if (clearBtn) clearBtn.style.display = REPORT.pages.length ? 'inline' : 'none';
 
@@ -786,10 +797,157 @@ function renderMain() {
     renderOverview();
   } else if (selectedView === 'simple') {
     renderSimpleGuide();
+  } else if (selectedView === 'tested-urls') {
+    renderTestedUrls();
   } else {
     const page = REPORT.pages.find(p => p.id === selectedView);
     if (page) renderPageDetail(page);
   }
+}
+
+let testedUrlFilter = 'all'; // all | default | new
+let testedUrlSearch = '';
+
+function getPageOrigin(page) {
+  if (page.id.startsWith('live-')) return { kind: 'new', label: 'Newly Audited (Live)', cls: 'info' };
+  if (page.id.startsWith('paste-')) return { kind: 'new', label: 'Newly Audited (Pasted)', cls: 'warn' };
+  return { kind: 'default', label: 'Default', cls: 'excl' };
+}
+
+function renderTestedUrls() {
+  const main = document.getElementById('main-content');
+  const all = REPORT.pages || [];
+  const defaultCnt = all.filter(p => getPageOrigin(p).kind === 'default').length;
+  const newCnt = all.length - defaultCnt;
+
+  const q = testedUrlSearch.trim().toLowerCase();
+  const rows = all.filter(p => {
+    const origin = getPageOrigin(p);
+    if (testedUrlFilter !== 'all' && origin.kind !== testedUrlFilter) return false;
+    if (q) {
+      const mUrl = p.variantMeta?.mobile_ssr?.finalUrl || '';
+      const dUrl = p.variantMeta?.desktop_ssr?.finalUrl || p.url || '';
+      const hay = `${p.label} ${p.type} ${TYPE_LABELS[p.type]||''} ${dUrl} ${mUrl}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  main.innerHTML = `
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:16px; flex-wrap:wrap;">
+      <div>
+        <span class="type-tag">Complete URL Log · Default + Newly Audited</span>
+        <h2 style="margin:6px 0 0; font-size:21px; letter-spacing:-0.02em;">Tested URLs (${all.length})</h2>
+        <p style="margin:4px 0 0; color:var(--text-muted); font-size:12.5px;">Every URL audited so far — both the pre-loaded default set and any new URLs you audit in this browser.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" onclick="copyAllTestedUrls()">Copy All URLs</button>
+        <button class="btn btn-primary" onclick="selectView('audit')">+ Audit New URL</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid" style="margin-bottom:16px;">
+      <div class="card kpi"><span class="kpi-label">Total Tested URLs</span><span class="kpi-val">${all.length}</span><span class="kpi-sub">All page types</span></div>
+      <div class="card kpi"><span class="kpi-label">Default (Pre-loaded)</span><span class="kpi-val" style="color:var(--text-muted);">${defaultCnt}</span><span class="kpi-sub">Full SSR + Chrome CSR</span></div>
+      <div class="card kpi"><span class="kpi-label">Newly Audited</span><span class="kpi-val" style="color:var(--primary);">${newCnt}</span><span class="kpi-sub">Saved in this browser</span></div>
+    </div>
+
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm ${testedUrlFilter==='all'?'active':''}" onclick="testedUrlFilter='all'; renderTestedUrls()">All (${all.length})</button>
+        <button class="btn btn-sm ${testedUrlFilter==='default'?'active':''}" onclick="testedUrlFilter='default'; renderTestedUrls()">Default (${defaultCnt})</button>
+        <button class="btn btn-sm ${testedUrlFilter==='new'?'active':''}" onclick="testedUrlFilter='new'; renderTestedUrls()">Newly Audited (${newCnt})</button>
+      </div>
+      <input class="input" id="tested-url-search" placeholder="Search URL, label, or type..." value="${esc(testedUrlSearch)}" oninput="testedUrlSearch=this.value; updateTestedUrlsRows()" style="width:260px;" />
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40px;">#</th>
+              <th>Page Type &amp; Label</th>
+              <th>Source</th>
+              <th>Desktop &amp; M-site URLs</th>
+              <th style="width:90px;">Score</th>
+              <th style="width:120px;">Status</th>
+              <th style="width:120px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tested-urls-tbody">
+            ${buildTestedUrlsRows(rows)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function buildTestedUrlsRows(rows) {
+  return rows.map((p, idx) => {
+    const s = p.evaluation.summary;
+    const origin = getPageOrigin(p);
+    const dUrl = p.variantMeta?.desktop_ssr?.finalUrl || p.url || '';
+    const mUrl = p.variantMeta?.mobile_ssr?.finalUrl || '';
+    const when = p.fetchedAt ? new Date(p.fetchedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+    return `
+      <tr>
+        <td style="color:var(--text-subtle); font-weight:600;">${idx + 1}</td>
+        <td>
+          <span class="type-tag ${esc(p.type)}">${esc(TYPE_LABELS[p.type] || p.type)}</span>
+          <div style="font-weight:600; margin-top:3px;">${esc(p.label)}</div>
+          ${when ? `<div style="font-size:11px; color:var(--text-subtle);">${esc(when)}</div>` : ''}
+        </td>
+        <td>
+          <span class="badge ${origin.cls}">${esc(origin.label)}</span>
+          <div style="font-size:11px; color:var(--text-subtle); margin-top:3px;">${esc(p.evaluation.dataSource || '')}</div>
+        </td>
+        <td style="font-size:11.5px; max-width:360px; word-break:break-all;">
+          ${dUrl && dUrl !== '(pasted HTML)' ? `<div><strong>D:</strong> <a href="${esc(dUrl)}" target="_blank" rel="noopener">${esc(dUrl.length > 72 ? dUrl.slice(0, 72) + '…' : dUrl)} ↗</a></div>` : `<div><strong>D:</strong> ${esc(dUrl || '—')}</div>`}
+          ${mUrl ? `<div style="margin-top:2px;"><strong>M:</strong> <a href="${esc(mUrl)}" target="_blank" rel="noopener">${esc(mUrl.length > 72 ? mUrl.slice(0, 72) + '…' : mUrl)} ↗</a></div>` : ''}
+        </td>
+        <td><span class="score-pill ${scoreClass(s.score)}">${s.score}%</span></td>
+        <td style="font-size:11.5px; white-space:nowrap;">
+          <span style="color:var(--pass); font-weight:600;">${s.pass}P</span> ·
+          <span style="color:var(--warn); font-weight:600;">${s.warn}W</span> ·
+          <span style="color:var(--fail); font-weight:600;">${s.fail}F</span>
+        </td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-sm" onclick="selectView('${esc(p.id)}')">View</button>
+          ${origin.kind === 'new' ? `<button class="btn btn-sm" style="color:var(--fail); border-color:var(--fail-border);" onclick="deleteCustomPage('${esc(p.id)}')">×</button>` : ''}
+        </td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="7" class="empty">No URLs match this filter.</td></tr>';
+}
+
+function updateTestedUrlsRows() {
+  const tbody = document.getElementById('tested-urls-tbody');
+  if (!tbody) return;
+  const q = testedUrlSearch.trim().toLowerCase();
+  const rows = (REPORT.pages || []).filter(p => {
+    const origin = getPageOrigin(p);
+    if (testedUrlFilter !== 'all' && origin.kind !== testedUrlFilter) return false;
+    if (q) {
+      const mUrl = p.variantMeta?.mobile_ssr?.finalUrl || '';
+      const dUrl = p.variantMeta?.desktop_ssr?.finalUrl || p.url || '';
+      const hay = `${p.label} ${p.type} ${TYPE_LABELS[p.type]||''} ${dUrl} ${mUrl}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  tbody.innerHTML = buildTestedUrlsRows(rows);
+}
+
+function copyAllTestedUrls() {
+  const lines = (REPORT.pages || []).map((p, i) => {
+    const origin = getPageOrigin(p).label;
+    const s = p.evaluation.summary;
+    const dUrl = p.variantMeta?.desktop_ssr?.finalUrl || p.url || '';
+    return `${i+1}. [${TYPE_LABELS[p.type] || p.type}] [${origin}] ${p.label} (${s.score}%, ${s.fail}F/${s.warn}W/${s.pass}P) — ${dUrl}`;
+  });
+  copyText(lines.join('\n'));
 }
 
 function renderSimpleGuide() {
