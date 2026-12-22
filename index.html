@@ -445,21 +445,12 @@
         <button class="tab active" id="add-tab-live" onclick="switchAddTab('live')">Live Crawl (requires server.py)</button>
         <button class="tab" id="add-tab-paste" onclick="switchAddTab('paste')">Paste HTML (works offline)</button>
       </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
-        <div>
-          <label style="font-size:11.5px; font-weight:600; display:block; margin-bottom:4px;">Page Type</label>
-          <select class="input" id="add-type" style="width:100%;">
-            <option value="pdp">PDP (Product Detail Page)</option>
-            <option value="company-fcp">Company — FCP</option>
-            <option value="company-mdc">Company — MDC</option>
-            <option value="mcat">IMPCAT (All-India MCAT)</option>
-            <option value="city-mcat">City MCAT</option>
-          </select>
+      <div style="margin-bottom:10px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+          <label style="font-size:11.5px; font-weight:600;">Label <span style="color:var(--text-subtle); font-weight:400;">(optional)</span></label>
+          <span id="add-detected-badge" class="type-tag" style="display:none;"></span>
         </div>
-        <div>
-          <label style="font-size:11.5px; font-weight:600; display:block; margin-bottom:4px;">Label</label>
-          <input class="input" id="add-label" placeholder="e.g. PDP — Out of Stock Test" style="width:100%;" />
-        </div>
+        <input class="input" id="add-label" placeholder="e.g. Out of Stock PDP or Mumbai TMT Bars" style="width:100%;" />
       </div>
 
       <div id="add-pane-live">
@@ -535,14 +526,33 @@ function loadCustomPages() {
 
 function autoSelectModalType(val) {
   const detected = autoDetectType(val);
-  const sel = document.getElementById('add-type');
-  if (detected && sel) sel.value = detected;
+  const badge = document.getElementById('add-detected-badge');
+  if (!badge) return;
+  if (detected) {
+    badge.style.display = 'inline-block';
+    badge.className = 'type-tag ' + detected;
+    badge.textContent = 'Detected: ' + (TYPE_LABELS[detected] || detected);
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+function autoDetectTypeFromHtml(dHtml, mHtml) {
+  const combined = ((dHtml || '') + ' ' + (mHtml || '')).toLowerCase();
+  if (combined.includes('product specification') || combined.includes('additional information') || combined.includes('top local sellers')) return 'pdp';
+  if (combined.includes('deals in hsn code') || combined.includes('more categories from this seller') || combined.includes('contact details')) return 'company-mdc';
+  if (combined.includes('browse by category / brand') || combined.includes('best ') && combined.includes('sellers on indiamart')) {
+    const h1Match = combined.match(/<h1[^>]*>([\s\S]{0,160})<\/h1>/);
+    if (h1Match && /\bin\s+[a-z]{3,}/.test(h1Match[1].replace(/<[^>]+>/g, ' '))) return 'city-mcat';
+    return 'mcat';
+  }
+  return 'mcat';
 }
 
 const TYPE_LABELS = {
   'pdp': 'PDP',
-  'company-fcp': 'FCP Company',
-  'company-mdc': 'MDC Company',
+  'company-fcp': 'Company (FCP/MDC)',
+  'company-mdc': 'Company (FCP/MDC)',
   'mcat': 'IMPCAT',
   'city-mcat': 'City MCAT',
 };
@@ -1086,11 +1096,12 @@ function copyQaDiffText() {
 }
 
 function autoDetectType(url) {
-  const u = (url || '').toLowerCase();
+  const u = (url || '').trim().toLowerCase();
+  if (!u || !u.includes('.')) return null;
   if (u.includes('/proddetail/')) return 'pdp';
   if (u.includes('/impcat/')) return 'mcat';
-  if (u.includes('/city/') || /dir\.indiamart\.com\/[^/]+\/[^/]+\.html/.test(u)) return 'city-mcat';
-  if (/indiamart\.com\/[^/]+\/?$/.test(u)) return 'company-mdc';
+  if (u.includes('/city/') || /dir\.indiamart\.com\/[^/?#]+\/[^/?#]+\.html/.test(u)) return 'city-mcat';
+  if (/indiamart\.com\/[^/?#]+/.test(u)) return 'company-mdc';
   return null;
 }
 
@@ -1843,12 +1854,12 @@ function evalBasicClient(d, m) {
 }
 
 async function submitNewAudit() {
-  const type = document.getElementById('add-type').value;
-  const label = document.getElementById('add-label').value.trim() || `${TYPE_LABELS[type]} — Custom Audit`;
   const btn = document.getElementById('add-submit-btn');
 
   if (addMode === 'live') {
     const url = document.getElementById('add-url').value.trim();
+    const type = autoDetectType(url) || 'company-mdc';
+    const label = document.getElementById('add-label').value.trim() || `${TYPE_LABELS[type]} — Custom Audit`;
     const useCsr = document.getElementById('add-csr').checked;
     const msg = document.getElementById('add-live-msg');
     if (!url) { msg.textContent = 'Please enter a valid URL.'; return; }
@@ -1888,6 +1899,8 @@ async function submitNewAudit() {
     const dHtml = document.getElementById('paste-desktop').value;
     const mHtml = document.getElementById('paste-mobile').value;
     if (!dHtml || !mHtml) { toast('Paste both Desktop and M-site HTML'); return; }
+    const type = autoDetectTypeFromHtml(dHtml, mHtml);
+    const label = document.getElementById('add-label').value.trim() || `${TYPE_LABELS[type]} — Pasted HTML`;
     const d = parseHtmlClientSide(dHtml);
     const m = parseHtmlClientSide(mHtml);
     const id = 'paste-' + Date.now();

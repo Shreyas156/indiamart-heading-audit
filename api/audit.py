@@ -153,8 +153,9 @@ def run_live_ssr_audit(raw_url, ptype=None, label=None):
         raise ValueError(err)
 
     resolved_type = ptype if ptype in ALLOWED_TYPES else detect_page_type(raw_url)
+    display_type = "COMPANY (FCP/MDC)" if resolved_type in ("company-fcp", "company-mdc") else resolved_type.upper()
     desktop_url, mobile_url = derive_pair_urls(raw_url)
-    page_label = (label or "").strip() or f"{resolved_type.upper()} — {urlparse(desktop_url).path[:48] or desktop_url}"
+    page_label = (label or "").strip() or f"{display_type} — {urlparse(desktop_url).path[:48] or desktop_url}"
     now = datetime.now(timezone.utc)
     page_id = f"live-{resolved_type}-{slugify(urlparse(desktop_url).path)}-{int(now.timestamp())}"
 
