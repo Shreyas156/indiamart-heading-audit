@@ -364,12 +364,19 @@
   <aside class="sidebar">
     <div>
       <div class="nav-group-label">Dashboard</div>
-      <button class="nav-item active" id="nav-overview" onclick="selectView('overview')">
+      <button class="nav-item active" id="nav-audit" onclick="selectView('audit')">
         <div class="nav-item-top">
-          <span class="nav-title">Overview &amp; Matrix</span>
+          <span class="nav-title">Audit URL</span>
+          <span class="score-pill" style="background:var(--primary-soft); color:var(--primary); border-color:var(--primary-border);">START</span>
+        </div>
+        <div class="nav-sub"><span>Live crawl or Paste HTML</span><span>Auto-detect</span></div>
+      </button>
+      <button class="nav-item" id="nav-overview" onclick="selectView('overview')">
+        <div class="nav-item-top">
+          <span class="nav-title">Already Audited Data</span>
           <span class="score-pill" id="nav-overall-score">--%</span>
         </div>
-        <div class="nav-sub"><span id="nav-page-count">0 pages</span><span>All checks</span></div>
+        <div class="nav-sub"><span id="nav-page-count">0 pages</span><span>Overview &amp; Matrix</span></div>
       </button>
       <button class="nav-item" id="nav-simple" onclick="selectView('simple')">
         <div class="nav-item-top">
@@ -378,17 +385,10 @@
         </div>
         <div class="nav-sub"><span>Plain-English summary</span><span>For everyone</span></div>
       </button>
-      <button class="nav-item" id="nav-qa-diff" onclick="selectView('qa-diff')">
-        <div class="nav-item-top">
-          <span class="nav-title">Changes vs Initial QA</span>
-          <span class="score-pill warn">DIFF</span>
-        </div>
-        <div class="nav-sub"><span>Fixed, missed &amp; deltas</span><span>Dec 22</span></div>
-      </button>
     </div>
     <div>
       <div class="nav-group-label" style="display:flex; align-items:center; justify-content:space-between;">
-        <span>Audited Pages</span>
+        <span>Already Audited Pages</span>
         <button id="clear-all-btn" onclick="clearAllPages()" style="display:none; background:none; border:none; color:var(--fail); font-size:10.5px; font-weight:700; padding:0; text-transform:none; letter-spacing:0;">Clear all</button>
       </div>
       <div id="sidebar-pages"></div>
@@ -487,7 +487,7 @@
 <script>
 // State
 let REPORT = window.AUDIT_REPORT || null;
-let selectedView = 'overview';
+let selectedView = 'audit';
 let pageTab = 'checks'; // checks | tree | ssr-csr | signals
 let treeLayer = 'csr'; // csr | ssr
 let checkFilter = 'all'; // all | fail | warn | pass | info | excluded
@@ -597,6 +597,12 @@ async function checkServer() {
           csrHint.style.display = 'block';
           csrHint.innerHTML = 'Cloud live mode fetches raw <strong>SSR HTML</strong> (fast &amp; free, works in any browser). If a desktop page returns 0 headings (JS shell), use <strong>Paste HTML</strong> from DevTools.';
         }
+        const cCsr = document.getElementById('center-csr');
+        const cRow = document.getElementById('center-csr-row');
+        if (cCsr) { cCsr.checked = false; cCsr.disabled = true; }
+        if (cRow) cRow.style.opacity = '0.55';
+        const cStat = document.getElementById('center-status');
+        if (cStat && !cStat.textContent.trim()) cStat.innerHTML = 'Cloud live mode fetches raw <strong>SSR HTML</strong> (fast &amp; free, nothing to install). Use <strong>Paste HTML</strong> for JS-rendered DOM.';
       } else {
         document.getElementById('live-mode-status').innerHTML = '<strong style="color:#15803d;">Connected to live server.</strong> You can crawl new URLs directly inside "+ Audit URL".';
         if (tabLive) tabLive.textContent = 'Live Crawl (SSR + Chrome CSR)';
@@ -623,11 +629,11 @@ function renderSidebar() {
   ov.textContent = REPORT.pages.length ? (t.score + '%') : '—';
   ov.className = 'score-pill ' + (REPORT.pages.length ? scoreClass(t.score) : '');
   document.getElementById('nav-page-count').textContent = REPORT.pages.length + (REPORT.pages.length === 1 ? ' page' : ' pages');
+  const auBtn = document.getElementById('nav-audit');
+  if (auBtn) auBtn.classList.toggle('active', selectedView === 'audit');
   document.getElementById('nav-overview').classList.toggle('active', selectedView === 'overview');
   const spBtn = document.getElementById('nav-simple');
   if (spBtn) spBtn.classList.toggle('active', selectedView === 'simple');
-  const adBtn = document.getElementById('nav-qa-diff');
-  if (adBtn) adBtn.classList.toggle('active', selectedView === 'qa-diff');
   const clearBtn = document.getElementById('clear-all-btn');
   if (clearBtn) clearBtn.style.display = REPORT.pages.length ? 'inline' : 'none';
 
@@ -672,133 +678,93 @@ let simpleFilter = 'all';
 const SIMPLE_ISSUES = [
   {
     page: 'Product Page (PDP)',
-    device: 'Mobile (M-site)',
+    device: 'Desktop',
     status: 'fixed',
     statusLabel: 'ALREADY FIXED',
-    title: 'Main sections are now properly organized',
-    problem: 'Earlier, product cards acted like big headings and the section titles were smaller than the cards underneath them.',
-    example: '“Top local sellers” is now a proper H2, the 6 product cards are plain text boxes, “Ratings & Reviews” is its own H2, and “Related Categories” uses the agreed H2 title.',
-    action: 'No action needed — verified live on all 3 tested product pages.'
+    title: 'Desktop PDP fixes are now live!',
+    problem: 'Previously, Desktop PDPs had company factsheet H4 headings before the H1, H3 headings on product cards, and an H3 on “Customer Reviews”.',
+    example: 'Both tested PDPs (Dog Collar & Koemmerling Komadoor Komaboard) now show 0 pre-H1 H4s, 0 product card H3s, and no H3 on “Customer Reviews”.',
+    action: 'No desktop action needed for those items — verify remaining wording parity with mobile.'
   },
   {
     page: 'Product Page (PDP)',
     device: 'Mobile (M-site)',
     status: 'fix',
     statusLabel: 'FIX NEEDED',
-    title: 'Login & location popups act like page headings',
-    problem: 'Popups and prompts that ask users to log in or warn them about seller distance are marked as main page headings (H2/H3), which confuses Google.',
-    example: '“Login to view seller ratings & reviews”, “Looks like you\'re far from these sellers”, and “Looking for …” prompts.',
-    action: 'Change these popup and prompt titles from heading tags to normal styled text (div or p).'
+    title: 'Product cards are still H3 headings on mobile',
+    problem: 'Instead of plain styled text boxes (div), the 6 recommended product cards on mobile still use H3 heading tags.',
+    example: 'Dog Collar & Koemmerling Komadoor Komaboard m-site each have 6 card-like H3 headings.',
+    action: 'Change product card titles from H3 to div or p.'
   },
   {
     page: 'Product Page (PDP)',
     device: 'Mobile (M-site)',
     status: 'fix',
     statusLabel: 'FIX NEEDED',
-    title: 'Missing space inside heading text',
-    problem: 'The word “for” is stuck directly onto the product category name with no space in between.',
-    example: '“forPaper Plate Making Machine”, “forTMT Steel Bars”, “forGrouting Compound”.',
-    action: 'Add a single space after “for” in the mobile template.'
+    title: 'Login & CTA prompts act like headings + missing space after “for”',
+    problem: 'Login/prompt text is marked as H2/H3, and the word “for” is glued directly onto the next word with no space.',
+    example: 'H2 “Login to view seller ratings & reviews”, H3 “Looking for …?”, and spacing bugs “forAdjustable” / “forInterior”.',
+    action: 'Make login/prompt text plain div/p and add a space after “for”.'
   },
   {
     page: 'Product Page (PDP)',
     device: 'Both (Desktop & Mobile)',
     status: 'fix',
     statusLabel: 'FIX NEEDED',
-    title: 'Review count title is still a heading',
-    problem: 'The small label showing the number of reviews is marked as an H3 heading on both desktop and mobile.',
-    example: '“Customer Reviews (70)”, “Customer Reviews (34)”, “Customer Reviews (30)”.',
-    action: 'Change it to normal bold text (div or p) instead of H3.'
+    title: 'Section titles differ slightly between desktop and mobile',
+    problem: 'Desktop and mobile do not show the exact same heading list or wording.',
+    example: 'Desktop says “Explore Related Categories” while mobile says “Related Categories”. “Product Specification” appears as H2 on mobile only.',
+    action: 'Use the exact same heading text (“Related Categories”) and section parity on both.'
   },
   {
-    page: 'Product Page (PDP)',
-    device: 'Desktop',
-    status: 'pending',
-    statusLabel: 'DESKTOP PENDING',
-    title: 'Desktop PDP updates are not live yet',
-    problem: 'On desktop product pages, company facts (like year founded) sometimes appear BEFORE the main product name heading, and product cards / category tiles are still H3 headings.',
-    example: '4 factsheet H4s appear before the H1 on Rajuri & Fosroc (not on Paper Plate). Product cards and “Explore Related Categories” tiles are still H3.',
-    action: 'Wait for the pending Desktop PDP release, then re-check across multiple product pages (not just one).'
-  },
-  {
-    page: 'Category Page (MCAT)',
-    device: 'Mobile (M-site)',
+    page: 'Category Page (IMPCAT)',
+    device: 'Both (Desktop & Mobile)',
     status: 'fix',
     statusLabel: 'FIX NEEDED',
-    title: 'FAQs are on the page, but NOT marked as headings',
-    problem: 'The FAQ questions are actually visible on mobile, but they use plain text tags (span/div) instead of heading tags (H2/H3), so Google does not recognize them as FAQ headings.',
-    example: 'On Paper Plate Making Machine, the same 2 questions exist on both desktop (H2/H3) and mobile (span/div). On other pages (Ayurvedic Medicine, PVC Wall Panel), FAQs disappear completely after JavaScript loads.',
-    action: 'Update the mobile FAQ component to use H2 for the title and H3 for each question, and keep them after JavaScript loads.'
+    title: 'Different H1 title & duplicate H2s on Hospital Linen',
+    problem: 'The main page title (H1) does not match between desktop and mobile, and the exact same H2 repeats multiple times on desktop.',
+    example: 'Desktop H1 is “Hospital Bed Linen” while mobile H1 is “Hospital Linen”. Desktop also repeats H2 “hospital linen” 4 times.',
+    action: 'Match the H1 text on both versions and avoid repeating identical H2 headings.'
   },
   {
     page: 'Category & City Pages',
     device: 'Both (Desktop & Mobile)',
     status: 'fix',
     statusLabel: 'FIX NEEDED',
-    title: '“Related Categories” is missing a heading tag',
-    problem: 'On desktop, users CAN see “Related Categories” on the page, but it is a plain box (div) instead of an H2 heading. On mobile, it is missing completely.',
-    example: 'Seen across Paper Plate, Ayurvedic Medicine, College Bag in Pune, and PVC Wall Panel.',
-    action: 'Change the desktop label from div to H2, and add the same H2 section on mobile.'
+    title: 'Product cards & “Best Sellers” use different heading levels',
+    problem: 'Desktop marks 28 product cards and “Best Sellers” as H2, while mobile marks them as H3 (skipping H2 completely on IMPCAT).',
+    example: 'Seen on all 4 tested category/city pages (Pune Washing Machine, Hyderabad TMT Bars, Hospital Linen, Rubber Gloves).',
+    action: 'Pick one consistent heading level across desktop and mobile and remove the H1 → H3 skip.'
   },
   {
     page: 'Category & City Pages',
     device: 'Both (Desktop & Mobile)',
     status: 'fix',
     statusLabel: 'FIX NEEDED',
-    title: 'Product cards use different heading sizes on desktop vs mobile',
-    problem: 'Desktop treats every product card like a big section title (H2), while mobile makes them smaller titles (H3) and skips H2 completely. “Best Sellers” also uses H2 on desktop and H3 on mobile.',
-    example: 'Desktop shows ~29 H2 headings; mobile shows only 1–2 H2 headings and ~30 H3 headings.',
-    action: 'Use the exact same heading level on both desktop and mobile (and fix the skipped H1 → H3 jump on mobile).'
+    title: 'Missing agreed sections & SSR FAQs disappear after JS loads',
+    problem: 'Desktop is missing “Browse by category / brand”, both versions are missing “Related categories” and “Nearby cities” (city pages), and mobile SSR FAQ headings disappear after JavaScript runs.',
+    example: 'On Pune Washing Machine, Hyderabad TMT Bars, Hospital Linen & Rubber Gloves, 2 SSR FAQ headings vanish in CSR (0 left). Mobile also has H3 “Looking for …?” and H2 “Unlock More Verified Sellers”.',
+    action: 'Keep FAQ H2/H3 tags in rendered DOM, add missing section headings, and make login/CTA banners plain text.'
   },
   {
-    page: 'City Category Page (City MCAT)',
+    page: 'City Category Page',
     device: 'Both (Desktop & Mobile)',
     status: 'fix',
     statusLabel: 'FIX NEEDED',
-    title: 'Key sections are missing on both versions',
-    problem: 'City pages are missing the agreed heading sections for Price, FAQs, Related Categories, and Nearby Cities — plus Desktop is missing “Browse by category / brand”.',
-    example: 'Checked on both Delhi (Paper Plate, PVC Wall Panel) and Pune (College Bag). Also “Unlock More Verified Sellers” on mobile uses an H2 tag.',
-    action: 'Add the agreed H2 headings (Price, Browse, FAQs + H3 questions, Related Categories, Nearby Cities) and make the login banner plain text.'
+    title: 'Price date format mismatch & duplicate product H2s',
+    problem: 'Desktop and mobile format the date in the price line differently, and Pune Washing Machine repeats identical product H2 text.',
+    example: 'Desktop shows “Dec 2026” while mobile shows “22 Dec 2026”. Pune Washing Machine desktop repeats “washing machine” 11 times as H2.',
+    action: 'Use one agreed date format on both versions and avoid duplicate H2 headings.'
   },
   {
-    page: 'City Category Page (City MCAT)',
-    device: 'Mobile (M-site)',
-    status: 'false',
-    statusLabel: 'FALSE ALARM',
-    title: '“In Delhi” capitalization is NOT actually broken',
-    problem: 'The initial QA sheet flagged “In Delhi” (capital I) as wrong. In reality, the HTML code already uses lowercase “in Delhi”.',
-    example: 'A CSS styling rule (text-transform: capitalize) only makes it look capitalized on screen — Google reads the real lowercase HTML.',
-    action: 'No HTML change needed.'
-  },
-  {
-    page: 'Company Page (FCP & MDC)',
+    page: 'Company Page (FCP/MDC)',
     device: 'Mobile (M-site)',
     status: 'fix',
     statusLabel: 'FIX NEEDED',
-    title: '“About” heading is missing on mobile',
-    problem: 'Desktop has an “About Us” H2 heading, but mobile does not have an “About” heading tag at all (only a plain tab label).',
-    example: 'Missing on all 3 tested companies: Jai Matadi Engineering, MR Silk, and Kubereshwar Machine Products.',
-    action: 'Add an H2 “About {Company Name}” heading on mobile.'
-  },
-  {
-    page: 'Company Page (FCP & MDC)',
-    device: 'Both (Desktop & Mobile)',
-    status: 'fix',
-    statusLabel: 'FIX NEEDED',
-    title: 'Section titles differ + mobile has a duplicate Contact heading',
-    problem: 'Desktop and mobile use different names and order for the same sections. Mobile also has an extra hidden-style accessibility heading right above “Contact Details”.',
-    example: 'Desktop says “Our Product Range” / “Get in touch with us”; mobile says “More categories from this seller” / “Contact Details” plus an extra ARIA-H2 “Contact {Company}”.',
-    action: 'Use the exact same section names and order on both versions, and remove the extra ARIA-H2 heading.'
-  },
-  {
-    page: 'Company Page (FCP)',
-    device: 'Desktop',
-    status: 'fix',
-    statusLabel: 'FIX NEEDED',
-    title: 'Extra headings added below the footer by JavaScript',
-    problem: 'On FCP company pages, JavaScript adds recommendation headings and product cards AFTER the footer, which adds unrelated headings to the seller page.',
-    example: 'MR Silk desktop adds H2 “Related Products from Top Suppliers”, 4 H3 product cards, and H2 “Related Categories” below the footer.',
-    action: 'Keep recommendation card titles as plain text (div/p) and audit FCP and MDC templates separately.'
+    title: '“About” heading missing & duplicate ARIA Contact heading',
+    problem: 'Desktop has an “About Us” H2 heading, but mobile is missing it. Mobile also renders an extra accessibility heading right above “Contact Details”.',
+    example: 'Both Shree Ji Trading Co and Seaways Shipping Limited are missing “About” H2 on mobile and include an extra ARIA-H2 “Contact {Company}”.',
+    action: 'Add H2 “About {Company}” on mobile, remove the extra ARIA-H2, and align section names (“Our Products” / “Products & Services” vs “More categories from this seller”).'
   },
   {
     page: 'All Pages (Footer)',
@@ -806,20 +772,20 @@ const SIMPLE_ISSUES = [
     status: 'fix',
     statusLabel: 'FIX NEEDED',
     title: 'Footer links use H4 headings',
-    problem: 'Site-wide footer column titles are marked as H4 headings on Product and Company pages, adding noise to every page outline.',
-    example: '6 H4s on desktop (“Company”, “Help & Support”, “Suppliers Tool Kit”, “Buyers Tool Kit”, “Accounting Solutions”, “Also From IndiaMART”) and 3 H4s on mobile.',
+    problem: 'Site-wide footer column titles are marked as H4 headings on Product and Company pages.',
+    example: '6 H4s on desktop (Dog Collar, Koemmerling, Seaways Shipping) and 3 H4s on mobile (both PDPs and both Company pages).',
     action: 'Change footer column titles from H4 to bold div or p tags.'
   }
 ];
 
 function renderMain() {
   if (!REPORT) return;
-  if (selectedView === 'overview') {
+  if (selectedView === 'audit') {
+    renderEmptyCenterAuditor();
+  } else if (selectedView === 'overview') {
     renderOverview();
   } else if (selectedView === 'simple') {
     renderSimpleGuide();
-  } else if (selectedView === 'qa-diff') {
-    renderQaDiff();
   } else {
     const page = REPORT.pages.find(p => p.id === selectedView);
     if (page) renderPageDetail(page);
@@ -847,7 +813,7 @@ function renderSimpleGuide() {
       </div>
       <div style="display:flex; gap:8px;">
         <button class="btn" onclick="copySimpleSummary()">Copy Plain-English Summary</button>
-        <button class="btn btn-primary" onclick="selectView('qa-diff')">View Changes vs Initial QA</button>
+        <button class="btn btn-primary" onclick="selectView('overview')">Open Already Audited Data</button>
       </div>
     </div>
 
@@ -899,202 +865,6 @@ function copySimpleSummary() {
   copyText(lines.join('\n'));
 }
 
-function renderQaDiff() {
-  const main = document.getElementById('main-content');
-  const rows = [
-    {
-      cat: 'FIXED SINCE INITIAL QA',
-      cls: 'pass',
-      page: 'PDP — M-site (Paper Plate, Rajuri, Fosroc)',
-      prev: 'H3: Top local sellers near you forPaper..., 6 product card H2s, H2: Seller Ratings & Reviews, H2: Explore Related Categories (21 total headings).',
-      ours: 'Live now (16 headings): H2: Top local sellers near you..., 0 product card H2s (demoted to div), standalone H2: Ratings & Reviews of {Seller}, exact H2: Related Categories.',
-      impact: 'Do NOT re-file these 4 m-site PDP bugs — they are already live on all 3 tested PDPs.'
-    },
-    {
-      cat: 'FALSE POSITIVE',
-      cls: 'info',
-      page: 'City MCAT — M-site (Delhi Paper Plate)',
-      prev: 'Reported H1 as "Semi & Fully Automatic Paper Plate Making Machine In Delhi" (capital "In").',
-      ours: 'Actual DOM HTML (and the captured HTML snippet itself) is lowercase "in Delhi". CSS class .t_tc (text-transform: capitalize) made innerText look capitalized.',
-      impact: 'No HTML change needed for H1 "in Delhi" casing on m-site City MCAT.'
-    },
-    {
-      cat: 'ROOT CAUSE MISSED',
-      cls: 'fail',
-      page: 'MCAT — M-site (Paper Plate Making Machine)',
-      prev: 'Reported "FAQ headings are missing on msite" (0 FAQ headings found).',
-      ours: 'The EXACT SAME 2 FAQ questions are ALREADY in m-site rendered DOM — just wrapped in <span> and <div> instead of <h2> and <h3>. Plus, SSR sends <h2>Frequently Asked Questions</h2> + <h3>Q: ...</h3> which JS hydration wipes out.',
-      impact: 'Fix is small: swap <span>/<div> → <h2>/<h3> in m-site FAQ component and prevent JS from dropping SSR FAQs.'
-    },
-    {
-      cat: 'ROOT CAUSE MISSED',
-      cls: 'fail',
-      page: 'MCAT & City MCAT — Desktop',
-      prev: 'Reported "Related Categories are missing on both".',
-      ours: 'On Desktop, "Related Categories" IS rendered visibly on the page — inside a <div> instead of an <h2> (verified on all 4 tested MCAT/City MCAT families). Only m-site is missing it completely.',
-      impact: 'Desktop only needs <div> → <h2>; m-site needs the section added.'
-    },
-    {
-      cat: 'NEW FINDING',
-      cls: 'fail',
-      page: 'MCAT & City MCAT — Desktop vs M-site',
-      prev: 'Suggested "using one heading level for product cards" without calling out the H1→H3 skip or Best Sellers inversion.',
-      ours: 'Desktop uses H2 for 28 listing cards + H2 "Best Sellers" (H3 cards). M-site uses H3 for 28 cards (creating an H1→H3 skip) + H3 "Best Sellers" (missing on City MCAT).',
-      impact: 'Also causes H2 count mismatch (29–30 H2s desktop vs 1–2 H2s m-site).'
-    },
-    {
-      cat: 'NEW FINDING',
-      cls: 'warn',
-      page: 'Company — M-site (All 3 tested sellers)',
-      prev: 'Listed only H2: Contact Details (13 headings on the sample company page).',
-      ours: 'Extra non-standard ARIA heading present on all 3 tested m-site company pages: <div role="heading" aria-level="2">Contact {Company}</div> right above <h2>Contact Details</h2>.',
-      impact: 'Remove duplicate role="heading" aria-level="2" to keep one clean semantic Contact H2.'
-    },
-    {
-      cat: 'NEW FINDING',
-      cls: 'fail',
-      page: 'PDP — M-site (Paper Plate & Fosroc)',
-      prev: 'Only flagged "Login to view seller ratings & reviews" H2 and "Looking for..." H3.',
-      ours: 'Extra unflagged H2 heading on geo-distant PDPs: H2: "Looks like you\'re far from these sellers" (present on Paper Plate & Fosroc m-site).',
-      impact: 'Demote geo-warning prompt from H2 to div/p alongside the login callout.'
-    },
-    {
-      cat: 'TEMPLATE VARIATION',
-      cls: 'warn',
-      page: 'PDP — Desktop (Multiple URLs tested)',
-      prev: 'Only Paper Plate PDP was tested (0 pre-H1 H4s).',
-      ours: 'Rajuri TMT Bar & Fosroc Conbextra GP2 Desktop PDPs STILL have 4 pre-H1 H4s (Proprietorship, 2017, turnover, member since) above H1 — so pre-H1 H4s depend on template/page state.',
-      impact: 'Re-test across multiple PDP templates once the Desktop PDP release goes live.'
-    },
-    {
-      cat: 'TEMPLATE VARIATION',
-      cls: 'warn',
-      page: 'Company FCP — Desktop (MR Silk)',
-      prev: 'Initial QA tested only one company page without post-footer recommendations.',
-      ours: 'JS hydration injects post-footer H2: "Related Products from Top Suppliers" + 4 H3 product cards + H2: "Related Categories" below the footer on MR Silk desktop.',
-      impact: 'Audit FCP and MDC templates separately before signing off Company pages.'
-    },
-    {
-      cat: 'TEMPLATE VARIATION',
-      cls: 'info',
-      page: 'MCAT — All-India (Ayurvedic Medicine & PVC Wall Panel)',
-      prev: 'Initial QA tested only Paper Plate MCAT.',
-      ours: 'On Ayurvedic Medicine & PVC Wall Panel, SSR FAQ tags (H2/H3) disappear completely after JS hydration on BOTH desktop and mobile — leaving only <span>Frequently asked questions</span> on mobile and nothing on desktop.',
-      impact: 'Confirms FAQ SSR→CSR wipe is a broader MCAT template issue, not a single-URL fluke.'
-    },
-    {
-      cat: 'TEMPLATE VARIATION',
-      cls: 'info',
-      page: 'City MCAT — Pune (College Bag)',
-      prev: 'Initial QA tested only Delhi Paper Plate.',
-      ours: 'In SSR, Desktop H1 was "College Bag in Pune" while M-site H1 was "College Backpack in Pune" (CSR later normalized both to "College Backpack in Pune").',
-      impact: 'Check SSR vs CSR H1 consistency on City MCATs.'
-    },
-    {
-      cat: 'CONFIRMED SAME',
-      cls: 'excl',
-      page: 'All 4 page types',
-      prev: 'Desktop PDP not fixed yet; Company missing About H2 on m-site; City MCAT missing Price/FAQ/Related/Nearby; Footer H4s (6 desktop / 3 mobile); forPaper spacing; Customer Reviews (N) H3.',
-      ours: 'All confirmed live across our 10-page SSR+CSR suite (plus PVC Wall Panel cross-check). Note: forTMT and forGrouting have the exact same missing-space bug as forPaper.',
-      impact: 'Confirmed real & reproducible — prioritize these in dev fixes.'
-    }
-  ];
-
-  const countBy = cls => rows.filter(r => r.cls === cls).length;
-  main.innerHTML = `
-    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:16px; flex-wrap:wrap;">
-      <div>
-        <h2 style="margin:0; font-size:20px; letter-spacing:-0.02em;">Changes vs Initial QA Audit</h2>
-        <p style="margin:4px 0 0; color:var(--text-muted); font-size:12.5px;">Live SSR + Chrome CDP CSR re-audit (Dec 22, 2026) comparing the 4 initial QA URLs + 6 additional URLs (plus PVC Wall Panel cross-check).</p>
-      </div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn" onclick="copyQaDiffText()">Copy Diff Summary</button>
-        <button class="btn btn-primary" onclick="selectView('simple')">Open Simple Issues Guide</button>
-      </div>
-    </div>
-
-    <div class="kpi-grid" style="margin-bottom:16px;">
-      <div class="card kpi"><span class="kpi-label">Fixed Since Initial QA</span><span class="kpi-val" style="color:var(--pass);">${countBy('pass')}</span><span class="kpi-sub">Live on m-site PDP</span></div>
-      <div class="card kpi"><span class="kpi-label">False Positive / SSR</span><span class="kpi-val" style="color:var(--info);">${countBy('info')}</span><span class="kpi-sub">CSS .t_tc &amp; SSR notes</span></div>
-      <div class="card kpi"><span class="kpi-label">New / Root Cause</span><span class="kpi-val" style="color:var(--fail);">${countBy('fail')}</span><span class="kpi-sub">Actionable new finds</span></div>
-      <div class="card kpi"><span class="kpi-label">Template Variations</span><span class="kpi-val" style="color:var(--warn);">${countBy('warn')}</span><span class="kpi-sub">FCP, ARIA, pre-H1 H4</span></div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <h2>Line-by-Line Comparison: Initial QA Sheet vs Live Re-Audit</h2>
-        <span style="font-size:11.5px; color:var(--text-subtle);">Dec 22, 2026 · Logged-out Desktop &amp; M-site</span>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:155px;">Category</th>
-              <th style="width:190px;">Page / Scope</th>
-              <th>Initial QA Sheet</th>
-              <th>Live Re-Audit Result</th>
-              <th style="width:210px;">Why It Matters</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rows.map(r => `
-              <tr>
-                <td><span class="badge ${r.cls}">${esc(r.cat)}</span></td>
-                <td style="font-weight:600; font-size:12px;">${esc(r.page)}</td>
-                <td style="font-size:12px; color:var(--text-muted);">${esc(r.prev)}</td>
-                <td style="font-size:12px;">${esc(r.ours)}</td>
-                <td style="font-size:12px; color:var(--text-muted);">${esc(r.impact)}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:16px;">
-      <div class="card-head">
-        <h2>Quick Jump to the 4 Initial QA Sample URLs</h2>
-      </div>
-      <div style="padding:14px 16px; display:flex; gap:10px; flex-wrap:wrap;">
-        ${REPORT.pages.filter(p => p.id.startsWith('qa-')).map(p => `
-          <button class="btn" onclick="selectView('${esc(p.id)}')">
-            <span class="type-tag ${esc(p.type)}">${esc(TYPE_LABELS[p.type]||p.type)}</span>
-            <span>${esc(p.label.replace(' [QA Sample]', ''))}</span>
-            <span class="score-pill ${scoreClass(p.evaluation.summary.score)}">${p.evaluation.summary.score}%</span>
-          </button>
-        `).join('')}
-      </div>
-    </div>
-  `;
-}
-
-function copyQaDiffText() {
-  const txt = [
-    'Live Re-Audit Delta vs Initial QA Sheet (10 URLs + PVC Wall Panel cross-check, SSR + CSR):',
-    '',
-    '1. ALREADY FIXED ON LIVE M-SITE PDP:',
-    '   - Top local sellers near you... is now H2 (was H3)',
-    '   - All 6 product cards under Top Local Sellers are demoted (0 card H2s)',
-    '   - Ratings & Reviews of {Seller} is now a standalone H2',
-    '   - Related Categories is now exact H2 "Related Categories"',
-    '   (Verified on Paper Plate, Rajuri, and Fosroc PDPs.)',
-    '',
-    '2. FALSE POSITIVE IN INITIAL QA SHEET:',
-    '   - City MCAT m-site H1 "in Delhi" IS lowercase in the HTML DOM. CSS class .t_tc (text-transform: capitalize) made innerText display "In Delhi".',
-    '',
-    '3. NEW FINDINGS / EXACT ROOT CAUSES:',
-    '   - MCAT m-site FAQs (paper-plate-making-machine): the exact same 2 FAQ questions are ALREADY in the DOM, just wrapped in <span> and <div> instead of <h2> and <h3>. SSR FAQ tags (<h2>/<h3>) get wiped during JS hydration.',
-    '   - MCAT/City MCAT "Related Categories": already rendered on Desktop as <div> (just change tag to <h2>); missing on m-site.',
-    '   - MCAT/City MCAT hierarchy: Desktop uses H2 for 28 cards + H2 Best Sellers; M-site uses H3 for 28 cards (H1→H3 skip) + H3 Best Sellers (missing on City MCAT).',
-    '   - Company m-site (all 3 tested): duplicate <div role="heading" aria-level="2">Contact {Company}</div> right above <h2>Contact Details</h2>.',
-    '   - PDP m-site: extra H2 "Looks like you\'re far from these sellers" (Paper Plate & Fosroc) + glued spacing on "forPaper", "forTMT", "forGrouting".',
-    '   - PDP Desktop (conditional): Paper Plate has 0 pre-H1 H4s, while Rajuri & Fosroc STILL have 4 pre-H1 H4s above H1.',
-    '   - Company FCP Desktop (MR Silk): post-footer JS injects H2 "Related Products from Top Suppliers" + 4 H3 cards + H2 "Related Categories".',
-    '   - City MCAT (Pune College Bag): SSR H1 differed ("College Bag in Pune" vs "College Backpack in Pune"), though CSR normalized both.'
-  ].join('\n');
-  copyText(txt);
-}
-
 function autoDetectType(url) {
   const u = (url || '').trim().toLowerCase();
   if (!u || !u.includes('.')) return null;
@@ -1107,38 +877,30 @@ function autoDetectType(url) {
 
 function renderEmptyCenterAuditor() {
   const main = document.getElementById('main-content');
+  const isCloudSsr = liveServerMode === 'vercel-ssr';
   main.innerHTML = `
     <div class="center-auditor-wrap">
       <div class="card center-auditor">
         <span class="type-tag">Desktop vs M-site · SSR &amp; CSR</span>
         <h2>Audit an IndiaMART URL</h2>
-        <p class="lead">Paste any <code>www.</code>, <code>dir.</code>, or <code>m.</code> IndiaMART URL. We automatically fetch both Desktop and M-site versions, check every H1–H6 rule from the SEO thread, and compare SSR vs JS-rendered DOM.</p>
+        <p class="lead">Paste any <code>www.</code>, <code>dir.</code>, or <code>m.</code> IndiaMART URL. We automatically detect the page type, fetch both Desktop and M-site versions, and check every H1–H6 heading rule.</p>
 
         <div style="margin-bottom:12px;">
-          <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:5px; color:var(--text-muted);">URL to Audit</label>
-          <input class="url-input-lg" id="center-url" type="url" placeholder="https://www.indiamart.com/proddetail/...  or  https://dir.indiamart.com/..." oninput="const t = autoDetectType(this.value); if (t) document.getElementById('center-type').value = t;" onkeydown="if(event.key==='Enter') runCenterAudit()" />
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:5px;">
+            <label style="font-size:11.5px; font-weight:700; color:var(--text-muted);">URL to Audit</label>
+            <span id="center-detected-badge" class="type-tag" style="display:none;"></span>
+          </div>
+          <input class="url-input-lg" id="center-url" type="url" placeholder="https://www.indiamart.com/proddetail/...  or  https://dir.indiamart.com/..." oninput="updateCenterBadge(this.value)" onkeydown="if(event.key==='Enter') runCenterAudit()" />
         </div>
 
-        <div class="center-form-row">
-          <div>
-            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:5px; color:var(--text-muted);">Page Type</label>
-            <select class="url-input-lg" id="center-type" style="padding:10px 11px;">
-              <option value="pdp">PDP (Product Detail)</option>
-              <option value="company-fcp">Company — FCP</option>
-              <option value="company-mdc">Company — MDC</option>
-              <option value="mcat">IMPCAT (All-India)</option>
-              <option value="city-mcat">City MCAT</option>
-            </select>
-          </div>
-          <div>
-            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:5px; color:var(--text-muted);">Label (Optional)</label>
-            <input class="url-input-lg" id="center-label" placeholder="e.g. TMT Bars PDP or MR Silk FCP" onkeydown="if(event.key==='Enter') runCenterAudit()" />
-          </div>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:5px; color:var(--text-muted);">Label (Optional)</label>
+          <input class="url-input-lg" id="center-label" placeholder="e.g. TMT Bars Hyderabad or Dog Collar PDP" onkeydown="if(event.key==='Enter') runCenterAudit()" />
         </div>
 
         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:16px;">
-          <label style="display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--text-muted); cursor:pointer;">
-            <input type="checkbox" id="center-csr" checked /> Include JS-rendered CSR DOM (Chrome)
+          <label id="center-csr-row" style="display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--text-muted); cursor:pointer; ${isCloudSsr ? 'opacity:0.55;' : ''}">
+            <input type="checkbox" id="center-csr" ${isCloudSsr ? 'disabled' : 'checked'} /> Include JS-rendered CSR DOM (Chrome)
           </label>
           <div style="display:flex; gap:8px; align-items:center;">
             <button class="btn btn-lg" onclick="switchAddTab('paste'); openModal('modal-add');">Paste HTML</button>
@@ -1146,25 +908,44 @@ function renderEmptyCenterAuditor() {
           </div>
         </div>
 
-        <div id="center-status" style="margin-top:12px; font-size:12.5px; color:var(--text-muted); min-height:18px;"></div>
+        <div id="center-status" style="margin-top:12px; font-size:12.5px; color:var(--text-muted); min-height:18px;">
+          ${isCloudSsr ? 'Cloud live mode fetches raw <strong>SSR HTML</strong> (fast &amp; free, nothing to install). Use <strong>Paste HTML</strong> for JS-rendered DOM.' : ''}
+        </div>
 
         <div class="helper-pills">
-          <span style="font-weight:700; color:var(--text-muted);">Supported:</span>
+          <span style="font-weight:700; color:var(--text-muted);">Auto-detects:</span>
           <span class="type-tag pdp">PDP</span>
-          <span class="type-tag company-fcp">FCP Company</span>
-          <span class="type-tag company-mdc">MDC Company</span>
+          <span class="type-tag company-mdc">Company (FCP/MDC)</span>
           <span class="type-tag mcat">IMPCAT</span>
           <span class="type-tag city-mcat">City MCAT</span>
           <span style="margin-left:auto;">Auto-pairs <code>m.</code> ↔ <code>www.</code> / <code>dir.</code></span>
+        </div>
+
+        <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <span style="font-size:12px; color:var(--text-muted);">Want to inspect the <strong>${REPORT.pages.length} pre-audited pages</strong> (full SSR + Chrome CSR)?</span>
+          <button class="btn btn-sm" onclick="selectView('overview')">Open Already Audited Data →</button>
         </div>
       </div>
     </div>
   `;
 }
 
+function updateCenterBadge(val) {
+  const badge = document.getElementById('center-detected-badge');
+  if (!badge) return;
+  const detected = autoDetectType(val);
+  if (detected) {
+    badge.style.display = 'inline-block';
+    badge.className = 'type-tag ' + detected;
+    badge.textContent = 'Detected: ' + (TYPE_LABELS[detected] || detected);
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
 async function runCenterAudit() {
   const url = document.getElementById('center-url').value.trim();
-  const type = document.getElementById('center-type').value;
+  const type = autoDetectType(url) || 'company-mdc';
   const rawLabel = document.getElementById('center-label').value.trim();
   const label = rawLabel || `${TYPE_LABELS[type]} — ${url.replace(/^https?:\/\/(www|m|dir)\.indiamart\.com/i, '').slice(0, 48) || url}`;
   const useCsr = document.getElementById('center-csr').checked;
